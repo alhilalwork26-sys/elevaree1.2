@@ -1454,7 +1454,7 @@ html.modal-open { overflow: hidden; }
    ========================================================= */
 .pd-tabs { position: sticky; top: 0; z-index: 30; margin-top: 28px; background: var(--bg); border-bottom: 1px solid var(--line); transition: top .45s var(--ease), box-shadow .3s; }
 body:has(.nav.is-scrolled) .pd-tabs { top: 76px; }
-.pd-tabs::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 96px; background: var(--bg); pointer-events: none; }
+.pd-tabs.is-stuck::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 96px; background: var(--bg); pointer-events: none; }
 .pd-tabs.is-stuck { box-shadow: 0 10px 24px -20px rgba(31, 26, 28, .35); }
 .pd-tabs__inner { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .pd-tabs__inner::-webkit-scrollbar { display: none; }

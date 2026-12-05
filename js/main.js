@@ -965,9 +965,15 @@
     links.forEach((l) => { const sec = $(l.getAttribute('href')); if (sec) obs.observe(sec); });
     window.addEventListener('resize', () => moveInk($('.is-active', pdTabs)));
     requestAnimationFrame(() => moveInk($('.is-active', pdTabs)));
-    // sedikit bayangan saat tab menempel
-    const sentinel = document.createElement('div'); pdTabs.before(sentinel);
-    new IntersectionObserver(([e]) => pdTabs.classList.toggle('is-stuck', !e.isIntersecting)).observe(sentinel);
+    // "menempel" hanya jika tab sudah sampai di posisi sticky-nya (bukan sekadar belum terlihat di layar)
+    const markStuck = () => {
+      const top = parseFloat(getComputedStyle(pdTabs).top) || 0;
+      pdTabs.classList.toggle('is-stuck', window.scrollY > 10 && pdTabs.getBoundingClientRect().top <= top + 1);
+    };
+    window.addEventListener('scroll', markStuck, { passive: true });
+    window.addEventListener('resize', markStuck);
+    pdTabs.addEventListener('transitionend', markStuck);
+    markStuck();
   }
   $$('.js-share').forEach((btn) => btn.addEventListener('click', async () => {
     const data = { title: document.title, url: location.href.split('#')[0] };
