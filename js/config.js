@@ -10,6 +10,14 @@ window.ELEVAREE = {
   // URL Web App Google Apps Script (tools/google-sheets-form.gs) agar pendaftar & pesanan tercatat di Google Sheets.
   formEndpoint: '',
 
+  // CRM Elevaree (Supabase). Pendaftar dari semua formulir ikut masuk ke CRM.
+  // 'key' adalah kunci PUBLIK (publishable) dan memang aman ada di website; JANGAN pernah isi kunci rahasia (secret / service_role).
+  // Selama url atau key kosong, pengiriman ke CRM dilewati.
+  crm: {
+    url: 'https://xzyuqwcvovbezkuixyys.supabase.co',
+    key: 'sb_publishable_ZFVVMaNCD4nl1fmfEXK6Aw_2egj9_hz',
+  },
+
   // ---- TES LEVEL (tes-level.html) ----
   // Peserta mengisi data diri dulu (jadi data marketing, masuk Sheet "Tes Level"), lalu tes berjalan ketat.
   // Pembatasan di browser hanya pencegah, bukan jaminan mutlak.

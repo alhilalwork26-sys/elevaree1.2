@@ -464,6 +464,12 @@
       type: 'level', id: d.id, status, name: d.name, child: d.child || '', age: d.age || '', wa: d.wa, email: d.email,
       city: d.city || '', source: d.source || '', aud: state.aud, goal: state.goal || '', lang, warnings: String(warns), ...extra,
     });
+    if (window.ELEVAREE_CRM) {
+      window.ELEVAREE_CRM.send({
+        name: d.name, wa: d.wa, email: d.email, intakeKey: 'level',
+        intake: { status, city: d.city || '', source: d.source || '', aud: state.aud, goal: state.goal || '', child: d.child || '', age: d.age || '', lang, ...extra },
+      });
+    }
     if (C.formEndpoint) { try { fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body }).catch(() => {}); } catch (e) { /* abaikan */ } }
     else { // mode demo: simpan salinan di browser ini
       const all = store.get('elv-leads') || [];

@@ -490,7 +490,20 @@
   const sText = (o) => { const d = batchData(o); return d ? `${BT.TIME_NAME[d.slot.time].id} ${BT.timeLabel(d.slot)}` : ''; };
   // hasil tes level (tes-level.html) ikut tercatat agar admin menempatkan murid di kelas yang tepat
   const levelText = () => { const l = store.get('elv-level'); return l && l.code ? `${l.code} (${l.score})` : ''; };
+  function toCrm(o, extra = {}) {
+    if (!window.ELEVAREE_CRM) return;
+    window.ELEVAREE_CRM.send({
+      name: o.name, wa: normWa(o.wa), email: o.email, objective: o.note, intakeKey: 'order',
+      intake: {
+        orderId: o.id, status: extra.status || o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
+        days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), level: levelText(),
+        for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
+        subtotal: o.subtotal, discount: o.discount, promo: o.promo, total: o.total, method: o.method, lang,
+      },
+    });
+  }
   async function toSheet(o, extra = {}) {
+    toCrm(o, extra);
     if (!C.formEndpoint) return;
     const body = new URLSearchParams({
       type: 'order', orderId: o.id, status: o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),

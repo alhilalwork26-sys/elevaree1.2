@@ -708,6 +708,14 @@
     $('.done-wa', modal).href = waUrl(summary(lastDone.data));
   }
 
+  function sendToCrm(data) {
+    if (!window.ELEVAREE_CRM) return;
+    window.ELEVAREE_CRM.send({
+      name: data.name, wa: data.wa, email: data.email, objective: data.note, intakeKey: 'trial',
+      intake: { program: data.program, time: data.time.join(', '), for: data.for, child: data.child, age: data.age, lang: data.lang },
+    });
+  }
+
   async function sendToSheet(data) {
     if (!CONFIG.formEndpoint) return false;
     const body = new URLSearchParams({ ...data, time: data.time.join(', ') });
@@ -731,6 +739,7 @@
     const btn = $('.tform__submit', tform);
     btn.classList.add('is-loading');
     const data = collect();
+    sendToCrm(data);
     const [saved] = await Promise.all([sendToSheet(data), new Promise((r) => setTimeout(r, 600))]);
     btn.classList.remove('is-loading');
     lastDone = { data, saved };
