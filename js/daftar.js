@@ -743,9 +743,13 @@
   const proofOn = () => !!(C.crm && C.crm.url && C.crm.key);
   const proofHTML = (o, L) => (!proofOn() || o.status === 'kelas percobaan') ? '' : `
         <div class="proof">
-          <label class="legend" for="proof-file">${L ? 'Upload payment proof (optional)' : 'Unggah bukti pembayaran (opsional)'}</label>
-          <input id="proof-file" class="js-proof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
-          <p class="reg-sub js-proof-msg" aria-live="polite">${o.proofSent ? (L ? 'Proof received. Thank you!' : 'Bukti diterima. Terima kasih!') : (L ? 'PDF, JPG, PNG or WEBP, max 5 MB.' : 'PDF, JPG, PNG atau WEBP, maksimal 5 MB.')}</p>
+          <p class="legend">${L ? 'Payment proof' : 'Bukti pembayaran'} <em>${L ? '(optional)' : '(opsional)'}</em></p>
+          <input id="proof-file" class="k-up__input js-proof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+          <label class="k-drop" for="proof-file">
+            <span class="k-drop__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span>
+            <span class="k-drop__t"><b>${o.proofSent ? (L ? 'Proof received — upload another' : 'Bukti diterima — unggah lagi') : (L ? 'Upload your payment proof' : 'Unggah bukti pembayaranmu')}</b><span>${L ? 'Screenshot or PDF · JPG, PNG, WEBP, PDF · max 5 MB' : 'Screenshot atau PDF · JPG, PNG, WEBP, PDF · maks. 5 MB'}</span></span>
+          </label>
+          <p class="reg-sub js-proof-msg" aria-live="polite">${o.proofSent ? (L ? 'Proof received. Thank you!' : 'Bukti diterima. Terima kasih!') : ''}</p>
         </div>`;
   async function sendProof(file) {
     const L = lang === 'en';
@@ -753,7 +757,7 @@
     const types = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
     const ext = types[file.type];
     if (!ext || file.size > 5 * 1024 * 1024) { msg.textContent = L ? 'Use a PDF, JPG, PNG or WEBP up to 5 MB.' : 'Gunakan PDF, JPG, PNG atau WEBP, maksimal 5 MB.'; return; }
-    msg.textContent = L ? 'Uploading…' : 'Mengunggah…';
+    msg.textContent = (L ? 'Uploading ' : 'Mengunggah ') + file.name + '…';
     try {
       const base = C.crm.url.replace(/\/$/, '');
       const name = (crypto.randomUUID ? crypto.randomUUID() : null);

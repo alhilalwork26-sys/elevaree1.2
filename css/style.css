@@ -1969,6 +1969,9 @@ body.is-strict .lv-wrap input, body.is-strict .lv-wrap textarea, body.is-strict 
 .k-actions button:disabled { opacity: .6; pointer-events: none; }
 .k-up { display: grid; gap: 8px; }
 .k-up__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.proof { position: relative; margin: 22px 0; }
+.proof .legend em { font-style: normal; color: var(--muted); }
+.proof .reg-sub { margin-top: 10px; min-height: 1.2em; }
 .k-drop { display: flex; align-items: center; gap: 16px; padding: 26px; border-radius: 20px; border: 2px dashed var(--line); background: var(--soft); cursor: pointer; transition: all .25s var(--ease); }
 .k-drop[hidden], .k-file[hidden] { display: none; }
 .k-drop:hover, .k-drop.is-over, .k-up__input:focus-visible + .k-drop { border-color: var(--accent-text); background: var(--blush); }
