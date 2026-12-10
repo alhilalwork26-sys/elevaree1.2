@@ -72,13 +72,26 @@
     const jobs = [];
     const crmOn = !!(C.crm && C.crm.url && C.crm.key && window.ELEVAREE_CRM);
     if (crmOn) {
-      // masuk ke CRM sebagai lead; detail lamaran ada di intake.tutor
-      const crm = window.ELEVAREE_CRM.send({
-        name: rec.name, wa: rec.wa, email: rec.email, objective: 'Lamaran tutor: ' + rec.programs, intakeKey: 'tutor',
-        intake: { applicationId: rec.id, status: rec.status, city: rec.city, education: rec.edu, major: rec.major, experience: rec.exp,
-          certificate: rec.cert, programs: rec.programs, times: rec.times, motivation: rec.motivation, link: rec.link, from: rec.from, lang: rec.lang },
-      }).then((ok) => { if (!ok) throw new Error('crm'); });
-      jobs.push(crm);
+      // 1) tabel khusus pelamar (tools/supabase-tutor.sql); 2) jika belum dibuat/gagal, cadangan: lead biasa bertanda 'tutor'
+      const u = new URLSearchParams(location.search);
+      const viaTable = fetch(C.crm.url.replace(/\/$/, '') + '/rest/v1/rpc/submit_tutor_application', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.crm.key }, keepalive: true,
+        body: JSON.stringify({
+          p_application_id: rec.id, p_full_name: rec.name, p_whatsapp: rec.wa, p_email: rec.email, p_city: rec.city,
+          p_education: rec.edu, p_major: rec.major, p_experience: rec.exp, p_certificate: rec.cert,
+          p_programs: checked('programs'), p_times: checked('times'), p_motivation: rec.motivation, p_link: rec.link,
+          p_heard_from: rec.from, p_lang: rec.lang, p_consent: true,
+          p_utm_source: u.get('utm_source'), p_utm_medium: u.get('utm_medium'), p_utm_campaign: u.get('utm_campaign'),
+        }),
+      }).then(async (r) => r.ok && (await r.json()) === true).catch(() => false);
+      jobs.push(viaTable.then((ok) => {
+        if (ok) return;
+        return window.ELEVAREE_CRM.send({
+          name: rec.name, wa: rec.wa, email: rec.email, objective: 'Lamaran tutor: ' + rec.programs, intakeKey: 'tutor',
+          intake: { applicationId: rec.id, status: rec.status, city: rec.city, education: rec.edu, major: rec.major, experience: rec.exp,
+            certificate: rec.cert, programs: rec.programs, times: rec.times, motivation: rec.motivation, link: rec.link, from: rec.from, lang: rec.lang },
+        }).then((ok2) => { if (!ok2) throw new Error('crm'); });
+      }));
     }
     if (C.formEndpoint) {
       const body = new URLSearchParams({ ...rec, type: 'tutor' });
