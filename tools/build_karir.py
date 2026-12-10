@@ -1,8 +1,8 @@
 """
-Halaman Karir (lamaran tutor): karir.html. Dipanggil dari build_pages.py.
+Halaman Karir: karir.html (info) dan lamar-tutor.html (formulir bertahap + unggah CV PDF). Dipanggil dari build_pages.py.
 Form dikirim ke CRM lewat js/karir.js (lihat `careers` di js/config.js).
 """
-from build_programs import tx, esc, ARROW
+from build_programs import tx, esc, ARROW, SEP, CHECK
 
 
 def page_karir(head, nav, tail, build, crumbs):
@@ -52,41 +52,6 @@ def page_karir(head, nav, tail, build, crumbs):
     exp = [("0", "Belum ada pengalaman", "No experience yet"), ("1", "Kurang dari 1 tahun", "Under 1 year"), ("2", "1–3 tahun", "1–3 years"), ("4", "Lebih dari 3 tahun", "Over 3 years")]
     src = [("instagram", "Instagram", ""), ("tiktok", "TikTok", ""), ("linkedin", "LinkedIn", ""), ("teman", "Teman / kenalan", "Friend / acquaintance"), ("lainnya", "Lainnya", "Other")]
 
-    consent = tx("span", ("Saya setuju Elevaree menyimpan data lamaran saya dan menghubungi saya lewat WhatsApp atau email terkait proses seleksi tutor.",
-                          "I agree that Elevaree may store my application details and contact me via WhatsApp or email about the tutor selection process."))
-    privacy = tx("span", ("Kebijakan Privasi", "Privacy Policy"))
-    form = f"""
-        <form class="k-form js-karir" novalidate autocomplete="on">
-          <div class="k-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <h3 class="k-form__h">{tx("span", ("Data diri", "About you"))}</h3>
-          <div class="urow">{fld("name", ("Nama lengkap", "Full name"), req=True, ac="name")}{fld("wa", ("Nomor WhatsApp", "WhatsApp number"), "tel", True, "tel")}</div>
-          <div class="urow">{fld("email", ("Email", "Email"), "email", True, "email")}{fld("city", ("Kota domisili", "City"), req=True, ac="address-level2")}</div>
-
-          <h3 class="k-form__h">{tx("span", ("Latar belakang", "Background"))}</h3>
-          <div class="urow">{sel("edu", ("Pendidikan terakhir", "Highest education"), edu)}{sel("exp", ("Pengalaman mengajar", "Teaching experience"), exp)}</div>
-          <div class="urow">{fld("cert", ("Sertifikat / skor bahasa Inggris", "English certificate / score"))}{fld("major", ("Jurusan / bidang", "Major / field"))}</div>
-
-          <fieldset class="k-group"><legend>{tx("span", ("Program yang ingin diajar", "Programmes you'd like to teach"))}</legend><div class="k-chips">{chips("programs", progs)}</div><small class="err js-err-programs" aria-live="polite"></small></fieldset>
-          <fieldset class="k-group"><legend>{tx("span", ("Waktu mengajar yang tersedia", "Available teaching times"))}</legend><div class="k-chips">{chips("times", times)}</div><small class="err js-err-times" aria-live="polite"></small></fieldset>
-
-          <h3 class="k-form__h">{tx("span", ("Tentang kamu sebagai tutor", "About you as a tutor"))}</h3>
-          <div class="ufield"><textarea id="k-motivation" name="motivation" rows="4" placeholder=" " maxlength="900" required></textarea><label for="k-motivation">{tx("span", ("Kenapa ingin mengajar di Elevaree?", "Why do you want to teach at Elevaree?"))}</label><small class="err" aria-live="polite"></small></div>
-          <div class="urow">{fld("link", ("Tautan CV / LinkedIn / video perkenalan", "CV / LinkedIn / intro video link"), "url")}{sel("source", ("Tahu lowongan dari mana?", "How did you find us?"), src, req=False)}</div>
-          <p class="k-note">{tx("span", ("Tempel tautan Google Drive, LinkedIn, atau YouTube (tidak publik pun boleh, asal bisa kami buka).", "Paste a Google Drive, LinkedIn, or YouTube link (unlisted is fine as long as we can open it)."))}</p>
-
-          <label class="lv-consent"><input type="checkbox" name="consent" /><span>{consent} <a href="kebijakan-privasi.html" target="_blank" rel="noopener">{privacy}</a></span></label>
-          <small class="err js-consent-err" aria-live="polite"></small>
-
-          <button class="btn btn--maroon k-submit" type="submit">{tx("span", ("Kirim lamaran", "Submit application"))}{ARROW}</button>
-          <p class="k-status js-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="k-done js-done" hidden>
-          <span class="k-done__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          {tx("h3", ("Lamaran terkirim. Terima kasih!", "Application sent. Thank you!"))}
-          {tx("p", ("Tim Elevaree akan menghubungi lewat WhatsApp atau email dalam beberapa hari kerja jika profilmu cocok.", "The Elevaree team will contact you via WhatsApp or email within a few working days if your profile is a match."))}
-          <p class="k-done__ref">{tx("span", ("Kode lamaran:", "Application code:"))} <b class="js-ref"></b></p>
-        </div>"""
-
     scribble = ('<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">'
                 '<path d="M3 15 C 50 4, 110 4, 217 12 M 20 20 C 80 13, 140 14, 200 18"/></svg>')
     main = f"""  <main class="karir-page">
@@ -103,7 +68,7 @@ def page_karir(head, nav, tail, build, crumbs):
             </h1>
             {tx("p", ("Elevaree mencari tutor bahasa Inggris untuk anak, remaja, dewasa, calon peserta WHV Australia, dan pekerja. Mengajar online, kelas kecil, dan materi sudah siap.", "Elevaree is looking for English tutors for kids, teens, adults, Australia WHV applicants, and professionals. Teach online, in small classes, with materials ready."), "hero__lead fade-in", ' style="--d:.7s"')}
             <div class="hero__actions fade-in" style="--d:.85s">
-              <a href="#lamar" class="btn btn--maroon">{tx("span", ("Lamar jadi tutor", "Apply as a tutor"))}{ARROW}</a>
+              <a href="lamar-tutor.html" class="btn btn--maroon">{tx("span", ("Lamar jadi tutor", "Apply as a tutor"))}{ARROW}</a>
               <a href="tentang.html" class="link-arrow" data-en="About Elevaree">Tentang Elevaree</a>
             </div>
           </div>
@@ -136,16 +101,126 @@ def page_karir(head, nav, tail, build, crumbs):
       </div>
     </section>
 
-    <section class="section" id="lamar">
+    <section class="cta-wrap" id="lamar">
       <div class="container">
-        <div class="head-split">
-          {tx("p", ("Form lamaran", "Application form"), "eyebrow", " data-reveal")}
+        <div class="cta" data-reveal>
           <div>
-            {tx("h2", ("Lamar<br/>Jadi Tutor", "Apply to<br/>Teach"), "h2", ' data-reveal style="--delay:.06s"', raw=True)}
-            {tx("p", ("Isi data di bawah dengan jujur. Tim kami membaca setiap lamaran.", "Fill in the details honestly. Our team reads every application."), "k-lead", " data-reveal")}
+            {tx("p", ("Bergabung", "Join us"), "cta__eyebrow")}
+            {tx("h2", ("Siap mengajar<br/>bersama Elevaree?", "Ready to teach<br/>with Elevaree?"), "cta__title", raw=True)}
+            {tx("p", ("Pengisian lamaran hanya sekitar 5 menit. Siapkan CV dalam format PDF.", "The application takes about 5 minutes. Have your CV ready as a PDF."), "cta__text")}
           </div>
+          <a href="lamar-tutor.html" class="btn btn--butter">{tx("span", ("Lamar sekarang", "Apply now"))}{ARROW}</a>
         </div>
-        <div class="k-card" data-reveal>{form}
+      </div>
+    </section>
+  </main>
+
+"""
+    build("karir.html",
+          ("Karir Tutor — Elevaree Academy", "Tutor Careers — Elevaree Academy"),
+          ("Lowongan tutor bahasa Inggris online di Elevaree Academy. Lamar dan bergabung mengajar anak, remaja, dewasa, WHV, dan pekerja.",
+           "Online English tutor openings at Elevaree Academy. Apply to teach kids, teens, adults, WHV applicants, and professionals."),
+          "page-karir", main, head, nav, tail)
+
+    page_lamar(head, nav, tail, build, fld, sel, chips, progs, times, edu, exp, src)
+
+
+def page_lamar(head, nav, tail, build, fld, sel, chips, progs, times, edu, exp, src):
+    """lamar-tutor.html — formulir lamaran bertahap (3 langkah) + unggah CV PDF."""
+    crumb = (f'<nav class="crumbs fade-in" style="--d:.05s" aria-label="Breadcrumb">'
+             f'<a href="index.html" data-en="Home">Beranda</a>{SEP}<a href="karir.html" data-en="Careers">Karir</a>{SEP}'
+             + tx("b", ("Lamar jadi tutor", "Apply as a tutor"), extra=' aria-current="page"') + '</nav>')
+
+    steps = [("Data diri", "Your details"), ("Latar belakang", "Background"), ("Dokumen & kirim", "Documents & submit")]
+    stepper = "".join(
+        f'<li class="k-st" data-st="{i + 1}"><span class="k-st__n">{i + 1}</span>{tx("span", t, "k-st__t")}</li>'
+        for i, t in enumerate(steps))
+
+    prepare = [
+        (("CV dalam format PDF", "Your CV as a PDF"), ("Maksimal 5 MB. Hanya file PDF yang diterima.", "Max 5 MB. Only PDF files are accepted.")),
+        (("Sertifikat bahasa Inggris", "English certificate"), ("Jika ada (IELTS, TOEFL, PTE, dll). Boleh disebut skornya saja.", "If you have one (IELTS, TOEFL, PTE, etc.). Just the score is fine.")),
+        (("Jam mengajar", "Teaching hours"), ("Pikirkan jam yang konsisten tersedia tiap hari kerja.", "Think of the hours you can consistently offer on weekdays.")),
+    ]
+    prep_html = "".join(f'<li>{CHECK}<div>{tx("b", t)}{tx("span", d)}</div></li>' for t, d in prepare)
+
+    consent = tx("span", ("Saya menyatakan data yang saya isi benar, dan setuju Elevaree menyimpan data serta CV saya untuk proses seleksi tutor dan menghubungi saya lewat WhatsApp atau email.",
+                          "I confirm the information is accurate, and agree that Elevaree may store my details and CV for the tutor selection process and contact me via WhatsApp or email."))
+    privacy = tx("span", ("Kebijakan Privasi", "Privacy Policy"))
+
+    form = f"""
+          <form class="k-form js-karir" novalidate autocomplete="on">
+            <div class="k-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+            <section class="k-panel" data-panel="1">
+              <header class="k-panel__head">{tx("h2", ("Data diri", "Your details"))}{tx("p", ("Kontak yang bisa kami hubungi untuk proses seleksi.", "Contact details we can use during the selection process."))}</header>
+              <div class="urow">{fld("name", ("Nama lengkap", "Full name"), req=True, ac="name")}{fld("wa", ("Nomor WhatsApp", "WhatsApp number"), "tel", True, "tel")}</div>
+              <div class="urow">{fld("email", ("Email", "Email"), "email", True, "email")}{fld("city", ("Kota domisili", "City"), req=True, ac="address-level2")}</div>
+            </section>
+
+            <section class="k-panel" data-panel="2" hidden>
+              <header class="k-panel__head">{tx("h2", ("Latar belakang & program", "Background & programmes"))}{tx("p", ("Ceritakan pendidikan, pengalaman, dan kelas yang ingin kamu ajar.", "Tell us about your education, experience, and the classes you'd like to teach."))}</header>
+              <div class="urow">{sel("edu", ("Pendidikan terakhir", "Highest education"), edu)}{sel("exp", ("Pengalaman mengajar", "Teaching experience"), exp)}</div>
+              <div class="urow">{fld("major", ("Jurusan / bidang", "Major / field"))}{fld("cert", ("Sertifikat / skor bahasa Inggris", "English certificate / score"))}</div>
+              <fieldset class="k-group"><legend>{tx("span", ("Program yang ingin diajar", "Programmes you'd like to teach"))}</legend><div class="k-chips">{chips("programs", progs)}</div><small class="err js-err-programs" aria-live="polite"></small></fieldset>
+              <fieldset class="k-group"><legend>{tx("span", ("Waktu mengajar yang tersedia", "Available teaching times"))}</legend><div class="k-chips">{chips("times", times)}</div><small class="err js-err-times" aria-live="polite"></small></fieldset>
+            </section>
+
+            <section class="k-panel" data-panel="3" hidden>
+              <header class="k-panel__head">{tx("h2", ("Dokumen & pengiriman", "Documents & submit"))}{tx("p", ("Unggah CV (PDF) dan ceritakan motivasimu.", "Upload your CV (PDF) and tell us your motivation."))}</header>
+              <div class="k-up">
+                <input class="k-up__input js-cv" id="k-cv" name="cv" type="file" accept="application/pdf,.pdf" />
+                <label class="k-drop" for="k-cv">
+                  <span class="k-drop__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span>
+                  <span class="k-drop__t">{tx("b", ("Tarik file CV ke sini", "Drag your CV here"))}{tx("span", ("atau klik untuk memilih · hanya PDF, maks. 5 MB", "or click to browse · PDF only, max 5 MB"))}</span>
+                </label>
+                <div class="k-file js-file" hidden>
+                  <span class="k-file__ico" aria-hidden="true">PDF</span>
+                  <span class="k-file__meta"><b class="js-fname"></b><small class="js-fsize"></small></span>
+                  <button type="button" class="k-file__rm js-frm" aria-label="Hapus file"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <small class="err js-err-cv" aria-live="polite"></small>
+              </div>
+              <div class="ufield"><textarea id="k-motivation" name="motivation" rows="4" placeholder=" " maxlength="900" required></textarea><label for="k-motivation">{tx("span", ("Kenapa ingin mengajar di Elevaree?", "Why do you want to teach at Elevaree?"))}</label><small class="err" aria-live="polite"></small></div>
+              <div class="urow">{fld("link", ("Tautan video perkenalan / portofolio", "Intro video / portfolio link"), "url")}{sel("source", ("Tahu lowongan dari mana?", "How did you find us?"), src, req=False)}</div>
+              <label class="lv-consent"><input type="checkbox" name="consent" /><span>{consent} <a href="kebijakan-privasi.html" target="_blank" rel="noopener">{privacy}</a></span></label>
+              <small class="err js-consent-err" aria-live="polite"></small>
+            </section>
+
+            <div class="k-actions">
+              <button type="button" class="btn btn--ghost k-back js-back" hidden>{tx("span", ("Kembali", "Back"))}</button>
+              <button type="button" class="btn btn--maroon k-next js-next">{tx("span", ("Lanjut", "Next"))}{ARROW}</button>
+              <button type="submit" class="btn btn--maroon k-submit js-submit" hidden>{tx("span", ("Kirim lamaran", "Submit application"))}{ARROW}</button>
+            </div>
+            <p class="k-status js-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="k-done js-done" hidden>
+            <span class="k-done__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            {tx("h2", ("Lamaran terkirim. Terima kasih!", "Application sent. Thank you!"))}
+            {tx("p", ("Tim Elevaree akan menghubungi lewat WhatsApp atau email dalam beberapa hari kerja jika profilmu cocok.", "The Elevaree team will contact you via WhatsApp or email within a few working days if your profile is a match."))}
+            <p class="k-done__ref">{tx("span", ("Kode lamaran:", "Application code:"))} <b class="js-ref"></b></p>
+            <a href="index.html" class="btn btn--maroon">{tx("span", ("Kembali ke beranda", "Back to home"))}{ARROW}</a>
+          </div>"""
+
+    main = f"""  <main class="apply-page">
+    <section class="apply">
+      <div class="container">
+        {crumb}
+        <header class="apply__head">
+          {tx("p", ("Lamaran tutor", "Tutor application"), "eyebrow fade-in", ' style="--d:.1s"')}
+          <h1 class="apply__title fade-in" style="--d:.2s">{tx("span", ("Lamar Jadi Tutor Elevaree", "Apply to Be an Elevaree Tutor"))}</h1>
+          {tx("p", ("Tiga langkah singkat. Tim kami membaca setiap lamaran.", "Three short steps. Our team reads every application."), "apply__lead fade-in", ' style="--d:.3s"')}
+        </header>
+        <div class="apply__grid">
+          <aside class="apply__side">
+            <h3>{tx("span", ("Siapkan dulu", "Have ready"))}</h3>
+            <ul class="apply__prep">{prep_html}</ul>
+            <p class="apply__sec">{tx("span", ("Data dan CV-mu hanya dipakai untuk seleksi tutor dan tidak dibagikan ke pihak lain.", "Your details and CV are used only for tutor selection and are not shared with others."))}</p>
+          </aside>
+          <div class="apply__card">
+            <ol class="k-stepper" aria-label="Langkah">{stepper}</ol>
+            <div class="k-bar" aria-hidden="true"><i class="js-bar"></i></div>
+            {form}
+          </div>
         </div>
       </div>
     </section>
@@ -153,8 +228,8 @@ def page_karir(head, nav, tail, build, crumbs):
 
 """
     tail2 = tail.replace('  <script src="js/main.js"></script>', '  <script src="js/main.js"></script>\n  <script src="js/karir.js"></script>', 1)
-    build("karir.html",
-          ("Karir Tutor — Elevaree Academy", "Tutor Careers — Elevaree Academy"),
-          ("Lowongan tutor bahasa Inggris online di Elevaree Academy. Lamar dan bergabung mengajar anak, remaja, dewasa, WHV, dan pekerja.",
-           "Online English tutor openings at Elevaree Academy. Apply to teach kids, teens, adults, WHV applicants, and professionals."),
-          "page-karir", main, head, nav, tail2)
+    build("lamar-tutor.html",
+          ("Lamar Jadi Tutor — Elevaree Academy", "Apply as a Tutor — Elevaree Academy"),
+          ("Formulir lamaran tutor bahasa Inggris Elevaree Academy. Isi data dan unggah CV (PDF).",
+           "Elevaree Academy English tutor application form. Fill in your details and upload your CV (PDF)."),
+          "page-apply", main, head, nav, tail2)

@@ -89,7 +89,7 @@
             </h1>
             <p class="hero__lead fade-in" style="--d:.7s" data-en="Elevaree is looking for English tutors for kids, teens, adults, Australia WHV applicants, and professionals. Teach online, in small classes, with materials ready.">Elevaree mencari tutor bahasa Inggris untuk anak, remaja, dewasa, calon peserta WHV Australia, dan pekerja. Mengajar online, kelas kecil, dan materi sudah siap.</p>
             <div class="hero__actions fade-in" style="--d:.85s">
-              <a href="#lamar" class="btn btn--maroon"><span data-en="Apply as a tutor">Lamar jadi tutor</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="lamar-tutor.html" class="btn btn--maroon"><span data-en="Apply as a tutor">Lamar jadi tutor</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a href="tentang.html" class="link-arrow" data-en="About Elevaree">Tentang Elevaree</a>
             </div>
           </div>
@@ -122,46 +122,15 @@
       </div>
     </section>
 
-    <section class="section" id="lamar">
+    <section class="cta-wrap" id="lamar">
       <div class="container">
-        <div class="head-split">
-          <p class="eyebrow" data-reveal data-en="Application form">Form lamaran</p>
+        <div class="cta" data-reveal>
           <div>
-            <h2 class="h2" data-reveal style="--delay:.06s" data-en="Apply to<br/>Teach">Lamar<br/>Jadi Tutor</h2>
-            <p class="k-lead" data-reveal data-en="Fill in the details honestly. Our team reads every application.">Isi data di bawah dengan jujur. Tim kami membaca setiap lamaran.</p>
+            <p class="cta__eyebrow" data-en="Join us">Bergabung</p>
+            <h2 class="cta__title" data-en="Ready to teach<br/>with Elevaree?">Siap mengajar<br/>bersama Elevaree?</h2>
+            <p class="cta__text" data-en="The application takes about 5 minutes. Have your CV ready as a PDF.">Pengisian lamaran hanya sekitar 5 menit. Siapkan CV dalam format PDF.</p>
           </div>
-        </div>
-        <div class="k-card" data-reveal>
-        <form class="k-form js-karir" novalidate autocomplete="on">
-          <div class="k-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-          <h3 class="k-form__h"><span data-en="About you">Data diri</span></h3>
-          <div class="urow"><div class="ufield"><input id="k-name" name="name" type="text" placeholder=" " maxlength="200" required autocomplete="name" /><label for="k-name"><span data-en="Full name">Nama lengkap</span></label><small class="err" aria-live="polite"></small></div><div class="ufield"><input id="k-wa" name="wa" type="tel" placeholder=" " maxlength="200" required autocomplete="tel" /><label for="k-wa"><span data-en="WhatsApp number">Nomor WhatsApp</span></label><small class="err" aria-live="polite"></small></div></div>
-          <div class="urow"><div class="ufield"><input id="k-email" name="email" type="email" placeholder=" " maxlength="200" required autocomplete="email" /><label for="k-email"><span data-en="Email">Email</span></label><small class="err" aria-live="polite"></small></div><div class="ufield"><input id="k-city" name="city" type="text" placeholder=" " maxlength="200" required autocomplete="address-level2" /><label for="k-city"><span data-en="City">Kota domisili</span></label><small class="err" aria-live="polite"></small></div></div>
-
-          <h3 class="k-form__h"><span data-en="Background">Latar belakang</span></h3>
-          <div class="urow"><div class="ufield ufield--sel"><select id="k-edu" name="edu" aria-label="Pendidikan terakhir" required><option value="" data-en="Highest education">Pendidikan terakhir</option><option value="sma" data-en="High school">SMA / SMK</option><option value="d3" data-en="Diploma">Diploma (D3)</option><option value="s1" data-en="Bachelor&#x27;s">Sarjana (S1)</option><option value="s2" data-en="Master&#x27;s or higher">Magister (S2) atau lebih</option></select><small class="err" aria-live="polite"></small></div><div class="ufield ufield--sel"><select id="k-exp" name="exp" aria-label="Pengalaman mengajar" required><option value="" data-en="Teaching experience">Pengalaman mengajar</option><option value="0" data-en="No experience yet">Belum ada pengalaman</option><option value="1" data-en="Under 1 year">Kurang dari 1 tahun</option><option value="2" data-en="1–3 years">1–3 tahun</option><option value="4" data-en="Over 3 years">Lebih dari 3 tahun</option></select><small class="err" aria-live="polite"></small></div></div>
-          <div class="urow"><div class="ufield"><input id="k-cert" name="cert" type="text" placeholder=" " maxlength="200" /><label for="k-cert"><span data-en="English certificate / score">Sertifikat / skor bahasa Inggris</span> <em data-en="(optional)">(opsional)</em></label><small class="err" aria-live="polite"></small></div><div class="ufield"><input id="k-major" name="major" type="text" placeholder=" " maxlength="200" /><label for="k-major"><span data-en="Major / field">Jurusan / bidang</span> <em data-en="(optional)">(opsional)</em></label><small class="err" aria-live="polite"></small></div></div>
-
-          <fieldset class="k-group"><legend><span data-en="Programmes you&#x27;d like to teach">Program yang ingin diajar</span></legend><div class="k-chips"><label class="k-chip"><input type="checkbox" name="programs" value="kids" /><span><span data-en="English for Kids">English for Kids</span></span></label><label class="k-chip"><input type="checkbox" name="programs" value="teens" /><span><span data-en="English for Teens">English for Teens</span></span></label><label class="k-chip"><input type="checkbox" name="programs" value="general" /><span><span data-en="General English">General English</span></span></label><label class="k-chip"><input type="checkbox" name="programs" value="pte" /><span><span data-en="PTE for WHV">PTE for WHV</span></span></label><label class="k-chip"><input type="checkbox" name="programs" value="business" /><span><span data-en="Business English">Business English</span></span></label></div><small class="err js-err-programs" aria-live="polite"></small></fieldset>
-          <fieldset class="k-group"><legend><span data-en="Available teaching times">Waktu mengajar yang tersedia</span></legend><div class="k-chips"><label class="k-chip"><input type="checkbox" name="times" value="pagi" /><span><span data-en="Morning">Pagi</span></span></label><label class="k-chip"><input type="checkbox" name="times" value="siang" /><span><span data-en="Midday">Siang</span></span></label><label class="k-chip"><input type="checkbox" name="times" value="sore" /><span><span data-en="Afternoon">Sore</span></span></label><label class="k-chip"><input type="checkbox" name="times" value="malam" /><span><span data-en="Evening">Malam</span></span></label></div><small class="err js-err-times" aria-live="polite"></small></fieldset>
-
-          <h3 class="k-form__h"><span data-en="About you as a tutor">Tentang kamu sebagai tutor</span></h3>
-          <div class="ufield"><textarea id="k-motivation" name="motivation" rows="4" placeholder=" " maxlength="900" required></textarea><label for="k-motivation"><span data-en="Why do you want to teach at Elevaree?">Kenapa ingin mengajar di Elevaree?</span></label><small class="err" aria-live="polite"></small></div>
-          <div class="urow"><div class="ufield"><input id="k-link" name="link" type="url" placeholder=" " maxlength="200" /><label for="k-link"><span data-en="CV / LinkedIn / intro video link">Tautan CV / LinkedIn / video perkenalan</span> <em data-en="(optional)">(opsional)</em></label><small class="err" aria-live="polite"></small></div><div class="ufield ufield--sel"><select id="k-source" name="source" aria-label="Tahu lowongan dari mana?"><option value="" data-en="How did you find us?">Tahu lowongan dari mana?</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="linkedin">LinkedIn</option><option value="teman" data-en="Friend / acquaintance">Teman / kenalan</option><option value="lainnya" data-en="Other">Lainnya</option></select><small class="err" aria-live="polite"></small></div></div>
-          <p class="k-note"><span data-en="Paste a Google Drive, LinkedIn, or YouTube link (unlisted is fine as long as we can open it).">Tempel tautan Google Drive, LinkedIn, atau YouTube (tidak publik pun boleh, asal bisa kami buka).</span></p>
-
-          <label class="lv-consent"><input type="checkbox" name="consent" /><span><span data-en="I agree that Elevaree may store my application details and contact me via WhatsApp or email about the tutor selection process.">Saya setuju Elevaree menyimpan data lamaran saya dan menghubungi saya lewat WhatsApp atau email terkait proses seleksi tutor.</span> <a href="kebijakan-privasi.html" target="_blank" rel="noopener"><span data-en="Privacy Policy">Kebijakan Privasi</span></a></span></label>
-          <small class="err js-consent-err" aria-live="polite"></small>
-
-          <button class="btn btn--maroon k-submit" type="submit"><span data-en="Submit application">Kirim lamaran</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="k-status js-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="k-done js-done" hidden>
-          <span class="k-done__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          <h3 data-en="Application sent. Thank you!">Lamaran terkirim. Terima kasih!</h3>
-          <p data-en="The Elevaree team will contact you via WhatsApp or email within a few working days if your profile is a match.">Tim Elevaree akan menghubungi lewat WhatsApp atau email dalam beberapa hari kerja jika profilmu cocok.</p>
-          <p class="k-done__ref"><span data-en="Application code:">Kode lamaran:</span> <b class="js-ref"></b></p>
-        </div>
+          <a href="lamar-tutor.html" class="btn btn--butter"><span data-en="Apply now">Lamar sekarang</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
@@ -255,6 +224,5 @@
   <script src="js/batches.js"></script>
   <script src="js/crm.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/karir.js"></script>
 </body>
 </html>
