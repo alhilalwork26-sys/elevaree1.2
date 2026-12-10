@@ -605,6 +605,7 @@
           <h1 class="reg-title">${L ? 'Waiting for verification' : 'Menunggu verifikasi'}</h1>
           <p class="reg-sub">${L ? "We'll verify your payment and send your class schedule on WhatsApp." : 'Tim kami akan memverifikasi pembayaranmu dan mengirim jadwal kelas lewat WhatsApp.'}</p>
           ${sumRows}
+          ${proofHTML(o, L)}
           <div class="final__actions"><a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--outline">${WA_ICO}<span>${L ? 'Resend confirmation' : 'Kirim ulang konfirmasi'}</span></a>${home}</div>
           <button type="button" class="reg-new js-new">${L ? 'Make a new registration' : 'Buat pendaftaran baru'}</button>
         </div>`;
@@ -687,6 +688,8 @@
 
         ${sumRows}
 
+        ${proofHTML(o, L)}
+
         <div class="final__actions">
           <button type="button" class="btn btn--wa js-paid">${WA_ICO}<span>${L ? "I've paid — confirm on WhatsApp" : 'Saya sudah bayar — konfirmasi'}</span></button>
           <button type="button" class="link-arrow js-new">${L ? 'Cancel & start over' : 'Batalkan & daftar ulang'}</button>
@@ -735,6 +738,46 @@
       if (el < 3000) requestAnimationFrame(frame); else cv.remove();
     })(t0);
   }
+
+  /* ---------- Unggah bukti bayar ke EIMS (Supabase: bucket bukti-bayar + fungsi submit_payment_proof) ---------- */
+  const proofOn = () => !!(C.crm && C.crm.url && C.crm.key);
+  const proofHTML = (o, L) => (!proofOn() || o.status === 'kelas percobaan') ? '' : `
+        <div class="proof">
+          <label class="legend" for="proof-file">${L ? 'Upload payment proof (optional)' : 'Unggah bukti pembayaran (opsional)'}</label>
+          <input id="proof-file" class="js-proof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+          <p class="reg-sub js-proof-msg" aria-live="polite">${o.proofSent ? (L ? 'Proof received. Thank you!' : 'Bukti diterima. Terima kasih!') : (L ? 'PDF, JPG, PNG or WEBP, max 5 MB.' : 'PDF, JPG, PNG atau WEBP, maksimal 5 MB.')}</p>
+        </div>`;
+  async function sendProof(file) {
+    const L = lang === 'en';
+    const msg = $('.js-proof-msg', finalEl);
+    const types = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+    const ext = types[file.type];
+    if (!ext || file.size > 5 * 1024 * 1024) { msg.textContent = L ? 'Use a PDF, JPG, PNG or WEBP up to 5 MB.' : 'Gunakan PDF, JPG, PNG atau WEBP, maksimal 5 MB.'; return; }
+    msg.textContent = L ? 'Uploading…' : 'Mengunggah…';
+    try {
+      const base = C.crm.url.replace(/\/$/, '');
+      const name = (crypto.randomUUID ? crypto.randomUUID() : null);
+      if (!name) throw new Error('uuid');
+      const path = name + '.' + ext;
+      const up = await fetch(`${base}/storage/v1/object/bukti-bayar/${path}`, {
+        method: 'POST', headers: { apikey: C.crm.key, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file,
+      });
+      if (!up.ok) throw new Error('upload');
+      const res = await fetch(`${base}/rest/v1/rpc/submit_payment_proof`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.crm.key },
+        body: JSON.stringify({ p_order_id: order.id, p_whatsapp: normWa(order.wa), p_path: path }),
+      });
+      if (!res.ok || (await res.json()) !== true) throw new Error('rpc');
+      order.proofSent = true; store.set('elv-order', order);
+      msg.textContent = L ? 'Proof received. Thank you!' : 'Bukti diterima. Terima kasih!';
+    } catch (err) {
+      msg.textContent = L ? 'Upload failed. Please try again, or send it on WhatsApp.' : 'Gagal mengunggah. Coba lagi, atau kirim lewat WhatsApp.';
+    }
+  }
+  finalEl.addEventListener('change', (e) => {
+    const input = e.target.closest('.js-proof');
+    if (input && input.files && input.files[0]) sendProof(input.files[0]);
+  });
 
   const WA_ICO = '<svg class="wa-ico" viewBox="0 0 24 24"><path d="M20 11.6a8.3 8.3 0 0 1-12.3 7.2L3.5 20l1.3-4A8.3 8.3 0 1 1 20 11.6z"/><path d="M9 8.3c-.3.9.1 2.4 1.5 3.8s2.9 1.9 3.8 1.6l.9-1.2-1.6-.9-.8.6a4.6 4.6 0 0 1-2.1-2.1l.6-.8-.9-1.6z"/></svg>';
   finalEl.addEventListener('click', (e) => {

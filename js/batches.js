@@ -49,24 +49,34 @@
   const SEATS_KEY = 'elv-seats';
   const SEATS_TTL = 60e3;
   let seatsReq = null;
-  /** Ambil jumlah kursi terisi dari Google Sheets. Gagal/tidak diatur → pakai angka manual saja. */
+  /* Gelombang yang ditiadakan di EIMS (kunci tanggal nominal 'YYYY-MM-DD'); tidak ditampilkan. */
+  let cancelled = [];
+  const CRM = (C.crm && C.crm.url && C.crm.key) ? C.crm : null;
+  /** Ambil kursi terisi dan gelombang yang ditiadakan dari EIMS (Supabase, fungsi public_seats); jika CRM tidak diatur,
+      dari Google Sheets. Gagal/tidak diatur → pakai angka manual saja. */
   function loadSeats({ force = false } = {}) {
-    if (!C.formEndpoint) return Promise.resolve(false);
+    if (!CRM && !C.formEndpoint) return Promise.resolve(false);
     if (!force) {
       try {
         const c = JSON.parse(sessionStorage.getItem(SEATS_KEY));
-        if (c && Date.now() - c.t < SEATS_TTL) { remote = c.booked || {}; return Promise.resolve(true); }
+        if (c && Date.now() - c.t < SEATS_TTL) { remote = c.booked || {}; cancelled = c.cancelled || []; return Promise.resolve(true); }
       } catch (e) { /* abaikan */ }
       if (seatsReq) return seatsReq;
     }
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 6000);
-    seatsReq = fetch(`${C.formEndpoint}${C.formEndpoint.includes('?') ? '&' : '?'}action=seats`, { signal: ctrl.signal })
+    const req = CRM
+      ? fetch(`${CRM.url.replace(/\/$/, '')}/rest/v1/rpc/public_seats`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CRM.key }, body: '{}', signal: ctrl.signal,
+        })
+      : fetch(`${C.formEndpoint}${C.formEndpoint.includes('?') ? '&' : '?'}action=seats`, { signal: ctrl.signal });
+    seatsReq = req
       .then((r) => r.json())
       .then((j) => {
         if (!j || !j.ok || !j.booked) return false;
         remote = j.booked;
-        try { sessionStorage.setItem(SEATS_KEY, JSON.stringify({ t: Date.now(), booked: remote })); } catch (e) { /* abaikan */ }
+        cancelled = Array.isArray(j.cancelled) ? j.cancelled : [];
+        try { sessionStorage.setItem(SEATS_KEY, JSON.stringify({ t: Date.now(), booked: remote, cancelled })); } catch (e) { /* abaikan */ }
         window.dispatchEvent(new Event('elv:seats'));
         return true;
       })
@@ -83,6 +93,7 @@
       startDays.forEach((day) => {
         const nominal = new Date(today.getFullYear(), today.getMonth() + k, day);
         const key = iso(nominal);
+        if (cancelled.indexOf(key) !== -1) return; // ditiadakan di EIMS
         const ov = (B.overrides || {})[key] || {};
         const start = ov.start ? parse(ov.start) : nextWeekday(nominal);
         const dates = sessionDates(start, sessions);
