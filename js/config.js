@@ -18,6 +18,14 @@ window.ELEVAREE = {
     key: 'sb_publishable_ZFVVMaNCD4nl1fmfEXK6Aw_2egj9_hz',
   },
 
+  // ---- KARIR TUTOR (karir.html) ----
+  // Lamaran tutor masuk ke CRM Supabase (blok crm di atas) sebagai lead bertanda 'tutor', dan ke Sheet "Pelamar Tutor" jika formEndpoint diisi.
+  // crmWebhook (opsional): URL webhook lain (Make / Zapier / n8n / dll) yang menerima JSON. Kosong = dilewati.
+  careers: {
+    crmWebhook: '',
+    crmSource: 'website-karir',
+  },
+
   // ---- TES LEVEL (tes-level.html) ----
   // Peserta mengisi data diri dulu (jadi data marketing, masuk Sheet "Tes Level"), lalu tes berjalan ketat.
   // Pembatasan di browser hanya pencegah, bukan jaminan mutlak.

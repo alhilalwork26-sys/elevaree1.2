@@ -17,6 +17,7 @@
     ['daftar.html', 'Pendaftaran'],
     ['tes-level.html', 'Tes level'],
     ['tentang.html', 'Tentang kami'],
+    ['karir.html', 'Karir tutor'],
     ['kebijakan-privasi.html', 'Kebijakan privasi'],
     ['syarat-ketentuan.html', 'Syarat & ketentuan'],
     ['404.html', 'Halaman 404'],

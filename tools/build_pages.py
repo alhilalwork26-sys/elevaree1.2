@@ -60,6 +60,11 @@ def cta(title, text, btn_attr='data-trial'):
 # ---------------------------------------------------------------------------
 # 2. TENTANG KAMI  (DRAF — sesuaikan dengan cerita asli Elevaree)
 # ---------------------------------------------------------------------------
+def page_karir_(head, nav, tail):
+    from build_karir import page_karir
+    page_karir(head, nav, tail, build, crumbs)
+
+
 def page_tentang(head, nav, tail):
     values = [
         (("Berani dulu", "Confidence first"), ("Salah itu bagian dari belajar. Kelas kami dibuat supaya peserta nyaman mencoba dan bicara.", "Mistakes are part of learning. Our classes make it comfortable to try and speak.")),
@@ -347,6 +352,7 @@ def main():
     head, nav, tail = shared_parts()
     # daftar.html sekarang halaman pendaftaran mandiri (ditulis manual + js/daftar.js), tidak dibuat di sini
     page_tentang(head, nav, tail)
+    page_karir_(head, nav, tail)
     legal_page("kebijakan-privasi.html", (("Kebijakan Privasi", "Privacy Policy"),),
                ("Cara Elevaree Academy mengumpulkan dan melindungi data pribadimu.", "How Elevaree Academy collects and protects your personal data."),
                PRIVACY, head, nav, tail, ("syarat-ketentuan.html", ("Baca Syarat & Ketentuan", "Read the Terms & Conditions")))

@@ -85,6 +85,13 @@ const LEVEL_COLUMNS = [
   ['level', 'Level'], ['score', 'Skor'], ['program', 'Rekomendasi program'], ['warnings', 'Peringatan pindah tab'], ['reason', 'Alasan berhenti'], ['lang', 'Bahasa'],
 ];
 
+const TUTOR_SHEET = 'Pelamar Tutor';
+const TUTOR_COLUMNS = [
+  ['sentAt', 'Waktu'], ['id', 'Kode lamaran'], ['status', 'Status'], ['name', 'Nama'], ['wa', 'WhatsApp'], ['email', 'Email'],
+  ['city', 'Kota'], ['edu', 'Pendidikan'], ['major', 'Jurusan'], ['exp', 'Pengalaman mengajar'], ['cert', 'Sertifikat / skor'],
+  ['programs', 'Program'], ['times', 'Waktu tersedia'], ['motivation', 'Motivasi'], ['link', 'CV / tautan'], ['from', 'Tahu dari'], ['lang', 'Bahasa'],
+];
+
 const LEAD_SHEET = 'Pendaftar';
 const LEAD_COLUMNS = [
   ['sentAt', 'Waktu daftar'], ['name', 'Nama'], ['for', 'Untuk'], ['child', 'Nama anak'], ['age', 'Usia anak'],
@@ -142,6 +149,7 @@ function doPost(e) {
     if (p.type === 'admin') return admin_(p);
     if (p.type === 'level') return saveLevel_(p);
     if (p.type === 'order') return saveOrder_(p);
+    if (p.type === 'tutor') return saveTutor_(p);
     appendRow_(sheet_(LEAD_SHEET, LEAD_COLUMNS), LEAD_COLUMNS, p);
     return ok_();
   } finally {
@@ -265,6 +273,18 @@ function saveLevel_(p) {
   }
   p.sentAt = new Date().toISOString();
   appendRow_(sheet, LEVEL_COLUMNS, p);
+  return ok_();
+}
+
+function saveTutor_(p) {
+  const sheet = sheet_(TUTOR_SHEET, TUTOR_COLUMNS);
+  const id = String(p.id || '').slice(0, 20);
+  if (!/^TR[A-Z0-9]{4,16}$/.test(id)) return ok_();
+  const ids = sheet.getLastRow() > 1 ? sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues() : [];
+  for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) return ok_(); // sudah tercatat
+  p.sentAt = new Date().toISOString();
+  p.status = 'Baru';
+  appendRow_(sheet, TUTOR_COLUMNS, p);
   return ok_();
 }
 
