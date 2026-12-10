@@ -64,6 +64,7 @@
     sessions: { id: 'sesi', en: 'sessions' },
     mins: { id: 'mnt', en: 'min' },
     emailBad: { id: 'Mohon masukkan alamat email yang valid.', en: 'Please enter a valid email address.' },
+    emailFail: { id: 'Maaf, belum berhasil terkirim. Coba lagi sebentar lagi.', en: 'Sorry, that did not go through. Please try again shortly.' },
     emailOk: { id: 'Terima kasih! Kami akan mengirim kabar terbaru ke email kamu.', en: 'Thank you! We\'ll send the latest news to your inbox.' },
   };
 
@@ -531,6 +532,20 @@
     ev.preventDefault();
     const input = $('input', form);
     if (!input.checkValidity() || !input.value.trim()) { msg.textContent = t(UI.emailBad); input.focus(); return; }
+    const email = input.value.trim();
+    const crm = CONFIG.crm || {};
+    // Masuk ke daftar pelanggan di EIMS (pintu subscribe_newsletter). Tanpa CRM: hanya menampilkan ucapan terima kasih (mode demo).
+    if (crm.url && crm.key) {
+      msg.textContent = '…';
+      fetch(crm.url.replace(/\/$/, '') + '/rest/v1/rpc/subscribe_newsletter', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: crm.key },
+        body: JSON.stringify({ p_email: email, p_lang: lang }),
+      }).then(async (r) => r.ok && (await r.json()) === true).catch(() => false).then((ok) => {
+        msg.textContent = ok ? t(UI.emailOk) : t(UI.emailFail);
+        if (ok) form.reset();
+      });
+      return;
+    }
     msg.textContent = t(UI.emailOk);
     form.reset();
   });
