@@ -1,6 +1,6 @@
 /* Elevaree — lamaran tutor (lamar-tutor.html): formulir 3 langkah + unggah CV PDF.
    CV diunggah ke Supabase Storage (bucket "tutor-cv"), data masuk ke tabel tutor_applications lewat RPC
-   submit_tutor_application (tools/supabase-tutor.sql). Cadangan: lead biasa (submit_lead) bertanda 'tutor'.
+   submit_tutor_application (tools/supabase-tutor.sql). Tidak ada cadangan ke Leads siswa (gagal = pelamar diminta mengirim ulang).
    Opsional: formEndpoint (Sheet "Pelamar Tutor") dan careers.crmWebhook (JSON).
    Tanpa CRM sama sekali = mode demo (data tersimpan di browser ini, CV tidak diunggah). */
 (() => {
@@ -162,15 +162,8 @@
           p_utm_source: u.get('utm_source'), p_utm_medium: u.get('utm_medium'), p_utm_campaign: u.get('utm_campaign'),
         }),
       }).then(async (r) => r.ok && (await r.json()) === true).catch(() => false);
-      jobs.push(viaTable.then((ok) => {
-        if (ok) return;
-        return window.ELEVAREE_CRM.send({
-          name: rec.name, wa: rec.wa, email: rec.email, objective: 'Lamaran tutor: ' + rec.programs, intakeKey: 'tutor',
-          intake: { applicationId: rec.id, status: rec.status, city: rec.city, education: rec.edu, major: rec.major, experience: rec.exp,
-            certificate: rec.cert, programs: rec.programs, times: rec.times, motivation: rec.motivation, link: rec.link, from: rec.from,
-            lang: rec.lang, cvPath },
-        }).then((ok2) => { if (!ok2) throw new Error('crm'); });
-      }));
+      // Tidak ada cadangan ke Leads siswa: kalau gagal, pelamar melihat pesan gagal dan boleh mengirim ulang.
+      jobs.push(viaTable.then((ok) => { if (!ok) throw new Error('crm'); }));
     }
     const plain = { ...rec, cv: cvFile ? cvFile.name : '' };
     if (C.formEndpoint) jobs.push(fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ ...plain, type: 'tutor' }) }));
