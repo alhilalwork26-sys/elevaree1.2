@@ -70,7 +70,7 @@
         <section class="reg-step" data-step="1" aria-labelledby="h-step-1" hidden>
           <p class="reg-eyebrow"><span>02</span> <span data-en="Package &amp; schedule">Paket &amp; jadwal</span></p>
           <h1 class="reg-title" id="h-step-1" data-en="Choose your package">Pilih paket belajarmu</h1>
-          <p class="reg-sub" data-en="Start with a free trial class, or register for the next batch (10 effective days over 2 weeks).">Mulai dari kelas percobaan gratis, atau langsung daftar gelombang berikutnya (10 hari efektif dalam 2 minggu).</p>
+          <p class="reg-sub" data-en="A free trial class is available for English for Kids. Or register straight away for the next batch: 10 learning days over 2 weeks.">Kelas percobaan gratis tersedia untuk English for Kids. Atau langsung daftar gelombang berikutnya: 10 hari belajar dalam 2 minggu.</p>
           <div class="opt-list opt-list--packs js-packs" role="radiogroup" aria-labelledby="h-step-1"></div>
 
           <!-- paket Gelombang: pilih gelombang & jam kelas -->
@@ -88,6 +88,15 @@
 
           <!-- Kelas percobaan: preferensi hari & waktu -->
           <div class="js-trial-only" hidden>
+          <div class="reg-req" role="note">
+            <p class="reg-req__title" data-en="Free trial class requirements">Syarat kelas percobaan gratis</p>
+            <ol>
+              <li data-en="For students in grades 3–6 of elementary school.">Untuk siswa kelas 3–6 SD.</li>
+              <li data-en="The student can already read.">Peserta sudah bisa membaca.</li>
+              <li data-en="One trial per child. Anyone who has joined a trial class before can't register again.">Satu anak satu kali. Peserta yang pernah ikut kelas percobaan tidak bisa mendaftar lagi.</li>
+              <li data-en="You must follow our Instagram, &lt;a href=&quot;https://instagram.com/elevaree.academy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@elevaree.academy&lt;/a&gt;.">Wajib follow Instagram <a href="https://instagram.com/elevaree.academy" target="_blank" rel="noopener">@elevaree.academy</a>.</li>
+            </ol>
+          </div>
           <fieldset class="reg-field">
             <legend data-en="Preferred days">Hari yang diinginkan</legend>
             <div class="chipset js-days"></div>
@@ -96,7 +105,7 @@
             <legend data-en="Preferred time">Waktu yang diinginkan</legend>
             <div class="chipset js-times"></div>
           </fieldset>
-          <p class="reg-note" data-en="We'll confirm the exact schedule with you on WhatsApp.">Jadwal pasti akan dikonfirmasi bersama lewat WhatsApp.</p>
+          <p class="reg-note" data-en="We'll confirm the exact schedule with you on WhatsApp.">Jadwal pasti kami konfirmasi lewat WhatsApp.</p>
           </div>
         </section>
 
@@ -168,6 +177,14 @@
             <legend data-en="Payment method">Metode pembayaran</legend>
             <div class="opt-list opt-list--pay js-pay" role="radiogroup"></div>
           </fieldset>
+
+          <div class="js-trial-agree-wrap" hidden>
+            <label class="check">
+              <input type="checkbox" class="js-trial-agree" />
+              <span data-en="The learner meets the requirements above, has never joined a trial class, and we have followed Instagram &lt;a href=&quot;https://instagram.com/elevaree.academy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;@elevaree.academy&lt;/a&gt;.">Peserta memenuhi syarat di atas, belum pernah ikut kelas percobaan, dan kami sudah follow Instagram <a href="https://instagram.com/elevaree.academy" target="_blank" rel="noopener">@elevaree.academy</a>.</span>
+            </label>
+            <small class="err js-trial-agree-err" aria-live="polite"></small>
+          </div>
 
           <label class="check">
             <input type="checkbox" class="js-agree" />

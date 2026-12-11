@@ -30,7 +30,7 @@
   const SESSIONS = BT ? BT.sessions : 10;
   const WEEKS = Math.ceil(SESSIONS / 5);
   const PACKS = {
-    trial: { name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: '1 sesi · termasuk tes penempatan', en: '1 session · includes placement test' }, price: () => 0 },
+    trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Gratis · 1 sesi live · termasuk tes penempatan', en: 'Free · 1 live session · includes placement test' }, price: () => 0 },
     batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0 },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
@@ -50,7 +50,8 @@
     next: { id: 'Lanjut', en: 'Continue' }, order: { id: 'Buat pesanan', en: 'Place order' }, sendTrial: { id: 'Kirim pendaftaran', en: 'Submit registration' },
     trialTitle: { id: 'Konfirmasi pendaftaran', en: 'Confirm registration' }, trialEyebrow: { id: 'Tinjau', en: 'Review' },
     payTitle: { id: 'Sedikit lagi!', en: 'Almost there!' }, payEyebrow: { id: 'Tinjau & bayar', en: 'Review & payment' },
-    noteTrial: { id: 'Kelas percobaan tidak dipungut biaya.', en: 'The trial class is free of charge.' },
+    noteTrial: { id: 'Gratis, tanpa biaya apa pun.', en: 'Free, no charges at all.' },
+    errTrialAgree: { id: 'Centang dulu pernyataan syarat kelas percobaan.', en: 'Please confirm the trial class requirements first.' },
     notePrice: { id: 'Harga dalam Rupiah, sudah termasuk materi.', en: 'Prices in IDR, materials included.' },
     errName: { id: 'Mohon isi nama lengkap.', en: 'Please enter your full name.' },
     errChild: { id: 'Mohon isi nama anak.', en: "Please enter your child's name." },
@@ -99,6 +100,9 @@
   if (params.get('program') === 'ielts') params.set('program', 'pte'); // tautan lama
   if (params.get('program') && PROGS.some((p) => p.key === params.get('program'))) { state.program = params.get('program'); if (state.step === 0) state.step = 1; }
   if (params.get('paket') && PACKS[params.get('paket')]) state.pack = params.get('paket');
+  // Kelas percobaan hanya untuk English for Kids: tautan paket=trial tanpa program langsung ke Kids, program lain tidak membawa paket ini
+  if (state.pack === 'trial' && params.get('paket') === 'trial' && !params.get('program')) { state.program = 'kids'; if (state.step === 0) state.step = 1; }
+  if (state.pack && PACKS[state.pack].only && PACKS[state.pack].only !== state.program) state.pack = '';
   // dari jadwal gelombang di halaman program: gelombang & jam kelas langsung terpilih
   if (params.get('gelombang') && state.program && BT) {
     const pb = BT.find(state.program, params.get('gelombang'));
@@ -173,7 +177,7 @@
   }
   function renderPacks() {
     const prog = state.program;
-    $('.js-packs').innerHTML = Object.entries(PACKS).map(([k, pk], i) => {
+    $('.js-packs').innerHTML = Object.entries(PACKS).filter(([, pk]) => !pk.only || pk.only === prog).map(([k, pk], i) => {
       const price = prog ? pk.price(prog) : 0;
       const was = pk.was && prog ? pk.was(prog) : 0;
       return `
@@ -271,6 +275,7 @@
     const trial = isTrial();
     $('.js-promo-wrap').hidden = trial || !Object.keys(C.promos || {}).length;
     $('.js-pay-wrap').hidden = trial;
+    $('.js-trial-agree-wrap').hidden = !trial;
     $('.js-step3-title').textContent = trial ? t(TX.trialTitle) : t(TX.payTitle);
     $('.js-step3-eyebrow').textContent = trial ? t(TX.trialEyebrow) : t(TX.payEyebrow);
     $('#r-promo').value = state.promo;
@@ -365,7 +370,7 @@
   /* ---------- Klik pilihan ---------- */
   document.addEventListener('click', (e) => {
     const prog = e.target.closest('[data-program]');
-    if (prog) { if (state.program !== prog.dataset.program) { state.batch = ''; state.slot = ''; } state.program = prog.dataset.program; save(); renderPrograms(); renderPacks(); renderSummary(); updateNav(); return; }
+    if (prog) { if (state.program !== prog.dataset.program) { state.batch = ''; state.slot = ''; } state.program = prog.dataset.program; if (state.pack && PACKS[state.pack].only && PACKS[state.pack].only !== state.program) state.pack = ''; save(); renderPrograms(); renderPacks(); renderSummary(); updateNav(); return; }
     const pk = e.target.closest('[data-pack]');
     if (pk) { state.pack = pk.dataset.pack; if (isTrial()) state.promo = ''; save(); renderPacks(); renderBatchPicker(); renderSummary(); renderAllLabels(); updateNav(); return; }
     const bt = e.target.closest('[data-batch]');
@@ -466,6 +471,7 @@
     if (!stepValid(s)) return;
     if (s === 2 && !validateData()) return;
     if (s === 3) {
+      if (isTrial() && !$('.js-trial-agree').checked) { $('.js-trial-agree-err').textContent = t(TX.errTrialAgree); $('.js-trial-agree').focus(); return; }
       if (!$('.js-agree').checked) { $('.js-agree-err').textContent = t(TX.errAgree); $('.js-agree').focus(); return; }
       if (form.elements.website.value) return; // bot
       nextBtn.classList.add('is-loading');
@@ -476,6 +482,7 @@
     goTo(s + 1);
   });
   $('.js-agree').addEventListener('change', () => { $('.js-agree-err').textContent = ''; });
+  $('.js-trial-agree').addEventListener('change', () => { $('.js-trial-agree-err').textContent = ''; });
 
   /* ---------- Pesanan ---------- */
   const makeId = () => {
@@ -499,6 +506,7 @@
         days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), level: levelText(),
         for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
         subtotal: o.subtotal, discount: o.discount, promo: o.promo, total: o.total, method: o.method, lang,
+        syarat: o.pack === 'trial' ? 'Menyatakan memenuhi syarat dan sudah follow IG' : '',
       },
     });
   }
@@ -567,7 +575,7 @@
   }
   function waMessage(o) {
     const L = lang === 'en';
-    if (o.status === 'kelas percobaan') return [L ? "Hi Elevaree! I've registered for a free trial class." : 'Halo Elevaree! Saya sudah mendaftar kelas percobaan gratis.', '', ...orderSummaryLines(o)].join('\n');
+    if (o.status === 'kelas percobaan') return [L ? "Hi Elevaree! I've registered for a free trial class." : 'Halo Elevaree! Saya sudah mendaftar kelas percobaan gratis.', '', ...orderSummaryLines(o), '', L ? 'The learner meets the requirements, and we have followed @elevaree.academy on Instagram.' : 'Peserta memenuhi syarat, dan kami sudah follow Instagram @elevaree.academy.'].join('\n');
     const head = L ? `Hi Elevaree! I've paid for order ${o.id} via ${o.method === 'qris' ? 'QRIS' : 'bank transfer'}. Here is my proof of payment:` : `Halo Elevaree! Saya sudah membayar pesanan ${o.id} lewat ${o.method === 'qris' ? 'QRIS' : 'transfer bank'}. Berikut bukti pembayarannya:`;
     return [head, '', ...orderSummaryLines(o), '', L ? '(attach payment screenshot)' : '(lampirkan foto bukti transfer)'].join('\n');
   }
@@ -591,7 +599,7 @@
           ${check}
           <p class="reg-eyebrow"><span>✓</span> ${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
           <h1 class="reg-title">${L ? 'See you in class, ' : 'Sampai jumpa di kelas, '}${esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0])}!</h1>
-          <p class="reg-sub">${L ? 'Send your details on WhatsApp so our team can schedule your placement test and trial class.' : 'Kirim datamu lewat WhatsApp supaya tim kami bisa menjadwalkan tes penempatan dan kelas percobaanmu.'}</p>
+          <p class="reg-sub">${L ? 'One last step: send your details on WhatsApp. Our team will schedule your placement test and trial class.' : 'Satu langkah lagi: kirim data ini lewat WhatsApp. Tim kami akan mengatur jadwal tes penempatan dan kelas percobaanmu.'}</p>
           ${sumRows}
           <div class="final__actions"><a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--wa">${WA_ICO}<span>${L ? 'Send on WhatsApp' : 'Kirim lewat WhatsApp'}</span></a>${home}</div>
         </div>`;
