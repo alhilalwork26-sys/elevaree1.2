@@ -35,6 +35,9 @@
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
   const TIMES = [['pagi', 'Pagi', 'Morning'], ['siang', 'Siang', 'Afternoon'], ['sore', 'Sore', 'Late afternoon'], ['malam', 'Malam', 'Evening']];
+  // Jadwal kelas percobaan: hanya hari dan waktu ini yang bisa dipilih (ubah di sini bila jadwalnya berganti).
+  const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '21', sel: '22', rab: '23' }, times: ['malam'] }, C.trial || {});
+  const dayName = ([k, i, e]) => (lang === 'en' ? e : i) + (TRIAL.dates[k] ? ' ' + TRIAL.dates[k] : '');
   const banks = (PAY.banks || []).filter((b) => b.number);
   const METHODS = [
     { key: 'transfer', name: { id: 'Transfer bank', en: 'Bank transfer' }, info: (PAY.banks || []).map((b) => b.bank).join(', ') || 'Bank', icon: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l9-5 9 5M7 13v4M12 13v4M17 13v4"/>' },
@@ -112,6 +115,9 @@
   if (params.get('kelas')) state.note = '';
   if (params.get('kelas') && !state.note) state.note = (lang === 'en' ? 'Interested in: ' : 'Tertarik kelas: ') + params.get('kelas');
   if (state.step > 3) state.step = 3;
+  // pilihan lama yang sudah tidak tersedia (tersimpan di browser) dibuang
+  state.days = state.days.filter((k) => TRIAL.days.includes(k));
+  state.times = state.times.filter((k) => TRIAL.times.includes(k));
   const save = () => store.set('elv-reg', state);
 
   /* ---------- Harga ---------- */
@@ -190,8 +196,8 @@
     }).join('');
   }
   function renderChips() {
-    $('.js-days').innerHTML = DAYS.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.days.includes(k) ? 'checked' : ''} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
-    $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
+    $('.js-days').innerHTML = DAYS.map((r) => `<label><input type="checkbox" value="${r[0]}" ${state.days.includes(r[0]) ? 'checked' : ''} ${TRIAL.days.includes(r[0]) ? '' : 'disabled'} /><span>${dayName(r)}</span></label>`).join('');
+    $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} ${TRIAL.times.includes(k) ? '' : 'disabled'} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
   }
   const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
   const openBatches = (program) => (BT ? BT.forProgram(program, { limit: 5 }).filter((b) => b.phase === 'open') : []);
@@ -250,7 +256,7 @@
       const d = batchData(o);
       return d ? `${BT.range(d, lang)} · ${slotText(d)}` : t(TX.flexible);
     }
-    const d = o.days.map((k) => { const r = DAYS.find((x) => x[0] === k); return lang === 'en' ? r[2] : r[1]; }).join(', ');
+    const d = o.days.map((k) => dayName(DAYS.find((x) => x[0] === k))).join(', ');
     const tm = o.times.map((k) => { const r = TIMES.find((x) => x[0] === k); return lang === 'en' ? r[2] : r[1]; }).join(', ');
     return [d, tm].filter(Boolean).join(' · ') || t(TX.flexible);
   };

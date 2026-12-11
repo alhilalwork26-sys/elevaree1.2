@@ -148,22 +148,6 @@
     return true;
   }
 
-  /* ---- tombol "Edit di admin" bagi admin yang sedang masuk ---- */
-  function adminPill() {
-    var on = false;
-    try { on = !!localStorage.getItem('elv-admin-on'); } catch (e) { /* abaikan */ }
-    if (!on || window.top !== window || /\/admin\.html$/.test(location.pathname)) return;
-    var file = (location.pathname.split('/').pop() || 'index.html');
-    var a = document.createElement('a');
-    a.href = 'admin.html#teks/' + file;
-    a.textContent = '✎ Edit halaman ini';
-    a.setAttribute('style', 'position:fixed;left:16px;bottom:16px;z-index:9999;background:#7a2438;color:#fff;font:700 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -10px rgba(90,30,45,.6);transition:transform .25s');
-    a.addEventListener('mouseenter', function () { a.style.transform = 'translateY(-2px)'; });
-    a.addEventListener('mouseleave', function () { a.style.transform = ''; });
-    document.body.appendChild(a);
-  }
-  adminPill();
-
   window.ELV_CONTENT = { isLeaf: isLeaf, preview: preview, locate: locate, hash: hash, norm: norm, clean: clean, keyOf: keyOf, cache: write, ov: ov, ovq: ovq };
 
   if (!C.formEndpoint) return;
