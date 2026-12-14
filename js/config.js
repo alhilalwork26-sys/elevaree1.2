@@ -18,6 +18,11 @@ window.ELEVAREE = {
     key: 'sb_publishable_ZFVVMaNCD4nl1fmfEXK6Aw_2egj9_hz',
   },
 
+  // ---- COMING SOON ----
+  // Program yang belum dibuka (tampil badge "Coming soon" beranimasi; pendaftaran dinonaktifkan).
+  // Hapus satu kunci dari daftar ini saat programnya sudah siap dibuka. Kunci: kids, teens, general, pte, business.
+  comingSoon: ['teens', 'general', 'pte', 'business'],
+
   // ---- KARIR TUTOR (karir.html) ----
   // Lamaran tutor masuk ke CRM Supabase (blok crm di atas) sebagai lead bertanda 'tutor', dan ke Sheet "Pelamar Tutor" jika formEndpoint diisi.
   // crmWebhook (opsional): URL webhook lain (Make / Zapier / n8n / dll) yang menerima JSON. Kosong = dilewati.

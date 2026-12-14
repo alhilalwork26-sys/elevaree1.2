@@ -772,6 +772,8 @@
       e.preventDefault();
       closeWaPop();
       const prog = trial.dataset.program;
+      const SLUGS = { teens: 'english-for-teens', general: 'general-english', pte: 'pte-for-whv', business: 'business-english' };
+      if ((CONFIG.comingSoon || []).includes(prog) && SLUGS[prog]) { location.href = SLUGS[prog] + '.html'; return; } // belum dibuka: lihat halaman programnya
       if (prog === 'unsure') { openWa(t(WA_MSG.consult)); return; }
       const q = new URLSearchParams();
       if (prog) q.set('program', prog);
@@ -1052,6 +1054,50 @@
     if (caps.length) el.textContent = Math.max(...caps);
     else (el.closest('li, .pdh__chip') || el).remove();
   });
+  /* ---------- Badge "Coming soon" (daftar di config.comingSoon) ---------- */
+  (function comingSoon() {
+    const SOON = CONFIG.comingSoon || [];
+    if (!SOON.length) return;
+    const SLUG = { kids: 'english-for-kids', teens: 'english-for-teens', general: 'general-english', pte: 'pte-for-whv', business: 'business-english' };
+    const slugs = SOON.map((k) => SLUG[k]).filter(Boolean);
+    const isSoonHref = (a) => slugs.some((s) => a.getAttribute('href') === s + '.html');
+    const pill = (cls = '') => `<span class="soon ${cls}" aria-label="Coming soon"><i></i><span class="soon__t"></span></span>`;
+    // kartu program di beranda
+    $$('.course').forEach((c) => {
+      const a = c.querySelector('a[href$=".html"]');
+      if (!a || !isSoonHref(a)) return;
+      c.classList.add('course--soon');
+      const art = c.querySelector('.course__art');
+      if (art) art.insertAdjacentHTML('afterbegin', pill('soon--card'));
+      const cta = c.querySelector('.course__cta');
+      if (cta) cta.remove();
+    });
+    // menu dropdown
+    $$('.dd__item').forEach((a) => {
+      if (isSoonHref(a)) { a.classList.add('is-soon'); a.querySelector('b').insertAdjacentHTML('beforeend', pill('soon--sm')); }
+    });
+    // program lain di halaman program
+    $$('a.pd-other').forEach((a) => {
+      if (isSoonHref(a)) { a.classList.add('is-soon'); a.insertAdjacentHTML('afterbegin', pill('soon--sm')); }
+    });
+    // halaman program yang belum dibuka: tombol daftar diganti
+    const page = location.pathname.replace(/^\//, '').replace(/\.html$/, '');
+    const here = SOON.find((k) => SLUG[k] === page);
+    if (here) {
+      document.body.classList.add('is-soon-page');
+      $$('[data-trial][data-program="' + here + '"]').forEach((b) => {
+        const lbl = document.createElement('span');
+        lbl.className = b.className + ' btn--soon';
+        lbl.setAttribute('aria-disabled', 'true');
+        lbl.innerHTML = '<i class="soon__dot"></i><span class="soon__t"></span>';
+        b.replaceWith(lbl);
+      });
+      const tags = $('.pdh__tags');
+      if (tags) tags.insertAdjacentHTML('afterbegin', pill('soon--hero'));
+      const lead = $('.pdh__lead');
+      if (lead) lead.insertAdjacentHTML('afterend', '<p class="soon-note"><span class="soon__t soon__t--msg"></span></p>');
+    }
+  })();
   renderJourney(0, false);
   if (lang === 'en') applyLang('en');
   const year = $('#year');

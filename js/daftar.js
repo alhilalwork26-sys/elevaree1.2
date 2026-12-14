@@ -19,6 +19,7 @@
 
   /* ---------- Data ---------- */
   const PRICES = C.prices || {};
+  const SOON = C.comingSoon || [];
   const PROGS = [
     { key: 'kids', title: 'English for Kids', img: 'prog-kids.webp', color: 'mustard', tag: { id: 'Usia 7–12 · Belajar sambil bermain', en: 'Ages 7–12 · Learn through play' } },
     { key: 'teens', title: 'English for Teens', img: 'prog-teens.webp', color: 'lime', tag: { id: 'Usia 13–17 · Diskusi & presentasi', en: 'Ages 13–17 · Discussion & presentation' } },
@@ -101,7 +102,7 @@
   if (order && !PACKS[order.pack]) { order = null; store.del('elv-order'); }
   const params = new URLSearchParams(location.search);
   if (params.get('program') === 'ielts') params.set('program', 'pte'); // tautan lama
-  if (params.get('program') && PROGS.some((p) => p.key === params.get('program'))) { state.program = params.get('program'); if (state.step === 0) state.step = 1; }
+  if (params.get('program') && PROGS.some((p) => p.key === params.get('program')) && !SOON.includes(params.get('program'))) { state.program = params.get('program'); if (state.step === 0) state.step = 1; }
   if (params.get('paket') && PACKS[params.get('paket')]) state.pack = params.get('paket');
   // Kelas percobaan hanya untuk English for Kids: tautan paket=trial tanpa program langsung ke Kids, program lain tidak membawa paket ini
   if (state.pack === 'trial' && params.get('paket') === 'trial' && !params.get('program')) { state.program = 'kids'; if (state.step === 0) state.step = 1; }
@@ -174,7 +175,8 @@
   const CHECK = '<span class="opt__check"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>';
   function renderPrograms() {
     $('.js-programs').innerHTML = PROGS.map((p, i) => `
-      <button type="button" class="opt${state.program === p.key ? ' is-on' : ''}" role="radio" aria-checked="${state.program === p.key}" data-program="${p.key}" style="--i:${i}">
+      <button type="button" class="opt${state.program === p.key ? ' is-on' : ''}${SOON.includes(p.key) ? ' opt--soon' : ''}" role="radio" aria-checked="${state.program === p.key}" data-program="${p.key}" style="--i:${i}"${SOON.includes(p.key) ? ' disabled aria-disabled="true"' : ''}>
+        ${SOON.includes(p.key) ? '<span class="soon soon--sm"><i></i><span class="soon__t"></span></span>' : ''}
         <span class="opt__thumb bg-${p.color}"><img src="assets/img/${p.img}" alt="" /></span>
         <span class="opt__body"><b>${esc(p.title)}</b><small>${esc(t(p.tag))}</small></span>
         <span class="opt__price"><small>${t(TX.from)}</small>${fmt(PRICES[p.key] || 0)}<small>${t(TX.perMonth)}</small></span>
@@ -504,8 +506,8 @@
   // hasil tes level (tes-level.html) ikut tercatat agar admin menempatkan murid di kelas yang tepat
   const levelText = () => { const l = store.get('elv-level'); return l && l.code ? `${l.code} (${l.score})` : ''; };
   function toCrm(o, extra = {}) {
-    if (!window.ELEVAREE_CRM) return;
-    window.ELEVAREE_CRM.send({
+    if (!window.ELEVAREE_CRM) return Promise.resolve(false);
+    return window.ELEVAREE_CRM.send({
       name: o.name, wa: normWa(o.wa), email: o.email, objective: o.note, intakeKey: 'order',
       intake: {
         orderId: o.id, status: extra.status || o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
@@ -517,8 +519,8 @@
     });
   }
   async function toSheet(o, extra = {}) {
-    toCrm(o, extra);
-    if (!C.formEndpoint) return;
+    const crm = toCrm(o, extra); // dikirim bersamaan dengan Google Sheets; diselesaikan sebelum halaman lanjut
+    if (!C.formEndpoint) { await crm; return; }
     const body = new URLSearchParams({
       type: 'order', orderId: o.id, status: o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
       days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), batchKey: o.batch || '', slotId: o.slot || '', level: levelText(), for: o.who === 'child' ? 'anak' : 'sendiri', name: o.name, child: o.child, age: o.age,
@@ -526,6 +528,7 @@
       method: o.method, lang, page: location.href, sentAt: new Date().toISOString(), ...extra,
     });
     try { await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body }); } catch (e) { /* tetap lanjut lewat WhatsApp */ }
+    await crm;
   }
   async function placeOrder() {
     const trial = isTrial();
