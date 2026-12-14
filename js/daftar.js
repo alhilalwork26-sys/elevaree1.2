@@ -606,7 +606,7 @@
       finalEl.innerHTML = `
         <div class="final final--center">
           ${check}
-          <p class="reg-eyebrow"><span>✓</span> ${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
+          <p class="reg-eyebrow">${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
           <h1 class="reg-title">${L ? 'See you in class, ' : 'Sampai jumpa di kelas, '}${esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0])}!</h1>
           <p class="reg-sub">${L ? 'One last step: send your details on WhatsApp. Our team will schedule your placement test and trial class.' : 'Satu langkah lagi: kirim data ini lewat WhatsApp. Tim kami akan mengatur jadwal tes penempatan dan kelas percobaanmu.'}</p>
           ${sumRows}
@@ -618,7 +618,7 @@
       finalEl.innerHTML = `
         <div class="final final--center">
           <div class="hourglass" aria-hidden="true"><span></span></div>
-          <p class="reg-eyebrow"><span>✓</span> ${L ? 'Payment confirmation sent' : 'Konfirmasi pembayaran terkirim'}</p>
+          <p class="reg-eyebrow">${L ? 'Payment confirmation sent' : 'Konfirmasi pembayaran terkirim'}</p>
           <h1 class="reg-title">${L ? 'Waiting for verification' : 'Menunggu verifikasi'}</h1>
           <p class="reg-sub">${L ? "We'll verify your payment and send your class schedule on WhatsApp." : 'Tim kami akan memverifikasi pembayaranmu dan mengirim jadwal kelas lewat WhatsApp.'}</p>
           ${sumRows}
