@@ -372,8 +372,8 @@
           ${foundation}
           <p class="lv-rec__batch"><i></i>${batchLine}</p>
           <div class="lv-rec__cta">
-            <a class="btn btn--maroon" href="daftar.html?${q}&paket=batch"><span>${t(TX.join)}</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn--outline" href="daftar.html?${q}&paket=trial"><span>${t(TX.trial)}</span></a>
+            ${(C.comingSoon || []).includes(rec.prog) ? `<span class="btn btn--soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="soon__t"></span></span>` : `<a class="btn btn--maroon" href="daftar.html?${q}&paket=batch"><span>${t(TX.join)}</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--outline" href="daftar.html?${q}&paket=trial"><span>${t(TX.trial)}</span></a>`}
           </div>
           <a class="link-arrow lv-rec__more" href="${p.slug}.html">${t(TX.detail)}</a>
         </div>

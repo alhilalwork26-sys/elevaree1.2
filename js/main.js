@@ -389,8 +389,9 @@
     const prog = { kids: 'kids', teens: 'teens', adult: 'general', whv: 'pte', work: 'business' }[c.cat];
     const nSess = window.ELV_BATCH ? ELV_BATCH.sessions : 10;
     const priceK = 'Rp' + Math.round(((CONFIG.prices || {})[prog] || 0) / 1000) + 'K';
-    return `<a href="#kontak" class="ccard" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}>
-      <div class="ccard__head bg-${c.color}">
+    const soon = (CONFIG.comingSoon || []).includes(prog) ? '<span class="soon soon--sm soon--ccard"><i></i><span class="soon__t"></span></span>' : '';
+    return `<a href="#kontak" class="ccard${soon ? ' is-soon' : ''}" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}>
+      <div class="ccard__head bg-${c.color}">${soon}
         <img class="ccard__img" src="assets/img/${c.img}" alt="" loading="lazy" draggable="false" />
         <span class="ccard__icon"><svg viewBox="0 0 24 24">${ICONS[c.icon]}</svg></span>
         <p class="ccard__tagline">${t(c.tag)}</p>
@@ -876,6 +877,11 @@
       <small class="slot__teacher">${s.teacher || ''}</small>
       <span class="slot__seats"><span class="slot__bar"><i style="--fill:${fill}%"></i></span><em>${seats}</em></span>
       <span class="slot__cta">${s.full ? t(BT.waitlist) : t(BT.choose)} →</span>`;
+    if ((CONFIG.comingSoon || []).includes(key)) return `<div class="slot is-soon" style="--i:${i}" aria-disabled="true" aria-label="${label}">
+      <span class="slot__time">${ELV_BATCH.timeLabel(s)}<span> WIB</span></span>
+      <b class="slot__level">${tn}${s.level ? ` · Level ${s.level}` : ''}</b>
+      <small class="slot__teacher">${s.teacher || ''}</small>
+      <span class="slot__cta slot__cta--soon"><span class="soon__t"></span></span></div>`;
     if (s.full) return `<button type="button" class="slot is-full" style="--i:${i}" data-waitlist="${label}" aria-label="${label}, ${t(BT.full)}">${inner}</button>`;
     const q = new URLSearchParams({ program: key, paket: 'batch', gelombang: b.key, slot: s.id });
     return `<a class="slot${s.low ? ' is-low' : ''}" style="--i:${i}" href="daftar.html?${q}" aria-label="${label}, ${seats}">${inner}</a>`;
@@ -1085,13 +1091,14 @@
     const here = SOON.find((k) => SLUG[k] === page);
     if (here) {
       document.body.classList.add('is-soon-page');
-      $$('[data-trial][data-program="' + here + '"]').forEach((b) => {
+      const lock = (b) => {
         const lbl = document.createElement('span');
-        lbl.className = b.className + ' btn--soon';
+        lbl.className = b.className.replace(/\bbtn--(maroon|butter|light|outline)\b/g, '').replace('buy__main', 'buy__main') + ' btn--soon';
         lbl.setAttribute('aria-disabled', 'true');
-        lbl.innerHTML = '<i class="soon__dot"></i><span class="soon__t"></span>';
+        lbl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="soon__t"></span>';
         b.replaceWith(lbl);
-      });
+      };
+      $$('[data-trial][data-program="' + here + '"], a[href^="daftar.html?program=' + here + '"], a.buy__main').forEach(lock);
       const tags = $('.pdh__tags');
       if (tags) tags.insertAdjacentHTML('afterbegin', pill('soon--hero'));
       const lead = $('.pdh__lead');

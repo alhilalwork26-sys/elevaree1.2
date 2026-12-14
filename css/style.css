@@ -2061,3 +2061,22 @@ html[lang="en"] .btn--soon .soon__t::before { content: "Coming soon"; }
 .opt--soon:hover { transform: none; border-color: var(--line); }
 .opt--soon .soon { position: absolute; top: -10px; right: 14px; z-index: 2; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .soon, .soon::after, .soon > i::before, .soon__dot::before, .soon-note { animation: none !important; } }
+
+/* ---------- Tombol & elemen terkunci (Coming soon) ---------- */
+.btn--soon { position: relative; overflow: hidden; gap: 9px; border-style: solid; border-width: 1.5px; border-color: rgba(109, 31, 51, .35); background: repeating-linear-gradient(135deg, var(--blush) 0 10px, transparent 10px 20px) !important; background-size: 200% 100%; animation: soonStripe 2.4s linear infinite; }
+.btn--soon svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: soonLock 2.6s ease-in-out infinite; transform-origin: 50% 70%; }
+.btn--soon .soon__t { font-weight: 700; letter-spacing: .01em; }
+@keyframes soonStripe { to { background-position: 28px 0; } }
+@keyframes soonLock { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-12deg); } 86% { transform: rotate(10deg); } 94% { transform: rotate(-5deg); } }
+.slot.is-soon { cursor: not-allowed; opacity: .62; filter: grayscale(.35); }
+.slot.is-soon:hover { transform: none; box-shadow: none; }
+.slot__cta--soon { color: var(--accent-text); font-weight: 700; }
+.slot__cta--soon .soon__t::before { content: "🔒 Segera hadir"; }
+html[lang="en"] .slot__cta--soon .soon__t::before { content: "🔒 Coming soon"; }
+.ccard.is-soon { cursor: pointer; }
+.ccard.is-soon .ccard__img { filter: saturate(.75); }
+.soon--ccard { position: absolute; top: 14px; right: 14px; z-index: 3; margin: 0; }
+.buy .btn--soon, .pdh__foot .btn--soon { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .btn--soon, .btn--soon svg { animation: none !important; } }
+/* halaman program yang belum dibuka: sembunyikan status "Dibuka" / sisa kursi pada jadwal */
+.is-soon-page .bt-badge, .is-soon-page .bt-tab small { display: none; }
