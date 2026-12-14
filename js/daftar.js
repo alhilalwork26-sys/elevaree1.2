@@ -603,14 +603,47 @@
     const home = `<a href="index.html" class="link-arrow">${L ? 'Back to home' : 'Kembali ke beranda'}</a>`;
 
     if (o.status === 'kelas percobaan') {
+      const who = esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0]);
+      const sched = esc(scheduleText(o));
+      const copyIco = '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+      const confetti = Array.from({ length: 14 }, (_, i) => {
+        const ang = (i / 14) * Math.PI * 2, r = 74 + (i % 3) * 16;
+        const cols = ['#6d1f33', '#e8b4be', '#d9f09a', '#f6c453', '#b4405d'];
+        return `<i style="--x:${Math.round(Math.cos(ang) * r)}px;--y:${Math.round(Math.sin(ang) * r)}px;--c:${cols[i % cols.length]};--d:${(i % 5) * 40}ms;--r:${(i * 47) % 360}deg"></i>`;
+      }).join('');
+      const steps = [
+        [L ? 'Send your details on WhatsApp' : 'Kirim data lewat WhatsApp', L ? 'Takes 10 seconds — the message is already prepared.' : 'Cukup 10 detik, pesannya sudah disiapkan.', 'now'],
+        [L ? 'We schedule your placement test' : 'Tim menjadwalkan tes penempatan', L ? 'Our team replies on WhatsApp to confirm.' : 'Tim kami membalas lewat WhatsApp untuk konfirmasi.', ''],
+        [L ? 'Join your free trial class' : 'Ikut kelas percobaan gratis', sched, ''],
+      ];
       finalEl.innerHTML = `
-        <div class="final final--center">
-          ${check}
-          <p class="reg-eyebrow">${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
-          <h1 class="reg-title">${L ? 'See you in class, ' : 'Sampai jumpa di kelas, '}${esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0])}!</h1>
-          <p class="reg-sub">${L ? 'One last step: send your details on WhatsApp. Our team will schedule your placement test and trial class.' : 'Satu langkah lagi: kirim data ini lewat WhatsApp. Tim kami akan mengatur jadwal tes penempatan dan kelas percobaanmu.'}</p>
-          ${sumRows}
-          <div class="final__actions"><a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--wa">${WA_ICO}<span>${L ? 'Send on WhatsApp' : 'Kirim lewat WhatsApp'}</span></a>${home}</div>
+        <div class="final final--center final--ok">
+          <div class="ok-hero">
+            <span class="ok-conf" aria-hidden="true">${confetti}</span>
+            <span class="ok-ring" aria-hidden="true"></span>
+            ${check}
+          </div>
+          <p class="ok-pill"><i></i>${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
+          <h1 class="reg-title">${L ? 'See you in class, ' : 'Sampai jumpa di kelas, '}${who}!</h1>
+          <p class="reg-sub">${L ? 'One last step: send your details on WhatsApp so our team can schedule your placement test and trial class.' : 'Satu langkah lagi: kirim data ini lewat WhatsApp agar tim kami bisa mengatur tes penempatan dan kelas percobaanmu.'}</p>
+          <a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--wa ok-wa">${WA_ICO}<span>${L ? 'Send on WhatsApp' : 'Kirim lewat WhatsApp'}</span><svg class="ok-wa__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="ok-ticket" role="group" aria-label="${L ? 'Registration details' : 'Detail pendaftaran'}">
+            <div class="ok-ticket__top">
+              <div><small>${L ? 'Order no.' : 'No. pesanan'}</small><b>${o.id}</b></div>
+              <button type="button" class="ok-copy" data-copy="${o.id}" aria-label="${L ? 'Copy order number' : 'Salin nomor pesanan'}">${copyIco}<span>${L ? 'Copy' : 'Salin'}</span></button>
+            </div>
+            <div class="ok-ticket__cut" aria-hidden="true"></div>
+            <dl class="ok-ticket__rows">
+              <div><dt>Program</dt><dd>${esc(prog.title)} · ${esc(t(PACKS[o.pack].name))}</dd></div>
+              <div><dt>${L ? 'Schedule' : 'Jadwal'}</dt><dd>${sched}</dd></div>
+              <div><dt>${L ? 'Price' : 'Biaya'}</dt><dd class="ok-free">${L ? 'Free' : 'Gratis'}</dd></div>
+            </dl>
+          </div>
+          <div class="ok-next">
+            <h2>${L ? 'What happens next' : 'Apa selanjutnya?'}</h2>
+            <ol>${steps.map((st, i) => `<li class="${st[2]}" style="--i:${i}"><span class="ok-next__n">${i + 1}</span><div><b>${st[0]}</b><small>${st[1]}</small></div></li>`).join('')}</ol>
+          </div>
+          <div class="final__actions">${home}</div>
         </div>`;
       return;
     }
