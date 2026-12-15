@@ -64,6 +64,8 @@
     errEmail: { id: 'Mohon isi email yang valid untuk bukti pembayaran.', en: 'Please enter a valid email for your receipt.' },
     errEmailFmt: { id: 'Format email belum benar.', en: 'Please check the email format.' },
     errAgree: { id: 'Centang persetujuan ini untuk melanjutkan.', en: 'Please tick this to continue.' },
+    daysNote: { id: 'Kelas percobaan berlangsung 3 hari berturut-turut, jadi ketiga hari ini wajib diikuti.', en: 'The trial runs on 3 consecutive days, so all three days are required.' },
+    errDays: { id: 'Kelas percobaan harus diikuti 3 hari penuh.', en: 'The trial class must be attended on all 3 days.' },
     errTime: { id: 'Pilih minimal satu waktu belajar.', en: 'Pick at least one preferred time.' },
     promoOk: { id: 'Kode promo dipakai.', en: 'Promo code applied.' }, promoBad: { id: 'Kode promo tidak ditemukan.', en: 'Promo code not found.' },
     promoTrial: { id: 'Kode promo hanya untuk paket berbayar.', en: 'Promo codes apply to paid packages only.' },
@@ -198,6 +200,8 @@
     }).join('');
   }
   function renderChips() {
+    if (isTrial()) state.days = TRIAL.days.slice(); // kelas percobaan: wajib 3 hari
+    const dn = $('.js-days-note'); if (dn) { dn.hidden = !isTrial(); dn.textContent = t(TX.daysNote); }
     $('.js-days').innerHTML = DAYS.map((r) => `<label><input type="checkbox" value="${r[0]}" ${state.days.includes(r[0]) ? 'checked' : ''} ${TRIAL.days.includes(r[0]) ? '' : 'disabled'} /><span>${dayName(r)}</span></label>`).join('');
     $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} ${TRIAL.times.includes(k) ? '' : 'disabled'} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
   }
@@ -403,6 +407,11 @@
   [['.js-days', 'days'], ['.js-times', 'times']].forEach(([sel, key]) => {
     $(sel).addEventListener('change', () => {
       state[key] = $$(`${sel} input:checked`).map((c) => c.value);
+      if (key === 'days' && isTrial() && state.days.length < TRIAL.days.length) { // 3 hari wajib: kembalikan
+        state.days = TRIAL.days.slice();
+        $$('.js-days input').forEach((c) => { c.checked = state.days.includes(c.value); });
+        toast(t(TX.errDays));
+      }
       save(); renderSummary(); updateNav();
       $('.js-times').closest('.reg-field').classList.remove('is-invalid');
     });
@@ -475,6 +484,7 @@
   nextBtn.addEventListener('click', async () => {
     const s = state.step;
     if (s === 1 && state.pack === 'batch' && !(state.batch && state.slot)) { toast(t(TX.errSlot)); return; }
+    if (s === 1 && state.pack === 'trial' && state.days.length < TRIAL.days.length) { toast(t(TX.errDays)); return; }
     if (s === 1 && state.pack === 'trial' && !state.times.length) { $('.js-times').closest('.reg-field').classList.add('is-invalid'); toast(t(TX.errTime)); return; }
     if (!stepValid(s)) return;
     if (s === 2 && !validateData()) return;
