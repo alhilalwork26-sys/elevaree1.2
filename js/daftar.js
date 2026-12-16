@@ -55,6 +55,9 @@
     trialTitle: { id: 'Konfirmasi pendaftaran', en: 'Confirm registration' }, trialEyebrow: { id: 'Tinjau', en: 'Review' },
     payTitle: { id: 'Sedikit lagi!', en: 'Almost there!' }, payEyebrow: { id: 'Tinjau & bayar', en: 'Review & payment' },
     noteTrial: { id: 'Gratis, tanpa biaya apa pun.', en: 'Free, no charges at all.' },
+    errIg: { id: 'Unggah bukti follow Instagram dulu.', en: 'Please upload your Instagram follow proof first.' },
+    errIgFile: { id: 'Gunakan gambar JPG, PNG atau WEBP, maksimal 5 MB.', en: 'Use a JPG, PNG or WEBP image up to 5 MB.' },
+    errIgUpload: { id: 'Bukti follow gagal diunggah. Coba lagi sebentar lagi.', en: 'Could not upload your follow proof. Please try again in a moment.' },
     errTrialAgree: { id: 'Centang dulu pernyataan syarat kelas percobaan.', en: 'Please confirm the trial class requirements first.' },
     notePrice: { id: 'Harga dalam Rupiah, sudah termasuk materi.', en: 'Prices in IDR, materials included.' },
     errName: { id: 'Mohon isi nama lengkap.', en: 'Please enter your full name.' },
@@ -489,6 +492,7 @@
     if (!stepValid(s)) return;
     if (s === 2 && !validateData()) return;
     if (s === 3) {
+      if (isTrial() && !igFile) { $('.js-ig-err').textContent = t(TX.errIg); $('.js-ig-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (isTrial() && !$('.js-trial-agree').checked) { $('.js-trial-agree-err').textContent = t(TX.errTrialAgree); $('.js-trial-agree').focus(); return; }
       if (!$('.js-agree').checked) { $('.js-agree-err').textContent = t(TX.errAgree); $('.js-agree').focus(); return; }
       if (form.elements.website.value) return; // bot
@@ -501,6 +505,56 @@
   });
   $('.js-agree').addEventListener('change', () => { $('.js-agree-err').textContent = ''; });
   $('.js-trial-agree').addEventListener('change', () => { $('.js-trial-agree-err').textContent = ''; });
+
+  /* ---------- Bukti follow Instagram (wajib untuk kelas percobaan) ---------- */
+  const IG_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  let igFile = null;
+  let igThumb = '';
+  // cek isi berkas sungguhan (bukan sekadar nama): JPEG, PNG atau WEBP
+  async function igLooksRight(file) {
+    try {
+      const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const jpg = b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+      const png = b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+      const webp = b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50;
+      return jpg || png || webp;
+    } catch (e) { return false; }
+  }
+  function igClear() {
+    igFile = null;
+    if (igThumb) { URL.revokeObjectURL(igThumb); igThumb = ''; }
+    const inp = $('.js-ig'); if (inp) inp.value = '';
+    $('.js-ig-file').hidden = true; $('.js-ig-drop').hidden = false;
+  }
+  async function igPick(file) {
+    const err = $('.js-ig-err'); err.textContent = '';
+    if (!file) return;
+    if (!IG_TYPES[file.type] || file.size > 5 * 1024 * 1024 || !(await igLooksRight(file))) { igClear(); err.textContent = t(TX.errIgFile); return; }
+    igClear();
+    igFile = file;
+    igThumb = URL.createObjectURL(file);
+    $('.js-ig-thumb').src = igThumb;
+    $('.js-ig-name').textContent = file.name;
+    $('.js-ig-size').textContent = file.size >= 1048576 ? (file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(file.size / 1024)) + ' KB';
+    $('.js-ig-file').hidden = false; $('.js-ig-drop').hidden = true;
+  }
+  $('.js-ig').addEventListener('change', (e) => igPick(e.target.files && e.target.files[0]));
+  $('.js-ig-rm').addEventListener('click', () => { igClear(); $('.js-ig').focus(); });
+  const igDrop = $('.js-ig-drop');
+  ['dragenter', 'dragover'].forEach((ev) => igDrop.addEventListener(ev, (e) => { e.preventDefault(); igDrop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((ev) => igDrop.addEventListener(ev, (e) => { e.preventDefault(); igDrop.classList.remove('is-over'); }));
+  igDrop.addEventListener('drop', (e) => igPick(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
+  // Berkas disimpan di bucket privat CRM (hanya tim yang bisa membuka). Mengembalikan nama berkas, atau '' bila CRM belum diatur (mode demo).
+  async function uploadIg(file) {
+    if (!(C.crm && C.crm.url && C.crm.key)) return '';
+    if (!crypto.randomUUID) throw new Error('uuid');
+    const path = crypto.randomUUID() + '.' + IG_TYPES[file.type];
+    const up = await fetch(`${C.crm.url.replace(/\/$/, '')}/storage/v1/object/bukti-bayar/${path}`, {
+      method: 'POST', headers: { apikey: C.crm.key, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file,
+    });
+    if (!up.ok) throw new Error('upload');
+    return path;
+  }
 
   /* ---------- Pesanan ---------- */
   const makeId = () => {
@@ -525,6 +579,7 @@
         for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
         subtotal: o.subtotal, discount: o.discount, promo: o.promo, total: o.total, method: o.method, lang,
         syarat: o.pack === 'trial' ? 'Menyatakan memenuhi syarat dan sudah follow IG' : '',
+        igProof: o.igProof || '',
       },
     });
   }
@@ -535,7 +590,7 @@
       type: 'order', orderId: o.id, status: o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
       days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), batchKey: o.batch || '', slotId: o.slot || '', level: levelText(), for: o.who === 'child' ? 'anak' : 'sendiri', name: o.name, child: o.child, age: o.age,
       wa: normWa(o.wa), email: o.email, note: o.note, subtotal: o.subtotal, discount: o.discount, promo: o.promo, unique: o.unique, total: o.total,
-      method: o.method, lang, page: location.href, sentAt: new Date().toISOString(), ...extra,
+      method: o.method, lang, igProof: o.igProof || '', page: location.href, sentAt: new Date().toISOString(), ...extra,
     });
     try { await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body }); } catch (e) { /* tetap lanjut lewat WhatsApp */ }
     await crm;
@@ -551,6 +606,11 @@
       if (!cb || cb.phase !== 'open' || !cs || cs.full) { toast(t(TX.batchGone)); state.batch = ''; state.slot = ''; save(); renderAll(); goTo(1); return; }
       bd = { batch: cb, slot: cs };
     }
+    let igProof = '';
+    if (trial) {
+      if (!igFile) { toast(t(TX.errIg)); goTo(3); return; }
+      try { igProof = await uploadIg(igFile); } catch (e) { toast(t(TX.errIgUpload)); return; }
+    }
     const sub = subtotal(); const disc = discount(sub);
     const unique = !trial && PAY.uniqueCode !== false ? 100 + Math.floor(Math.random() * 900) : 0;
     order = {
@@ -561,6 +621,7 @@
       name: state.name.trim(), child: state.child.trim(), age: state.age, wa: state.wa.trim(), email: state.email.trim(), note: state.note.trim(),
       subtotal: sub, discount: disc, promo: disc ? state.promo : '', unique, total: sub - disc + unique,
       method: trial ? 'trial' : state.method, status: trial ? 'kelas percobaan' : 'menunggu pembayaran',
+      igProof,
     };
     store.set('elv-order', order);
     await Promise.all([toSheet(order), new Promise((r) => setTimeout(r, 700))]);
@@ -854,7 +915,7 @@
     }
     if (e.target.closest('.js-new')) {
       store.del('elv-order'); order = null;
-      state = Object.assign({}, blank); save(); fillForm(); $('.js-agree').checked = false;
+      state = Object.assign({}, blank); save(); fillForm(); $('.js-agree').checked = false; igClear();
       renderAll(); goTo(0);
     }
   });

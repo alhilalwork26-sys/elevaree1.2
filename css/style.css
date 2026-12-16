@@ -2131,3 +2131,12 @@ html[lang="en"] .slot__cta--soon .soon__t::before { content: "🔒 Coming soon";
 .ok-next small { display: block; margin-top: 3px; font-size: .84rem; color: var(--muted); line-height: 1.5; }
 @media (max-width: 560px) { .ok-ticket__top, .ok-ticket__rows { padding-left: 18px; padding-right: 18px; } .ok-wa { width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .ok-ring, .ok-pill i, .ok-wa::before, .ok-conf i, .ok-next li.now .ok-next__n { animation: none !important; } .ok-conf { display: none; } }
+
+/* Bukti follow Instagram (kelas percobaan) */
+.ig-proof { position: relative; display: grid; gap: 10px; margin-bottom: 18px; padding: 18px; border-radius: 22px; border: 1.5px solid var(--line); background: #fff; }
+.ig-proof .legend { margin: 0; font-weight: 600; }
+.ig-proof .legend em { font-style: normal; font-weight: 500; color: var(--accent-text); }
+.ig-proof .reg-sub { margin: 0; }
+.ig-file { margin: 0; }
+.ig-thumb { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--soft); border: 1px solid var(--line); }
+.ig-proof .reg-sub { font-size: .88rem; line-height: 1.55; }
