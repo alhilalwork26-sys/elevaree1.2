@@ -3,8 +3,13 @@
    Isi bagian bertanda GANTI / CONTOH sebelum website online.
    ========================================================= */
 window.ELEVAREE = {
-  // Nomor WhatsApp Elevaree, format internasional tanpa + / spasi. GANTI, contoh: '6281234567890'.
-  // Selama kosong, WhatsApp terbuka dengan pesan siap kirim dan pengguna memilih kontak sendiri.
+  // Nomor WhatsApp admin, format internasional tanpa + / spasi. Pengunjung dibagi acak ke salah satu admin,
+  // dan pengunjung yang sama selalu diarahkan ke admin yang sama.
+  waAdmins: [
+    '6285813369506', // Admin 1
+    '6288298989171', // Admin 2
+  ],
+  // Isi hanya jika SEMUA chat ingin masuk ke satu nomor saja. Kosong = dibagi ke waAdmins.
   waNumber: '',
 
   // URL Web App Google Apps Script (tools/google-sheets-form.gs) agar pendaftar & pesanan tercatat di Google Sheets.
@@ -122,3 +127,15 @@ window.ELEVAREE = {
     gatewayEndpoint: '',
   },
 };
+
+(function (C) {
+  var list = C.waAdmins || [];
+  if (C.waNumber || !list.length) return;
+  var i = -1;
+  try { i = parseInt(window.localStorage.getItem('elv-wa-admin'), 10); } catch (e) { /* abaikan */ }
+  if (!(i >= 0 && i < list.length)) {
+    i = Math.floor(Math.random() * list.length);
+    try { window.localStorage.setItem('elv-wa-admin', String(i)); } catch (e) { /* abaikan */ }
+  }
+  C.waNumber = list[i];
+})(window.ELEVAREE);
