@@ -109,6 +109,8 @@
   if (params.get('program') === 'ielts') params.set('program', 'pte'); // tautan lama
   if (params.get('program') && PROGS.some((p) => p.key === params.get('program')) && !SOON.includes(params.get('program'))) { state.program = params.get('program'); if (state.step === 0) state.step = 1; }
   if (params.get('paket') && PACKS[params.get('paket')]) state.pack = params.get('paket');
+  // program yang masih Coming soon tidak boleh lanjut, termasuk dari pilihan lama yang tersimpan di browser
+  if (SOON.includes(state.program)) { state.program = ''; state.pack = ''; state.batch = ''; state.slot = ''; }
   // Kelas percobaan hanya untuk English for Kids: tautan paket=trial tanpa program langsung ke Kids, program lain tidak membawa paket ini
   if (state.pack === 'trial' && params.get('paket') === 'trial' && !params.get('program')) { state.program = 'kids'; if (state.step === 0) state.step = 1; }
   if (state.pack && PACKS[state.pack].only && PACKS[state.pack].only !== state.program) state.pack = '';
@@ -121,6 +123,8 @@
   if (params.get('kelas')) state.note = '';
   if (params.get('kelas') && !state.note) state.note = (lang === 'en' ? 'Interested in: ' : 'Tertarik kelas: ') + params.get('kelas');
   if (state.step > 3) state.step = 3;
+  // langkah tersimpan tidak boleh melewati pilihan yang belum ada
+  if (!state.program) state.step = 0; else if (!state.pack) state.step = Math.min(state.step, 1);
   // pilihan lama yang sudah tidak tersedia (tersimpan di browser) dibuang
   state.days = state.days.filter((k) => TRIAL.days.includes(k));
   state.times = state.times.filter((k) => TRIAL.times.includes(k));
@@ -475,7 +479,7 @@
   }
   window.addEventListener('popstate', (e) => {
     const s = e.state && typeof e.state.step === 'number' ? e.state.step : 0;
-    if (state.step === 4 && s < 4 && order && order.status !== 'kelas percobaan') { history.pushState({ step: 4 }, '', '#langkah-5'); return; }
+    if (state.step === 4 && s < 4 && order) { history.pushState({ step: 4 }, '', '#langkah-5'); return; }
     goTo(s, false);
   });
   backBtn.addEventListener('click', () => {
@@ -484,7 +488,9 @@
     goTo(state.step - 1, false);
     history.replaceState({ step: state.step }, '', `#langkah-${state.step + 1}`);
   });
+  let placing = false;
   nextBtn.addEventListener('click', async () => {
+    if (placing) return; // sedang mengirim: cegah pendaftaran dobel
     const s = state.step;
     if (s === 1 && state.pack === 'batch' && !(state.batch && state.slot)) { toast(t(TX.errSlot)); return; }
     if (s === 1 && state.pack === 'trial' && state.days.length < TRIAL.days.length) { toast(t(TX.errDays)); return; }
@@ -496,9 +502,9 @@
       if (isTrial() && !$('.js-trial-agree').checked) { $('.js-trial-agree-err').textContent = t(TX.errTrialAgree); $('.js-trial-agree').focus(); return; }
       if (!$('.js-agree').checked) { $('.js-agree-err').textContent = t(TX.errAgree); $('.js-agree').focus(); return; }
       if (form.elements.website.value) return; // bot
+      placing = true;
       nextBtn.classList.add('is-loading');
-      await placeOrder();
-      nextBtn.classList.remove('is-loading');
+      try { await placeOrder(); } finally { placing = false; nextBtn.classList.remove('is-loading'); }
       return;
     }
     goTo(s + 1);
