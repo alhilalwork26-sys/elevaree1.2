@@ -73,6 +73,7 @@ const ORDER_COLUMNS = [
   ['method', 'Metode'],
   ['lang', 'Bahasa'],
   ['igProof', 'Bukti follow IG (nama berkas di CRM)'],
+  ['source', 'Dapat info dari'],
 ];
 
 const HOLD_HOURS = 48; // lama kursi ditahan untuk pesanan yang belum lunas

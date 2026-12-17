@@ -65,6 +65,8 @@
     errAge: { id: 'Usia 4–17 tahun.', en: 'Age 4–17.' },
     errWa: { id: 'Nomor WhatsApp belum valid, contoh: 0812-3456-7890.', en: 'Enter a valid WhatsApp number, e.g. 0812-3456-7890.' },
     errEmail: { id: 'Mohon isi email yang valid untuk bukti pembayaran.', en: 'Please enter a valid email for your receipt.' },
+    errSource: { id: 'Mohon isi kamu dapat info kelas dari mana.', en: 'Please tell us how you heard about this class.' },
+    srcLabel: { id: 'Info dari', en: 'Heard from' },
     errEmailFmt: { id: 'Format email belum benar.', en: 'Please check the email format.' },
     errAgree: { id: 'Centang persetujuan ini untuk melanjutkan.', en: 'Please tick this to continue.' },
     daysNote: { id: 'Kelas percobaan berlangsung 3 hari berturut-turut, jadi ketiga hari ini wajib diikuti.', en: 'The trial runs on 3 consecutive days, so all three days are required.' },
@@ -93,7 +95,7 @@
   const finalEl = $('.reg-step--final');
 
   /* ---------- Status ---------- */
-  const blank = { step: 0, program: '', pack: '', batch: '', slot: '', days: [], times: [], who: 'self', name: '', child: '', age: '', wa: '', email: '', note: '', promo: '', method: METHODS[0] ? METHODS[0].key : 'transfer' };
+  const blank = { step: 0, program: '', pack: '', batch: '', slot: '', days: [], times: [], who: 'self', name: '', child: '', age: '', wa: '', email: '', source: '', note: '', promo: '', method: METHODS[0] ? METHODS[0].key : 'transfer' };
   let state = Object.assign({}, blank, store.get('elv-reg') || {});
   // data dari tes level (jika sudah mengisi) dipakai untuk mengisi awal
   const lead = store.get('elv-lead');
@@ -288,6 +290,7 @@
       [t(TX.schedule), scheduleText(), 1],
       [t(TX.learner), state.who === 'child' ? `${state.child} (${state.age} ${lang === 'en' ? 'y.o.' : 'thn'}) — ${state.name}` : state.name, 2],
       [t(TX.contact), [state.wa, state.email].filter(Boolean).join(' · '), 2],
+      [t(TX.srcLabel), state.source, 2],
     ];
     $('.js-review').innerHTML = rows.map(([k, v, s]) => `
       <div class="review__row"><span>${esc(k)}</span><b>${esc(v || '—')}</b><button type="button" class="review__edit" data-goto="${s}">${t(TX.edit)}</button></div>`).join('');
@@ -350,7 +353,7 @@
 
   /* ---------- Isian data diri ---------- */
   function fillForm() {
-    ['name', 'child', 'age', 'wa', 'email', 'note'].forEach((k) => { form.elements[k].value = state[k] || ''; });
+    ['name', 'child', 'age', 'wa', 'email', 'source', 'note'].forEach((k) => { form.elements[k].value = state[k] || ''; });
     form.querySelector(`input[name="who"][value="${state.who}"]`).checked = true;
     $('.child-only', form).hidden = state.who !== 'child';
   }
@@ -382,6 +385,7 @@
     const email = state.email.trim(); const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     if (!isTrial() && !okEmail) bad('email', email ? TX.errEmailFmt : TX.errEmail);
     else if (email && !okEmail) bad('email', TX.errEmailFmt);
+    if (state.source.trim().length < 2) bad('source', TX.errSource);
     if (first) first.focus();
     return !first;
   }
@@ -582,7 +586,7 @@
       intake: {
         orderId: o.id, status: extra.status || o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
         days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), level: levelText(),
-        for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
+        source: o.source || '', for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
         subtotal: o.subtotal, discount: o.discount, promo: o.promo, total: o.total, method: o.method, lang,
         syarat: o.pack === 'trial' ? 'Menyatakan memenuhi syarat dan sudah follow IG' : '',
         igProof: o.igProof || '',
@@ -595,7 +599,7 @@
     const body = new URLSearchParams({
       type: 'order', orderId: o.id, status: o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
       days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), batchKey: o.batch || '', slotId: o.slot || '', level: levelText(), for: o.who === 'child' ? 'anak' : 'sendiri', name: o.name, child: o.child, age: o.age,
-      wa: normWa(o.wa), email: o.email, note: o.note, subtotal: o.subtotal, discount: o.discount, promo: o.promo, unique: o.unique, total: o.total,
+      wa: normWa(o.wa), email: o.email, source: o.source || '', note: o.note, subtotal: o.subtotal, discount: o.discount, promo: o.promo, unique: o.unique, total: o.total,
       method: o.method, lang, igProof: o.igProof || '', page: location.href, sentAt: new Date().toISOString(), ...extra,
     });
     try { await fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body }); } catch (e) { /* tetap lanjut lewat WhatsApp */ }
@@ -612,6 +616,7 @@
       if (!cb || cb.phase !== 'open' || !cs || cs.full) { toast(t(TX.batchGone)); state.batch = ''; state.slot = ''; save(); renderAll(); goTo(1); return; }
       bd = { batch: cb, slot: cs };
     }
+    if (state.source.trim().length < 2) { goTo(2); validateData(); return; }
     let igProof = '';
     if (trial) {
       if (!igFile) { toast(t(TX.errIg)); goTo(3); return; }
@@ -624,7 +629,7 @@
       program: state.program, pack: state.pack, days: state.days.slice(), times: state.times.slice(), who: state.who,
       batch: bd ? bd.batch.key : '', batchStart: bd ? BT.iso(bd.batch.start) : '', batchEnd: bd ? BT.iso(bd.batch.end) : '',
       slot: bd ? bd.slot.id : '', slotTime: bd ? bd.slot.time : '', slotStart: bd ? bd.slot.start : '', slotEnd: bd ? bd.slot.end : '', teacher: bd ? bd.slot.teacher : '',
-      name: state.name.trim(), child: state.child.trim(), age: state.age, wa: state.wa.trim(), email: state.email.trim(), note: state.note.trim(),
+      name: state.name.trim(), child: state.child.trim(), age: state.age, wa: state.wa.trim(), email: state.email.trim(), source: state.source.trim(), note: state.note.trim(),
       subtotal: sub, discount: disc, promo: disc ? state.promo : '', unique, total: sub - disc + unique,
       method: trial ? 'trial' : state.method, status: trial ? 'kelas percobaan' : 'menunggu pembayaran',
       igProof,
@@ -655,6 +660,7 @@
       o.who === 'child' ? `${L ? 'Learner' : 'Peserta'}: ${o.child} (${o.age} ${L ? 'y.o.' : 'thn'}) — ${L ? 'parent' : 'orang tua'}: ${o.name}` : `${L ? 'Name' : 'Nama'}: ${o.name}`,
     ];
     if (o.email) lines.push(`Email: ${o.email}`);
+    if (o.source) lines.push(`${L ? 'Heard from' : 'Info dari'}: ${o.source}`);
     if (o.note) lines.push(`${L ? 'Goal' : 'Tujuan'}: ${o.note}`);
     if (o.total) lines.push(`Total: ${fmt(o.total)}${o.discount ? ` (promo ${o.promo})` : ''}`);
     return lines;
