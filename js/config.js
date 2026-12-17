@@ -12,6 +12,11 @@ window.ELEVAREE = {
   // Isi hanya jika SEMUA chat ingin masuk ke satu nomor saja. Kosong = dibagi ke waAdmins.
   waNumber: '',
 
+  // ---- KELAS PERCOBAAN ----
+  // Setelah waktu 'until' lewat: poster promo, tombol kelas gratis, dan paket Kelas Percobaan di form hilang otomatis.
+  // Untuk volume berikutnya, ganti tanggal ini (dan poster di index.html + jadwal hari di js/daftar.js).
+  trial: { until: '2026-12-23T23:59:59+07:00' },
+
   // URL Web App Google Apps Script (tools/google-sheets-form.gs) agar pendaftar & pesanan tercatat di Google Sheets.
   formEndpoint: '',
 
@@ -139,3 +144,10 @@ window.ELEVAREE = {
   }
   C.waNumber = list[i];
 })(window.ELEVAREE);
+
+// Kelas percobaan tutup otomatis setelah ELEVAREE.trial.until
+(function () {
+  var t = window.ELEVAREE.trial, end = t && t.until ? Date.parse(t.until) : NaN;
+  window.ELEVAREE_TRIAL_CLOSED = !isNaN(end) && Date.now() > end;
+  if (window.ELEVAREE_TRIAL_CLOSED) document.documentElement.classList.add('trial-closed');
+})();

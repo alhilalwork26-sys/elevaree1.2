@@ -2140,3 +2140,29 @@ html[lang="en"] .slot__cta--soon .soon__t::before { content: "🔒 Coming soon";
 .ig-file { margin: 0; }
 .ig-thumb { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--soft); border: 1px solid var(--line); }
 .ig-proof .reg-sub { font-size: .88rem; line-height: 1.55; }
+
+/* ---------- Promo kelas percobaan (poster + popup) ---------- */
+html.trial-closed .promo-trial, html.trial-closed [data-free], html.trial-closed a[href*="paket=trial"] { display: none !important; }
+.promo-trial { padding-bottom: 0; }
+.promo-trial__card { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(18px, 3vw, 36px); background: var(--blush); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.promo-trial__poster { padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: none; cursor: zoom-in; box-shadow: var(--shadow); transition: transform .4s var(--ease); }
+.promo-trial__poster:hover { transform: translateY(-4px); }
+.promo-trial__poster img { display: block; width: 100%; height: auto; }
+.promo-trial__copy { display: grid; gap: 18px; justify-items: start; }
+.promo-trial__lead { color: var(--muted); max-width: 48ch; line-height: 1.65; }
+.promo-trial__facts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.promo-trial__facts li { padding: .55rem 1rem; border-radius: 999px; background: var(--surface); color: var(--accent-text); font-weight: 600; font-size: .88rem; }
+.promo-trial__actions { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 6px; }
+.promo-pop { box-sizing: border-box; width: min(440px, calc(100vw - 32px), calc((100dvh - 165px) * .8 + 24px)); min-width: min(290px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); padding: 12px; border: 0; border-radius: 26px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; }
+.promo-pop::backdrop { background: rgba(31, 14, 20, .6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.promo-pop[open] { animation: modalIn .5s var(--spring); }
+.promo-pop > img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.promo-pop__close { position: absolute; top: 20px; right: 20px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(31, 26, 28, .78); color: #fff; cursor: pointer; }
+.promo-pop__close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.promo-pop__actions { display: grid; gap: 6px; padding-top: 12px; text-align: center; }
+.promo-pop__actions .btn { justify-content: center; width: 100%; }
+.promo-pop__wa { padding: .55rem; color: var(--accent-text); font-size: .88rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .promo-trial__card { grid-template-columns: minmax(0, 1fr); }
+  .promo-trial__poster { max-width: 380px; margin-inline: auto; }
+}

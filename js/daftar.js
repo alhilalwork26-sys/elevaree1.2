@@ -67,6 +67,7 @@
     errEmail: { id: 'Mohon isi email yang valid untuk bukti pembayaran.', en: 'Please enter a valid email for your receipt.' },
     errSource: { id: 'Mohon isi kamu dapat info kelas dari mana.', en: 'Please tell us how you heard about this class.' },
     srcLabel: { id: 'Info dari', en: 'Heard from' },
+    trialClosed: { id: 'Pendaftaran kelas percobaan sudah ditutup.', en: 'Trial class registration has closed.' },
     errEmailFmt: { id: 'Format email belum benar.', en: 'Please check the email format.' },
     errAgree: { id: 'Centang persetujuan ini untuk melanjutkan.', en: 'Please tick this to continue.' },
     daysNote: { id: 'Kelas percobaan berlangsung 3 hari berturut-turut, jadi ketiga hari ini wajib diikuti.', en: 'The trial runs on 3 consecutive days, so all three days are required.' },
@@ -125,6 +126,7 @@
   if (params.get('kelas')) state.note = '';
   if (params.get('kelas') && !state.note) state.note = (lang === 'en' ? 'Interested in: ' : 'Tertarik kelas: ') + params.get('kelas');
   if (state.step > 3) state.step = 3;
+  if (state.pack === 'trial' && window.ELEVAREE_TRIAL_CLOSED) state.pack = '';
   // langkah tersimpan tidak boleh melewati pilihan yang belum ada
   if (!state.program) state.step = 0; else if (!state.pack) state.step = Math.min(state.step, 1);
   // pilihan lama yang sudah tidak tersedia (tersimpan di browser) dibuang
@@ -196,7 +198,7 @@
   }
   function renderPacks() {
     const prog = state.program;
-    $('.js-packs').innerHTML = Object.entries(PACKS).filter(([, pk]) => !pk.only || pk.only === prog).map(([k, pk], i) => {
+    $('.js-packs').innerHTML = Object.entries(PACKS).filter(([k, pk]) => (!pk.only || pk.only === prog) && !(k === 'trial' && window.ELEVAREE_TRIAL_CLOSED)).map(([k, pk], i) => {
       const price = prog ? pk.price(prog) : 0;
       const was = pk.was && prog ? pk.was(prog) : 0;
       return `
@@ -607,6 +609,8 @@
   }
   async function placeOrder() {
     const trial = isTrial();
+    const trialEnd = Date.parse((C.trial || {}).until || '');
+    if (trial && Date.now() > trialEnd) { toast(t(TX.trialClosed)); state.pack = ''; save(); renderAll(); goTo(1); return; }
     let bd = null;
     if (state.pack === 'batch') {
       // pastikan pilihan masih tersedia (halaman bisa terbuka lama) — kursi terbaru dari Google Sheets

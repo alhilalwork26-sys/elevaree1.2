@@ -153,6 +153,39 @@
       </div>
     </section>
 
+    <!-- ================= PROMO KELAS PERCOBAAN (hilang otomatis, lihat trial.until di js/config.js) ================= -->
+    <section class="section promo-trial" id="free-trial">
+      <div class="container">
+        <div class="promo-trial__card" data-reveal>
+          <button type="button" class="promo-trial__poster" data-promo-open aria-label="Perbesar poster" data-en-label="Enlarge poster">
+            <img src="assets/img/poster-free-trial-vol1.webp" width="1080" height="1350" loading="lazy" alt="Poster Free Trial Class Vol. 1, English for Kids, 21–23 Desember 2026" />
+          </button>
+          <div class="promo-trial__copy">
+            <p class="eyebrow">English for Kids · Vol. 1</p>
+            <h2 class="h2">Free Trial Class</h2>
+            <p class="promo-trial__lead" data-en="Let your child explore English through a fun learning experience. 3 days, live with our teacher, completely free.">Saatnya si kecil mengeksplorasi dunia bahasa Inggris melalui pengalaman belajar yang menyenangkan. 3 hari, live bersama guru, gratis.</p>
+            <ul class="promo-trial__facts">
+              <li data-en="21–23 December 2026">21–23 Desember 2026</li>
+              <li data-en="For elementary school grades 2–6">Untuk kelas 2–6 SD</li>
+            </ul>
+            <div class="promo-trial__actions">
+              <a href="daftar.html?paket=trial&amp;program=kids" data-trial data-free data-program="kids" class="btn btn--maroon"><span data-en="Register for free">Daftar Gratis</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="link-arrow" data-promo-wa target="_blank" rel="noopener" data-en="Ask admin on WhatsApp">Tanya admin via WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="promo-pop" aria-label="Free Trial Class Vol. 1">
+      <button type="button" class="promo-pop__close" data-promo-close aria-label="Tutup" data-en-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img src="assets/img/poster-free-trial-vol1.webp" width="1080" height="1350" alt="Poster Free Trial Class Vol. 1, English for Kids, 21–23 Desember 2026, untuk kelas 2–6 SD" />
+      <div class="promo-pop__actions">
+        <a href="daftar.html?paket=trial&amp;program=kids" data-trial data-free data-program="kids" class="btn btn--maroon"><span data-en="Register for free">Daftar Gratis</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="promo-pop__wa" data-promo-wa target="_blank" rel="noopener" data-en="Ask admin on WhatsApp">Tanya admin via WhatsApp</a>
+      </div>
+    </dialog>
+
     <!-- ================= PROGRAM ================= -->
     <section class="section" id="program">
       <div class="container">
@@ -631,5 +664,6 @@
   <script src="js/batches.js"></script>
   <script src="js/crm.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/promo.js"></script>
 </body>
 </html>
