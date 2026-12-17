@@ -31,7 +31,7 @@
   const SESSIONS = BT ? BT.sessions : 10;
   const WEEKS = Math.ceil(SESSIONS / 5);
   const PACKS = {
-    trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Gratis · 1 sesi live · termasuk tes penempatan', en: 'Free · 1 live session · includes placement test' }, price: () => 0 },
+    trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Free · 3 days of live class · includes placement test' }, price: () => 0 },
     batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0 },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
@@ -45,6 +45,11 @@
     { key: 'qris', name: { id: 'QRIS', en: 'QRIS' }, info: { id: 'GoPay, OVO, DANA, ShopeePay, m-banking', en: 'GoPay, OVO, DANA, ShopeePay, mobile banking' }, icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1"/><path class="ico-scan" d="M2 12h20"/>' },
     PAY.gatewayEndpoint && { key: 'gateway', name: { id: 'Bayar online', en: 'Pay online' }, info: { id: 'Kartu, virtual account, e-wallet', en: 'Card, virtual account, e-wallet' }, icon: '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>' },
   ].filter(Boolean);
+  // belum ada rekening, QRIS, atau gateway: pembayaran diatur admin lewat WhatsApp
+  const PAY_READY = !!(banks.length || PAY.qrisImage || PAY.gatewayEndpoint);
+  for (let i = METHODS.length - 1; i >= 0; i--) { const k = METHODS[i].key; if ((k === 'transfer' && !banks.length) || (k === 'qris' && !PAY.qrisImage)) METHODS.splice(i, 1); }
+  if (!METHODS.length) METHODS.push({ key: 'wa', name: { id: 'Bayar lewat admin', en: 'Pay via our admin' }, info: { id: 'Info pembayaran dikirim admin lewat WhatsApp setelah kamu mendaftar', en: 'Our admin sends payment details on WhatsApp after you register' }, icon: '<path d="M20 11.6a8.3 8.3 0 0 1-12.3 7.2L3.5 20l1.3-4A8.3 8.3 0 1 1 20 11.6z"/>' });
+  const viaAdmin = (o) => o.method !== 'gateway' && (o.method === 'qris' ? !PAY.qrisImage : !banks.length);
 
   const TX = {
     from: { id: 'mulai', en: 'from' }, perMonth: { id: '/gelombang', en: '/batch' }, free: { id: 'Gratis', en: 'Free' },
@@ -107,6 +112,7 @@
   let order = store.get('elv-order');
   // data dari versi lama (paket Bulanan/Program Penuh) tidak dipakai lagi
   if (!PACKS[state.pack]) state.pack = '';
+  if (!METHODS.some((m) => m.key === state.method)) state.method = METHODS[0].key;
   if (order && !PACKS[order.pack]) { order = null; store.del('elv-order'); }
   const params = new URLSearchParams(location.search);
   if (params.get('program') === 'ielts') params.set('program', 'pte'); // tautan lama
@@ -244,7 +250,7 @@
       return `
       <button type="button" class="opt opt--slot${state.slot === x.id ? ' is-on' : ''}${x.full ? ' is-disabled' : ''}" role="radio" aria-checked="${state.slot === x.id}" ${x.full ? 'aria-disabled="true"' : ''} data-slot="${x.id}" style="--i:${i}">
         <span class="opt__icon">${CLOCK}</span>
-        <span class="opt__body"><b>${t(BT.TIME_NAME[x.time])} · ${BT.timeLabel(x)} WIB</b><small>${esc(x.teacher || '')} · <span class="seat-${x.full ? 'full' : x.low ? 'low' : 'ok'}">${seats}</span></small></span>
+        <span class="opt__body"><b>${t(BT.TIME_NAME[x.time])} · ${BT.timeLabel(x)} WIB</b><small>${x.teacher ? esc(x.teacher) + ' · ' : ''}<span class="seat-${x.full ? 'full' : x.low ? 'low' : 'ok'}">${seats}</span></small></span>
         ${CHECK}
       </button>`;
     }).join('') : '';
@@ -627,7 +633,7 @@
       try { igProof = await uploadIg(igFile); } catch (e) { toast(t(TX.errIgUpload)); return; }
     }
     const sub = subtotal(); const disc = discount(sub);
-    const unique = !trial && PAY.uniqueCode !== false ? 100 + Math.floor(Math.random() * 900) : 0;
+    const unique = !trial && PAY_READY && PAY.uniqueCode !== false ? 100 + Math.floor(Math.random() * 900) : 0;
     order = {
       id: makeId(), createdAt: Date.now(), deadline: Date.now() + (PAY.deadlineHours || 24) * 3600e3,
       program: state.program, pack: state.pack, days: state.days.slice(), times: state.times.slice(), who: state.who,
@@ -744,6 +750,27 @@
           ${sumRows}
           ${proofHTML(o, L)}
           <div class="final__actions"><a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--outline">${WA_ICO}<span>${L ? 'Resend confirmation' : 'Kirim ulang konfirmasi'}</span></a>${home}</div>
+          <button type="button" class="reg-new js-new">${L ? 'Make a new registration' : 'Buat pendaftaran baru'}</button>
+        </div>`;
+      return;
+    }
+    if (viaAdmin(o)) {
+      finalEl.innerHTML = `
+        <div class="final final--center">
+          ${check}
+          <p class="reg-eyebrow">${L ? 'Registration received' : 'Pendaftaran diterima'}</p>
+          <h1 class="reg-title">${L ? 'One last step' : 'Satu langkah lagi'}</h1>
+          <p class="reg-sub">${L ? 'Send your registration to our admin on WhatsApp. We will confirm your seat and send the payment details there.' : 'Kirim pendaftaranmu ke admin lewat WhatsApp. Kami akan mengonfirmasi kursimu dan mengirim info pembayaran di sana.'}</p>
+          <dl class="final__rows">
+            <div><dt>${L ? 'Order no.' : 'No. pesanan'}</dt><dd>${o.id}</dd></div>
+            <div><dt>Program</dt><dd>${esc(prog.title)} · ${esc(t(PACKS[o.pack].name))}</dd></div>
+            <div><dt>${L ? 'Schedule' : 'Jadwal'}</dt><dd>${esc(scheduleText(o))}</dd></div>
+            <div><dt>Total</dt><dd>${fmt(o.total)}</dd></div>
+          </dl>
+          <div class="final__actions">
+            <a href="${waUrl([L ? "Hi Elevaree! I've registered for a class. Could you confirm my seat and send the payment details?" : 'Halo Elevaree! Saya sudah mendaftar kelas. Mohon konfirmasi kursi dan info cara pembayarannya.', '', ...orderSummaryLines(o)].join('\n'))}" target="_blank" rel="noopener" class="btn btn--wa">${WA_ICO}<span>${L ? 'Get payment details on WhatsApp' : 'Minta info pembayaran via WhatsApp'}</span></a>
+            ${home}
+          </div>
           <button type="button" class="reg-new js-new">${L ? 'Make a new registration' : 'Buat pendaftaran baru'}</button>
         </div>`;
       return;

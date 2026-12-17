@@ -2166,3 +2166,14 @@ html.trial-closed .promo-trial, html.trial-closed [data-free], html.trial-closed
   .promo-trial__card { grid-template-columns: minmax(0, 1fr); }
   .promo-trial__poster { max-width: 380px; margin-inline: auto; }
 }
+
+/* ---------- Konten contoh (testimoni, rating, guru): tersembunyi sampai ELEVAREE.showSamples = true ---------- */
+html:not(.show-samples) :is(#testimoni, #guru, #mentor, a[href="#mentor"], a[href$="#testimoni"], .hero .pill-badge, .pdh__rating, .pdh__chip--a, .pdh__author) { display: none !important; }
+html:not(.show-samples) .slot__teacher:empty { display: none; }
+html:not(.show-samples) .hero__title { margin-top: 0; }
+
+/* Alur belajar lebih ringkas di HP */
+@media (max-width: 640px) {
+  .journey__mock { display: none; }
+  .jstep__chip { display: none !important; }
+}

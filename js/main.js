@@ -59,7 +59,7 @@
   ];
   const UI = {
     title: { id: 'Elevaree Academy — Kursus Bahasa Inggris Online', en: 'Elevaree Academy — Online English Courses' },
-    desc: { id: 'Kursus bahasa Inggris online dengan kelas live bersama guru, untuk anak, remaja, dewasa, calon peserta WHV Australia, dan pekerja.', en: 'Online English courses with live classes and real teachers, for kids, teens, adults, Australia WHV applicants, and professionals.' },
+    desc: { id: 'Kelas bahasa Inggris live online untuk anak 7–12 tahun. Kelompok kecil, belajar bersama guru lewat permainan, lagu, dan cerita.', en: 'Live online English classes for children aged 7–12. Small groups, learning with a teacher through games, songs, and stories.' },
     perMonth: { id: '/gelombang', en: '/batch' },
     sessions: { id: 'sesi', en: 'sessions' },
     mins: { id: 'mnt', en: 'min' },

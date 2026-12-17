@@ -12,6 +12,11 @@ window.ELEVAREE = {
   // Isi hanya jika SEMUA chat ingin masuk ke satu nomor saja. Kosong = dibagi ke waAdmins.
   waNumber: '',
 
+  // ---- KONTEN CONTOH ----
+  // Testimoni, rating, dan profil guru yang ada sekarang masih contoh, jadi disembunyikan.
+  // Ubah ke true HANYA setelah semuanya diganti dengan data asli.
+  showSamples: false,
+
   // ---- KELAS PERCOBAAN ----
   // Setelah waktu 'until' lewat: poster promo, tombol kelas gratis, dan paket Kelas Percobaan di form hilang otomatis.
   // Untuk volume berikutnya, ganti tanggal ini (dan poster di index.html + jadwal hari di js/daftar.js).
@@ -150,4 +155,15 @@ window.ELEVAREE = {
   var t = window.ELEVAREE.trial, end = t && t.until ? Date.parse(t.until) : NaN;
   window.ELEVAREE_TRIAL_CLOSED = !isNaN(end) && Date.now() > end;
   if (window.ELEVAREE_TRIAL_CLOSED) document.documentElement.classList.add('trial-closed');
+})();
+
+// Konten contoh: tampil hanya jika showSamples true
+(function () {
+  var C = window.ELEVAREE;
+  if (C.showSamples) { document.documentElement.classList.add('show-samples'); return; }
+  (function strip(o) {
+    if (!o || typeof o !== 'object') return;
+    if ('teacher' in o) o.teacher = '';
+    Object.keys(o).forEach(function (k) { strip(o[k]); });
+  })(C.batches);
 })();
