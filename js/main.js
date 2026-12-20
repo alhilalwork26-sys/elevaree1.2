@@ -54,8 +54,8 @@
   const JOURNEY = [
     { pct: 25, icon: '✓', toastB: { id: 'Terdaftar', en: 'Registered' }, toastS: { id: 'Hasil tes penempatan: Pemula', en: 'Placement result: Beginner' }, status: { id: 'Mengisi pendaftaran dan tes penempatan…', en: 'Filling in registration and placement test…' } },
     { pct: 50, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Kelompok kecil, maks. 6 anak', en: 'Small group, up to 6 kids' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },
-    { pct: 75, icon: '86', toastB: { id: 'Evaluasi selesai', en: 'Evaluation done' }, toastS: { id: 'Nilai akhir 86/100', en: 'Final score 86/100' }, status: { id: 'Show Day: presentasi dan penilaian…', en: 'Show Day: presentation and grading…' } },
-    { pct: 100, icon: '★', toastB: { id: 'Sertifikat terbit', en: 'Certificate issued' }, toastS: { id: 'ID: ELV-2026-0142', en: 'ID: ELV-2026-0142' }, status: { id: 'Sertifikat siap diunduh', en: 'Certificate ready to download' } },
+    { pct: 75, icon: '88', toastB: { id: 'Evaluasi selesai', en: 'Evaluation done' }, toastS: { id: 'Nilai akhir 88/100', en: 'Final score 88/100' }, status: { id: 'Show Day: presentasi dan penilaian…', en: 'Show Day: presentation and grading…' } },
+    { pct: 100, icon: '★', toastB: { id: 'Sertifikat terbit', en: 'Certificate issued' }, toastS: { id: 'No. EVA-CERT-2027-0001', en: 'No. EVA-CERT-2027-0001' }, status: { id: 'Sertifikat siap diunduh', en: 'Certificate ready to download' } },
   ];
   const UI = {
     title: { id: 'Elevaree Academy — Kursus Bahasa Inggris Online', en: 'Elevaree Academy — Online English Courses' },
@@ -494,14 +494,14 @@
     (el, d) => { // 3. evaluasi akhir (Show Day)
       const score = $('.js-score', el);
       score.textContent = '0';
-      if (reduceMotion) { score.textContent = '86'; el.classList.add('p-slide', 'p-bars'); popToast(d); return; }
+      if (reduceMotion) { score.textContent = '88'; el.classList.add('p-slide', 'p-bars'); popToast(d); return; }
       later(() => el.classList.add('p-slide'), 500);
       later(() => {
         el.classList.add('p-bars');
         const t0 = performance.now();
         const step = (now) => {
           const k = Math.min(1, (now - t0) / 1500);
-          score.textContent = Math.round(86 * (1 - Math.pow(1 - k, 3)));
+          score.textContent = Math.round(88 * (1 - Math.pow(1 - k, 3)));
           if (k < 1 && el.classList.contains('p-bars')) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -509,10 +509,21 @@
       later(() => popToast(d), 3700);
     },
     (el, d) => { // 4. sertifikat
-      if (reduceMotion) { el.classList.add('p-seal', 'p-saved'); popToast(d); return; }
-      later(() => el.classList.add('p-seal'), 900);
-      later(() => el.classList.add('p-press'), 2400);
-      later(() => { el.classList.remove('p-press'); el.classList.add('p-saved'); popToast(d); }, 2800);
+      const nm = $('.cert__name', el);
+      const name = 'Kayla Putri';
+      nm.textContent = '';
+      if (reduceMotion) { nm.textContent = name; el.classList.add('p-in', 'p-t1', 'p-t2', 'p-t3', 'p-t4', 'p-t5', 'p-sig', 'p-fine', 'p-typed', 'p-saved'); popToast(d); return; }
+      later(() => el.classList.add('p-in'), 150);
+      later(() => el.classList.add('p-t1'), 700);
+      later(() => el.classList.add('p-t2'), 1000);
+      later(() => el.classList.add('p-t3'), 1350);
+      later(() => { el.classList.add('p-t4', 'p-type'); typeInto(nm, name, 0, 70); }, 1750);
+      later(() => { el.classList.remove('p-type'); el.classList.add('p-typed'); }, 1750 + name.length * 70 + 400);
+      later(() => el.classList.add('p-t5'), 2900);
+      later(() => el.classList.add('p-sig'), 3500);
+      later(() => el.classList.add('p-fine', 'p-shine'), 4800);
+      later(() => el.classList.add('p-press'), 5900);
+      later(() => { el.classList.remove('p-press'); el.classList.add('p-saved'); popToast(d); }, 6300);
     },
   ];
   let mockSeen = false; // adegan hanya diputar saat panelnya terlihat
