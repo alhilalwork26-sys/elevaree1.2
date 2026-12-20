@@ -354,7 +354,7 @@
             </li>
           </ol>
 
-          <!-- panel kanan yang berubah mengikuti langkah aktif -->
+          <!-- panel kanan: adegan animasi yang mengikuti langkah aktif (ilustrasi) -->
           <div class="journey__mock" aria-live="polite">
             <div class="mock">
               <div class="mock__top">
@@ -362,18 +362,84 @@
                 <span class="mock__pct"><span data-en="Progress">Progres</span> <b>25%</b></span>
               </div>
               <div class="mock__stage">
-                <div class="mock__card">
-                  <div class="mock__img bg-butter"><img src="assets/img/prog-whv.webp" alt="" /></div>
-                  <div class="mock__info">
-                    <span class="mock__tag">PTE Prep</span>
-                    <b>PTE for WHV</b>
-                    <small><span data-en="Live class">Kelas live</span></small>
-                    <span class="mock__btn"></span>
+
+                <!-- 1. daftar & tes penempatan -->
+                <div class="scene scene--reg is-on" data-scene="0">
+                  <div class="win">
+                    <div class="win__bar"><i></i><i></i><i></i><span>elevaree.academy/daftar</span></div>
+                    <div class="s0-form">
+                      <b class="s0-h" data-en="Register for class">Daftar kelas</b>
+                      <span class="s0-chip">English for Kids <em>✓</em></span>
+                      <div class="s0-field" data-f="name"><small data-en="Child's name">Nama anak</small><span class="s0-val"></span></div>
+                      <div class="s0-field" data-f="grade"><small data-en="Grade">Kelas</small><span class="s0-val"></span></div>
+                      <span class="s0-btn" data-en="Register">Daftar</span>
+                    </div>
+                    <div class="s0-test">
+                      <small class="s0-ql" data-en="Placement test · Question 1 of 3">Tes penempatan · Soal 1 dari 3</small>
+                      <p class="s0-q">She ___ a student.</p>
+                      <div class="s0-opts"><span>am</span><span class="is-right">is</span><span>are</span></div>
+                      <div class="s0-dots"><i></i><i></i><i></i></div>
+                    </div>
                   </div>
                 </div>
+
+                <!-- 2. kelas live -->
+                <div class="scene scene--live" data-scene="1">
+                  <div class="win win--pad">
+                    <div class="live">
+                      <div class="live__tile live__tile--t bg-lime"><img src="assets/img/guru-1.png" alt="" /><span class="live__name" data-en="Teacher">Guru</span><span class="live__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                      <div class="live__tile live__tile--a bg-pink"><img src="assets/img/kid-girl.png" alt="" /><span class="live__name">Kayla</span><span class="live__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                      <div class="live__tile live__tile--b bg-butter"><img src="assets/img/kid-boy.png" alt="" /><span class="live__name">Raka</span></div>
+                      <span class="live__badge"><i></i>LIVE <b class="js-live-time">00:12</b></span>
+                    </div>
+                    <div class="chat">
+                      <p class="chat__m chat__m--t">Hello, Kayla! What's your name?</p>
+                      <p class="chat__m chat__m--k">My name is Kayla!</p>
+                      <p class="chat__m chat__m--t">Great job! ★</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. evaluasi akhir / Show Day -->
+                <div class="scene scene--show" data-scene="2">
+                  <div class="win win--pad">
+                    <div class="show">
+                      <div class="show__stage bg-pink">
+                        <img src="assets/img/kid-girl.png" alt="" />
+                        <span class="show__slide"><small>Show Day</small><b>My Family</b></span>
+                        <span class="show__tag" data-en="Parents watching">Orang tua menonton</span>
+                      </div>
+                      <div class="show__score">
+                        <small data-en="Final evaluation">Evaluasi akhir</small>
+                        <div class="show__total"><b class="js-score">0</b><span>/100</span></div>
+                        <ul class="show__bars">
+                          <li><span data-en="Speaking">Berbicara</span><i style="--v:88"></i></li>
+                          <li><span data-en="Vocabulary">Kosakata</span><i style="--v:84"></i></li>
+                          <li><span data-en="Pronunciation">Pelafalan</span><i style="--v:86"></i></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. sertifikat -->
+                <div class="scene scene--cert" data-scene="3">
+                  <div class="cert">
+                    <span class="cert__conf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <img class="cert__logo" src="assets/img/logo.png" alt="" width="28" height="30" />
+                    <small class="cert__k" data-en="Certificate of Completion">Sertifikat Penyelesaian</small>
+                    <span class="cert__to" data-en="presented to">diberikan kepada</span>
+                    <b class="cert__name">Kayla Putri</b>
+                    <span class="cert__what"><span data-en="for completing">telah menyelesaikan</span> English for Kids · 10 <span data-en="sessions">sesi</span></span>
+                    <div class="cert__foot"><span>ID: ELV-2026-0142</span><span class="cert__seal">★</span></div>
+                  </div>
+                  <span class="cert__dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="cert__dl-a" data-en="Download certificate">Unduh sertifikat</span><span class="cert__dl-b" data-en="Saved">Tersimpan ✓</span></span>
+                </div>
+
                 <div class="mock__toast"><span class="mock__toast-icon"></span><span class="mock__toast-text"><b></b><small></small></span></div>
               </div>
               <p class="mock__status"></p>
+              <p class="mock__note" data-en="Illustration of the learning flow">Ilustrasi alur belajar</p>
             </div>
           </div>
         </div>

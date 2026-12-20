@@ -52,10 +52,10 @@
     { cat: 'work', color: 'butter', icon: 'user', title: 'Job Interview Prep', img: 'guru-2.png', tag: { id: 'Siap Tembus Perusahaan Impian', en: 'Land Your Dream Job' }, mins: 60 },
   ];
   const JOURNEY = [
-    { pct: 25, btn: { id: 'Daftar sekarang', en: 'Enroll now' }, icon: '✓', toastB: { id: 'Terdaftar', en: 'Enrolled' }, toastS: { id: 'Hasil tes penempatan: B1', en: 'Placement result: B1' }, status: { id: 'Mendaftar di PTE for WHV…', en: 'Enrolling in PTE for WHV…' } },
-    { pct: 50, btn: { id: 'Gabung kelas live', en: 'Join live class' }, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Guru & 8 peserta online', en: 'Teacher & 8 learners online' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },
-    { pct: 75, btn: { id: 'Lihat hasil evaluasi', en: 'View evaluation' }, icon: '86', toastB: { id: 'Evaluasi selesai', en: 'Evaluation done' }, toastS: { id: 'Nilai akhir 86/100', en: 'Final score 86/100' }, status: { id: 'Menilai evaluasi akhir…', en: 'Grading the final evaluation…' } },
-    { pct: 100, btn: { id: 'Unduh sertifikat', en: 'Download certificate' }, icon: '★', toastB: { id: 'Sertifikat terbit', en: 'Certificate issued' }, toastS: { id: 'ID: ELV-2026-0142', en: 'ID: ELV-2026-0142' }, status: { id: 'Sertifikat siap diunduh', en: 'Certificate ready to download' } },
+    { pct: 25, icon: '✓', toastB: { id: 'Terdaftar', en: 'Registered' }, toastS: { id: 'Hasil tes penempatan: Pemula', en: 'Placement result: Beginner' }, status: { id: 'Mengisi pendaftaran dan tes penempatan…', en: 'Filling in registration and placement test…' } },
+    { pct: 50, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Kelompok kecil, maks. 6 anak', en: 'Small group, up to 6 kids' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },
+    { pct: 75, icon: '86', toastB: { id: 'Evaluasi selesai', en: 'Evaluation done' }, toastS: { id: 'Nilai akhir 86/100', en: 'Final score 86/100' }, status: { id: 'Show Day: presentasi dan penilaian…', en: 'Show Day: presentation and grading…' } },
+    { pct: 100, icon: '★', toastB: { id: 'Sertifikat terbit', en: 'Certificate issued' }, toastS: { id: 'ID: ELV-2026-0142', en: 'ID: ELV-2026-0142' }, status: { id: 'Sertifikat siap diunduh', en: 'Certificate ready to download' } },
   ];
   const UI = {
     title: { id: 'Elevaree Academy — Kursus Bahasa Inggris Online', en: 'Elevaree Academy — Online English Courses' },
@@ -443,6 +443,90 @@
   const jsteps = $$('.jstep');
   const jlist = $('.journey__steps');
   let activeStep = 0;
+  const scenes = $$('.scene');
+  const sceneTimers = [];
+  let sceneLoop = 0;
+  const later = (fn, ms) => sceneTimers.push(setTimeout(fn, ms));
+  function stopScene() { sceneTimers.forEach(clearTimeout); sceneTimers.length = 0; clearInterval(sceneLoop); }
+  function popToast(d) {
+    $('.mock__toast-icon').textContent = d.icon;
+    $('.mock__toast-text b').textContent = t(d.toastB);
+    $('.mock__toast-text small').textContent = t(d.toastS);
+    const toast = $('.mock__toast');
+    toast.classList.remove('is-pop');
+    if (!reduceMotion) { void toast.offsetWidth; }
+    toast.classList.add('is-pop');
+    toast.classList.add('is-on');
+  }
+  function typeInto(el, text, delay, per) {
+    if (reduceMotion) { el.textContent = text; return; }
+    for (let k = 1; k <= text.length; k++) later(() => { el.textContent = text.slice(0, k); }, delay + k * per);
+  }
+  // tiap adegan: mengatur kelas fase (p-...) pada elemen adegannya; CSS yang menganimasikannya
+  const SCENES = [
+    (el, d) => { // 1. daftar & tes penempatan
+      const [fName, fGrade] = $$('.s0-field', el);
+      const vName = $('.s0-val', fName), vGrade = $('.s0-val', fGrade);
+      vName.textContent = ''; vGrade.textContent = '';
+      const name = 'Kayla Putri', grade = lang === 'en' ? 'Grade 4' : 'Kelas 4 SD';
+      if (reduceMotion) { vName.textContent = name; vGrade.textContent = grade; el.classList.add('p-test', 'p-pick', 'p-ok'); popToast(d); return; }
+      later(() => fName.classList.add('is-focus'), 350);
+      typeInto(vName, name, 450, 70);
+      later(() => { fName.classList.remove('is-focus'); fGrade.classList.add('is-focus'); }, 1400);
+      typeInto(vGrade, grade, 1500, 80);
+      later(() => { fGrade.classList.remove('is-focus'); el.classList.add('p-press'); }, 2300);
+      later(() => el.classList.add('p-test'), 2750);
+      later(() => el.classList.add('p-pick'), 3600);
+      later(() => el.classList.add('p-ok'), 4100);
+      later(() => popToast(d), 4700);
+    },
+    (el, d) => { // 2. kelas live
+      const clock = $('.js-live-time', el);
+      let sec = 12;
+      clock.textContent = '00:12';
+      if (reduceMotion) { el.classList.add('p-c1', 'p-c2', 'p-c3'); popToast(d); return; }
+      sceneLoop = setInterval(() => { sec++; clock.textContent = '00:' + String(sec % 60).padStart(2, '0'); }, 1000);
+      later(() => el.classList.add('p-live', 'p-c1', 'p-t'), 500);
+      later(() => { el.classList.remove('p-t'); el.classList.add('p-c2', 'p-k'); }, 2300);
+      later(() => { el.classList.remove('p-k'); el.classList.add('p-c3', 'p-t'); }, 4100);
+      later(() => { el.classList.remove('p-t'); popToast(d); }, 5300);
+    },
+    (el, d) => { // 3. evaluasi akhir (Show Day)
+      const score = $('.js-score', el);
+      score.textContent = '0';
+      if (reduceMotion) { score.textContent = '86'; el.classList.add('p-slide', 'p-bars'); popToast(d); return; }
+      later(() => el.classList.add('p-slide'), 500);
+      later(() => {
+        el.classList.add('p-bars');
+        const t0 = performance.now();
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / 1500);
+          score.textContent = Math.round(86 * (1 - Math.pow(1 - k, 3)));
+          if (k < 1 && el.classList.contains('p-bars')) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 1900);
+      later(() => popToast(d), 3700);
+    },
+    (el, d) => { // 4. sertifikat
+      if (reduceMotion) { el.classList.add('p-seal', 'p-saved'); popToast(d); return; }
+      later(() => el.classList.add('p-seal'), 900);
+      later(() => el.classList.add('p-press'), 2400);
+      later(() => { el.classList.remove('p-press'); el.classList.add('p-saved'); popToast(d); }, 2800);
+    },
+  ];
+  let mockSeen = false; // adegan hanya diputar saat panelnya terlihat
+  function playScene(i) {
+    stopScene();
+    if (!mockSeen) return;
+    const el = scenes[i];
+    if (!el) return;
+    el.className = el.className.split(' ').filter((c) => !/^p-/.test(c)).join(' ');
+    $('.mock__toast').classList.remove('is-pop', 'is-on');
+    $$('.s0-field').forEach((f) => f.classList.remove('is-focus'));
+    SCENES[i](el, JOURNEY[i]);
+    if (!reduceMotion) later(() => { if (activeStep === i) playScene(i); }, 9500);
+  }
   function renderJourney(i, pop = true) {
     activeStep = i;
     if (!jsteps.length) return;
@@ -451,19 +535,9 @@
     jlist.style.setProperty('--jp', (i / (JOURNEY.length - 1)).toFixed(3));
     $('.mock__bar span').style.width = d.pct + '%';
     $('.mock__pct b').textContent = d.pct + '%';
-    const btn = $('.mock__btn');
-    btn.dataset.s = i;
-    btn.textContent = t(d.btn);
-    $('.mock__toast-icon').textContent = d.icon;
-    $('.mock__toast-text b').textContent = t(d.toastB);
-    $('.mock__toast-text small').textContent = t(d.toastS);
     $('.mock__status').textContent = t(d.status);
-    if (pop && !reduceMotion) {
-      const toast = $('.mock__toast');
-      toast.classList.remove('is-pop');
-      void toast.offsetWidth; // ulangi animasi
-      toast.classList.add('is-pop');
-    }
+    scenes.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    playScene(i);
   }
   const stepObserver = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -473,6 +547,11 @@
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   jsteps.forEach((s) => stepObserver.observe(s));
+  const mockEl = $('.mock');
+  if (mockEl) new IntersectionObserver((entries) => {
+    mockSeen = entries[0].isIntersecting;
+    if (mockSeen) playScene(activeStep); else stopScene();
+  }, { threshold: 0.25 }).observe(mockEl);
 
   /* ---------- Testimoni: kartu utama + daftar bergulir ---------- */
   const testi = $('.testi');
