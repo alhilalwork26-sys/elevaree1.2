@@ -41,7 +41,7 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   };
   const CLASSES = [
-    { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'kid-girl.png', tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
+    { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'class-phonics.webp', photo: true, tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
     { cat: 'kids', color: 'pink', icon: 'chat', title: 'Speaking Club Kids', img: 'kids-duo.png', tag: { id: 'Berani Ngomong, Seru Bareng', en: 'Speak Up & Have Fun' }, mins: 60 },
     { cat: 'teens', color: 'lime', icon: 'mic', title: 'Debate & Presentation', img: 'teen-hood.png', tag: { id: 'Tampil Percaya Diri di Depan', en: 'Speak Up with Confidence' }, mins: 60 },
     { cat: 'teens', color: 'sky', icon: 'pen', title: 'Grammar Booster', img: 'teen-girl.png', tag: { id: 'Tata Bahasa Tanpa Pusing', en: 'Grammar Without the Headache' }, mins: 60 },
@@ -391,8 +391,8 @@
     const priceK = 'Rp' + Math.round(((CONFIG.prices || {})[prog] || 0) / 1000) + 'K';
     const soon = (CONFIG.comingSoon || []).includes(prog) ? '<span class="soon soon--sm soon--ccard"><i></i><span class="soon__t"></span></span>' : '';
     return `<a href="#kontak" class="ccard${soon ? ' is-soon' : ''}" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}>
-      <div class="ccard__head bg-${c.color}">${soon}
-        <img class="ccard__img" src="assets/img/${c.img}" alt="" loading="lazy" draggable="false" />
+      <div class="ccard__head bg-${c.color}${c.photo ? ' ccard__head--photo' : ''}">${soon}
+        <img class="ccard__img" src="assets/img/${c.img}" alt="${c.photo ? 'Suasana kelas live Elevaree' : ''}" loading="lazy" draggable="false" />
         <span class="ccard__icon"><svg viewBox="0 0 24 24">${ICONS[c.icon]}</svg></span>
         <p class="ccard__tagline">${t(c.tag)}</p>
         <span class="ccard__cat">${t(CATS[c.cat])}</span>
