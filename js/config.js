@@ -35,8 +35,8 @@ window.ELEVAREE = {
 
   // ---- COMING SOON ----
   // Program yang belum dibuka (tampil badge "Coming soon" beranimasi; pendaftaran dinonaktifkan).
-  // Hapus satu kunci dari daftar ini saat programnya sudah siap dibuka. Kunci: kids, teens, general, pte, business.
-  comingSoon: ['teens', 'general', 'pte', 'business'],
+  // Hapus satu kunci dari daftar ini saat programnya sudah siap dibuka. Kunci: preschool, kids, teens, general, pte, business. (preschool belum punya harga: tampil "Hubungi kami".)
+  comingSoon: ['preschool', 'teens', 'general', 'pte', 'business'],
 
   // ---- KARIR TUTOR (karir.html) ----
   // Lamaran tutor masuk ke CRM Supabase (blok crm di atas) sebagai lead bertanda 'tutor', dan ke Sheet "Pelamar Tutor" jika formEndpoint diisi.

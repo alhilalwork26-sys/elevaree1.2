@@ -9,6 +9,7 @@
 
   var PAGES = [
     ['index.html', 'Beranda'],
+    ['pre-school.html', 'Pre School'],
     ['english-for-kids.html', 'English for Kids'],
     ['english-for-teens.html', 'English for Teens'],
     ['general-english.html', 'General English'],

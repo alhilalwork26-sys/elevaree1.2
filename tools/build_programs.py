@@ -21,6 +21,67 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 PROGRAMS = [
     {
+        "slug": "pre-school",
+        "skills": ["Letters & Sounds", "Colors & Shapes", "Numbers", "Songs", "Simple Words"],
+        "prereq": [("Tidak perlu bisa bahasa Inggris atau membaca", "No English or reading needed"), ("Laptop atau tablet dengan kamera dan mikrofon, orang tua mendampingi", "A laptop or tablet with a camera and mic, with a parent nearby")],
+        "include_extra": ("star", ("Mini Show di akhir program", "A mini show at the end of the programme")),
+        "banner": {"cat": ("Pre School", "Pre School"), "level": ("Pengenalan", "Introduction"), "rating": "4.9", "reviews": 64,  # CONTOH
+                   "length": ("45 menit · 10 sesi", "45 min · 10 sessions"), "teacher": "Miss Nadia", "teacher_img": "guru-1.png", "teacher_bg": "lime"},
+        "key": "preschool",
+        "wa": "preschool",
+        "cat": "preschool",
+        "color": "pink",
+        "img": "prog-preschool.webp",
+        "img_alt": ("Anak perempuan kecil tertawa dengan cat warna-warni di wajah dan bajunya", "A little girl laughing with colourful paint on her face and clothes"),
+        "title": "Pre School",
+        "tag": ("Usia 4–6 tahun", "Ages 4–6"),
+        "lead": (
+            "Kelas bahasa Inggris live online pertama untuk si kecil usia 4–6 tahun. Lewat lagu, warna, cerita bergambar, dan permainan, anak mengenal bahasa Inggris dengan gembira — sebelum masuk English for Kids.",
+            "A first live online English class for little ones aged 4–6. Through songs, colours, picture stories, and games, kids meet English happily — before moving on to English for Kids.",
+        ),
+        "facts": [
+            ("Usia 4–6 tahun", "Ages 4–6"),
+            ("Kelas live online", "Live online class"),
+            ("Senin–Jumat · 45 menit", "Mon–Fri · 45 min"),
+            ("Persiapan ke English for Kids", "Prepares for English for Kids"),
+        ],
+        "fit": [
+            (("Baru kenal bahasa Inggris", "Brand new to English"), ("Anak belum pernah belajar bahasa Inggris dan butuh pengenalan yang lembut.", "Your child has never studied English and needs a gentle introduction.")),
+            (("Cepat bosan, suka bergerak", "Easily bored, loves to move"), ("Kelas dibuat pendek dan penuh lagu, gerakan, dan permainan supaya anak tetap semangat.", "Classes are short and full of songs, movement, and games to keep little ones engaged.")),
+            (("Belajar nyaman dari rumah", "Learn comfortably at home"), ("Orang tua bisa mendampingi anak belajar tanpa perlu antar-jemput.", "Parents can sit nearby while their child learns, with no commute.")),
+            (("Persiapan masuk SD", "Getting ready for primary school"), ("Membangun fondasi bunyi huruf dan kosakata dasar sebelum naik ke English for Kids.", "Building letter-sound and vocabulary foundations before stepping up to English for Kids.")),
+        ],
+        "modules": [
+            (("ABC & Bunyi Huruf", "ABC & Letter Sounds"), ("Mengenal huruf dan bunyinya lewat lagu dan permainan.", "Meeting letters and their sounds through songs and games.")),
+            (("Warna & Bentuk", "Colours & Shapes"), ("Menyebut warna dan bentuk di sekitar anak dalam bahasa Inggris.", "Naming the colours and shapes around them in English.")),
+            (("Angka 1–10", "Numbers 1–10"), ("Berhitung sambil bernyanyi dan bermain.", "Counting while singing and playing.")),
+            (("Hewan & Keluarga", "Animals & Family"), ("Kosakata hewan, anggota keluarga, dan benda sehari-hari.", "Vocabulary for animals, family members, and everyday objects.")),
+            (("Kalimat Pertama", "First Sentences"), ("Hello, thank you, dan kalimat sederhana untuk menyapa dan memperkenalkan diri.", "Hello, thank you, and simple sentences to greet and introduce themselves.")),
+            (("Mini Show", "Mini Show"), ("Tampil singkat bernyanyi atau bercerita di depan orang tua.", "A short song or story performance for parents.")),
+        ],
+        "outcomes": [
+            ("Mengenal huruf dan bunyinya", "Knows letters and their sounds"),
+            ("Menyebut warna, angka, dan hewan dalam bahasa Inggris", "Names colours, numbers, and animals in English"),
+            ("Berani menyapa dan memperkenalkan diri", "Greets and introduces themselves with confidence"),
+            ("Siap lanjut ke English for Kids", "Ready to continue to English for Kids"),
+        ],
+        "summary": [
+            (("Format", "Format"), ("Live lewat video call", "Live via video call")),
+            (("Usia", "Ages"), ("4–6 tahun", "4–6")),
+            (("Jadwal", "Schedule"), ("Senin–Jumat", "Mon–Fri")),
+            (("Durasi", "Length"), ("45 menit per sesi (CONTOH)", "45 min per session (SAMPLE)")),
+            (("Program", "Programme"), ("2 minggu (10 sesi)", "2 weeks (10 sessions)")),
+        ],
+        "faq": [
+            (("Anak saya belum bisa membaca, bisa ikut?", "My child can't read yet — can they join?"),
+             ("Bisa. Kelas ini memang untuk anak yang belum membaca. Semua dimulai dari bunyi, gambar, dan lagu.", "Yes. This class is made for children who can't read yet. Everything starts from sounds, pictures, and songs.")),
+            (("Apakah orang tua harus mendampingi?", "Do parents need to sit in?"),
+             ("Sebaiknya ada orang tua atau pendamping di dekat anak untuk membantu perangkat dan menemani, terutama di awal kelas.", "We suggest a parent or carer stays nearby to help with the device and keep the child company, especially at the start.")),
+            (("Setelah Pre School, lanjut ke mana?", "Where does my child go after Pre School?"),
+             ("Anak bisa lanjut ke English for Kids (usia 7–12 tahun) saat usianya sudah sesuai.", "Your child can continue to English for Kids (ages 7–12) once they reach the right age.")),
+        ],
+    },
+    {
         "slug": "english-for-kids",
         "skills": ["Phonics", "Vocabulary", "Speaking", "Listening", "Storytelling"],
         "prereq": [("Tidak perlu bisa bahasa Inggris — ada tes penempatan", "No English needed — we start with a placement test"), ("Laptop atau tablet dengan kamera dan mikrofon", "A laptop or tablet with a camera and mic")],

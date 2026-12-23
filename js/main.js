@@ -23,6 +23,7 @@
      Harga di bawah masih CONTOH; ganti dengan harga asli.
      ========================================================= */
   const CATS = {
+    preschool: { id: 'Pre School', en: 'Pre School' },
     kids: { id: 'Anak', en: 'Kids' },
     teens: { id: 'Remaja', en: 'Teens' },
     adult: { id: 'Dewasa', en: 'Adults' },
@@ -41,6 +42,8 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   };
   const CLASSES = [
+    { cat: 'preschool', color: 'pink', icon: 'abc', title: 'ABC Playtime', img: 'kid-girl.png', tag: { id: 'Kenal Huruf Lewat Lagu & Permainan', en: 'Letters Through Songs & Play' }, mins: 45 },
+    { cat: 'preschool', color: 'butter', icon: 'chat', title: 'Song & Story Time', img: 'kids-trio.png', tag: { id: 'Nyanyi, Dengar Cerita, Tebak Kata', en: 'Sing, Listen & Guess the Word' }, mins: 45 },
     { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'class-phonics.webp', photo: true, tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
     { cat: 'kids', color: 'pink', icon: 'chat', title: 'Speaking Club Kids', img: 'kids-duo.png', tag: { id: 'Berani Ngomong, Seru Bareng', en: 'Speak Up & Have Fun' }, mins: 60 },
     { cat: 'teens', color: 'lime', icon: 'mic', title: 'Debate & Presentation', img: 'teen-hood.png', tag: { id: 'Tampil Percaya Diri di Depan', en: 'Speak Up with Confidence' }, mins: 60 },
@@ -386,9 +389,10 @@
   let currentCat = 'all';
   function cardHTML(c, i, clone) {
     const hidden = clone ? ' aria-hidden="true" tabindex="-1"' : '';
-    const prog = { kids: 'kids', teens: 'teens', adult: 'general', whv: 'pte', work: 'business' }[c.cat];
+    const prog = { preschool: 'preschool', kids: 'kids', teens: 'teens', adult: 'general', whv: 'pte', work: 'business' }[c.cat];
     const nSess = window.ELV_BATCH ? ELV_BATCH.sessions : 10;
-    const priceK = 'Rp' + Math.round(((CONFIG.prices || {})[prog] || 0) / 1000) + 'K';
+    const priceRaw = (CONFIG.prices || {})[prog] || 0;
+    const priceK = priceRaw ? 'Rp' + Math.round(priceRaw / 1000) + 'K' : t({ id: 'Hubungi kami', en: 'Contact us' });
     const soon = (CONFIG.comingSoon || []).includes(prog) ? '<span class="soon soon--sm soon--ccard"><i></i><span class="soon__t"></span></span>' : '';
     return `<a href="#kontak" class="ccard${soon ? ' is-soon' : ''}" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}>
       <div class="ccard__head bg-${c.color}${c.photo ? ' ccard__head--photo' : ''}">${soon}
@@ -404,7 +408,7 @@
           <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${c.mins} ${t(UI.mins)}</span>
         </div>
         <div class="ccard__foot">
-          <span class="ccard__price">${priceK}<small>${t(UI.perMonth)}</small></span>
+          <span class="ccard__price">${priceK}${priceRaw ? `<small>${t(UI.perMonth)}</small>` : ''}</span>
           <span class="ccard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>
       </div>
@@ -645,6 +649,7 @@
      PENDAFTARAN KELAS PERCOBAAN + WHATSAPP
      ========================================================= */
   const PROGRAMS = {
+    preschool: { id: 'Pre School', en: 'Pre School' },
     kids: { id: 'English for Kids', en: 'English for Kids' },
     teens: { id: 'English for Teens', en: 'English for Teens' },
     general: { id: 'General English (dewasa)', en: 'General English (adults)' },
@@ -657,6 +662,7 @@
     malam: { id: 'Malam', en: 'Evening' }, weekend: { id: 'Akhir pekan', en: 'Weekend' },
   };
   const WA_MSG = {
+    preschool: { id: 'Halo Elevaree! Saya ingin tanya kelas Pre School untuk anak saya.', en: "Hi Elevaree! I'd like to ask about the Pre School class for my child." },
     kids: { id: 'Halo Elevaree! Saya ingin tanya kelas bahasa Inggris untuk anak saya.', en: "Hi Elevaree! I'd like to ask about English classes for my child." },
     teens: { id: 'Halo Elevaree! Saya ingin tanya kelas bahasa Inggris untuk remaja.', en: "Hi Elevaree! I'd like to ask about English classes for teens." },
     pte: { id: 'Halo Elevaree! Saya berencana mengajukan WHV Australia dan ingin tanya kelas PTE.', en: "Hi Elevaree! I'm planning an Australia WHV application and would like to ask about PTE classes." },
@@ -1154,7 +1160,7 @@
   (function comingSoon() {
     const SOON = CONFIG.comingSoon || [];
     if (!SOON.length) return;
-    const SLUG = { kids: 'english-for-kids', teens: 'english-for-teens', general: 'general-english', pte: 'pte-for-whv', business: 'business-english' };
+    const SLUG = { preschool: 'pre-school', kids: 'english-for-kids', teens: 'english-for-teens', general: 'general-english', pte: 'pte-for-whv', business: 'business-english' };
     const slugs = SOON.map((k) => SLUG[k]).filter(Boolean);
     const isSoonHref = (a) => slugs.some((s) => a.getAttribute('href') === s + '.html');
     const pill = (cls = '') => `<span class="soon ${cls}" aria-label="Coming soon"><i></i><span class="soon__t"></span></span>`;

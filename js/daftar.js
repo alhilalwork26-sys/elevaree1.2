@@ -21,6 +21,7 @@
   const PRICES = C.prices || {};
   const SOON = C.comingSoon || [];
   const PROGS = [
+    { key: 'preschool', title: 'Pre School', img: 'prog-preschool.webp', color: 'pink', tag: { id: 'Usia 4–6 · Langkah pertama bahasa Inggris', en: 'Ages 4–6 · First steps in English' } },
     { key: 'kids', title: 'English for Kids', img: 'prog-kids.webp', color: 'mustard', tag: { id: 'Usia 7–12 · Belajar sambil bermain', en: 'Ages 7–12 · Learn through play' } },
     { key: 'teens', title: 'English for Teens', img: 'prog-teens.webp', color: 'lime', tag: { id: 'Usia 13–17 · Diskusi & presentasi', en: 'Ages 13–17 · Discussion & presentation' } },
     { key: 'general', title: 'General English', img: 'adult-man.png', color: 'sage', tag: { id: 'Dewasa · Percakapan sehari-hari', en: 'Adults · Everyday conversation' } },
@@ -198,7 +199,7 @@
         ${SOON.includes(p.key) ? '<span class="soon soon--sm"><i></i><span class="soon__t"></span></span>' : ''}
         <span class="opt__thumb bg-${p.color}"><img src="assets/img/${p.img}" alt="" /></span>
         <span class="opt__body"><b>${esc(p.title)}</b><small>${esc(t(p.tag))}</small></span>
-        <span class="opt__price"><small>${t(TX.from)}</small>${fmt(PRICES[p.key] || 0)}<small>${t(TX.perMonth)}</small></span>
+        <span class="opt__price">${PRICES[p.key] ? `<small>${t(TX.from)}</small>${fmt(PRICES[p.key])}<small>${t(TX.perMonth)}</small>` : `<small>${t({ id: 'Hubungi kami', en: 'Contact us' })}</small>`}</span>
         ${CHECK}
       </button>`).join('');
   }
