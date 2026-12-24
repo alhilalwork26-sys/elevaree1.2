@@ -42,7 +42,7 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   };
   const CLASSES = [
-    { cat: 'preschool', color: 'pink', icon: 'abc', title: 'ABC Playtime', img: 'kid-girl.png', tag: { id: 'Kenal Huruf Lewat Lagu & Permainan', en: 'Letters Through Songs & Play' }, mins: 45 },
+    { cat: 'preschool', color: 'pink', icon: 'abc', title: 'ABC Playtime', img: 'prog-preschool.webp', tag: { id: 'Kenal Huruf Lewat Lagu & Permainan', en: 'Letters Through Songs & Play' }, mins: 45 },
     { cat: 'preschool', color: 'butter', icon: 'chat', title: 'Song & Story Time', img: 'kids-trio.png', tag: { id: 'Nyanyi, Dengar Cerita, Tebak Kata', en: 'Sing, Listen & Guess the Word' }, mins: 45 },
     { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'class-phonics.webp', photo: true, tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
     { cat: 'kids', color: 'pink', icon: 'chat', title: 'Speaking Club Kids', img: 'kids-duo.png', tag: { id: 'Berani Ngomong, Seru Bareng', en: 'Speak Up & Have Fun' }, mins: 60 },

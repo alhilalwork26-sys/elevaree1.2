@@ -32,7 +32,7 @@ PROGRAMS = [
         "cat": "preschool",
         "color": "pink",
         "img": "prog-preschool.webp",
-        "img_alt": ("Anak perempuan kecil tertawa dengan cat warna-warni di wajah dan bajunya", "A little girl laughing with colourful paint on her face and clothes"),
+        "img_alt": ("Anak laki-laki kecil tertawa lepas memakai kaus bergambar mobil", "A little boy laughing out loud in a car-print t-shirt"),
         "title": "Pre School",
         "tag": ("Usia 4–6 tahun", "Ages 4–6"),
         "lead": (
