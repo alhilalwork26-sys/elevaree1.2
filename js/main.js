@@ -45,7 +45,7 @@
     { cat: 'preschool', color: 'pink', icon: 'abc', title: 'ABC Playtime', img: 'prog-preschool.webp', tag: { id: 'Kenal Huruf Lewat Lagu & Permainan', en: 'Letters Through Songs & Play' }, mins: 45 },
     { cat: 'preschool', color: 'butter', icon: 'chat', title: 'Song & Story Time', img: 'kids-trio.png', tag: { id: 'Nyanyi, Dengar Cerita, Tebak Kata', en: 'Sing, Listen & Guess the Word' }, mins: 45 },
     { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'class-phonics.webp', photo: true, tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
-    { cat: 'kids', color: 'pink', icon: 'chat', title: 'Speaking Club Kids', img: 'kids-duo.png', tag: { id: 'Berani Ngomong, Seru Bareng', en: 'Speak Up & Have Fun' }, mins: 60 },
+    { cat: 'kids', color: 'pink', icon: 'chat', title: 'Speaking Club Kids', img: 'class-speaking.webp', photo: true, tag: { id: 'Berani Ngomong, Seru Bareng', en: 'Speak Up & Have Fun' }, mins: 60 },
     { cat: 'teens', color: 'lime', icon: 'mic', title: 'Debate & Presentation', img: 'teen-hood.png', tag: { id: 'Tampil Percaya Diri di Depan', en: 'Speak Up with Confidence' }, mins: 60 },
     { cat: 'teens', color: 'sky', icon: 'pen', title: 'Grammar Booster', img: 'teen-girl.png', tag: { id: 'Tata Bahasa Tanpa Pusing', en: 'Grammar Without the Headache' }, mins: 60 },
     { cat: 'adult', color: 'sage', icon: 'coffee', title: 'Daily Conversation', img: 'adult-man.png', tag: { id: 'Lancar Ngobrol Sehari-hari', en: 'Everyday Talk, Made Easy' }, mins: 60 },
