@@ -59,11 +59,11 @@ window.ELEVAREE = {
   },
 
   // ---- HARGA PER GELOMBANG (10 sesi) ----
-  // CONTOH: 150.000 untuk semua program — belum ada keputusan final. Ganti per program jika berbeda.
+  // Kids, Teens, General English: 160.000. PTE dan Business: 150.000 (CONTOH, belum final). Pre School belum punya harga: tampil "Hubungi kami".
   prices: {
-    kids: 150000,
-    teens: 150000,
-    general: 150000,
+    kids: 160000,
+    teens: 160000,
+    general: 160000,
     pte: 150000,
     business: 150000,
   },
