@@ -2366,6 +2366,7 @@ html.trial-closed .cta-cat { display: none !important; }
   .spark { opacity: 1; transform: none; }
 }
 
-/* Kartu kelas dengan foto dokumentasi: foto berbingkai putih, sedikit miring */
-.ccard__head--photo .ccard__img { width: 56%; max-width: 210px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center; right: 5%; bottom: auto; top: 50%; transform: translateY(-46%) rotate(3deg); transform-origin: 50% 50%; border: 3px solid #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .18); }
-.ccard:hover .ccard__head--photo .ccard__img { transform: translateY(-48%) rotate(1deg) scale(1.04); }
+/* Kartu kelas dengan foto dokumentasi: foto penuh saja, tanpa teks dan ikon di atasnya */
+.ccard__head--photo .ccard__img { inset: 0; right: auto; bottom: auto; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: center top; z-index: 0; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+.ccard:hover .ccard__head--photo .ccard__img { transform: scale(1.05); }
+.ccard__head--photo .ccard__icon, .ccard__head--photo .ccard__tagline, .ccard__head--photo .ccard__cat { display: none; }
