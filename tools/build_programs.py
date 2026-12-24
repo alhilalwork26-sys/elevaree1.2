@@ -590,7 +590,7 @@ def page(p, head, nav, tail):
             {tx("p", p["lead"], "pdh__lead fade-in", ' style="--d:.5s"')}
             <ul class="pdh__meta fade-in" style="--d:.65s">
               <li class="pdh__rating"><b>{b["rating"]}</b><span class="stars" aria-hidden="true">{STARS}</span><u>(<span>{b["reviews"]}</span> {tx("span", UI["reviews"])})</u></li>
-              <li>{ICO_USERS}<span>{tx("span", UI["max"])} <span data-capacity="{p["key"]}">6</span> {tx("span", UI["per_class"])}</span></li>
+              <li>{ICO_USERS}<span>{tx("span", UI["max"])} <span data-capacity="{p["key"]}">8</span> {tx("span", UI["per_class"])}</span></li>
               <li>{ICO_CLOCK}{tx("span", b["length"])}</li>
             </ul>
             <p class="pdh__lang fade-in" style="--d:.75s">{ICO_GLOBE}{tx("span", UI["lang_line"])}</p>
@@ -607,7 +607,7 @@ def page(p, head, nav, tail):
             <div class="pdh__photo bg-{p["color"]}"><img src="assets/img/{p["img"]}" alt="{esc(p["img_alt"][0])}" /></div>
             <span class="pdh__chip pdh__chip--a"><i>{ICO_STAR}</i><span>Rating {b["rating"]}</span></span>
             <span class="pdh__chip pdh__chip--b"><i>{ICO_AWARD}</i>{tx("span", UI["cert"])}</span>
-            <span class="pdh__chip pdh__chip--c"><i>{ICO_USERS}</i><span>{tx("span", UI["max"])} <span data-capacity="{p["key"]}">6</span> {tx("span", UI["learners"])}</span></span>
+            <span class="pdh__chip pdh__chip--c"><i>{ICO_USERS}</i><span>{tx("span", UI["max"])} <span data-capacity="{p["key"]}">8</span> {tx("span", UI["learners"])}</span></span>
           </div>
         </div>
       </div>

@@ -58,7 +58,7 @@
   const CLASSES = CLASSES_ALL.filter((c) => !(CONFIG.hidden || []).includes(HIDDEN_CAT[c.cat]));
   const JOURNEY = [
     { pct: 25, icon: '✓', toastB: { id: 'Terdaftar', en: 'Registered' }, toastS: { id: 'Hasil tes penempatan: Pemula', en: 'Placement result: Beginner' }, status: { id: 'Mengisi pendaftaran dan tes penempatan…', en: 'Filling in registration and placement test…' } },
-    { pct: 50, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Kelompok kecil, maks. 6 anak', en: 'Small group, up to 6 kids' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },
+    { pct: 50, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Kelompok kecil, maks. 8 anak', en: 'Small group, up to 8 kids' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },
     { pct: 75, icon: '88', toastB: { id: 'Evaluasi selesai', en: 'Evaluation done' }, toastS: { id: 'Nilai akhir 88/100', en: 'Final score 88/100' }, status: { id: 'Show Day: presentasi dan penilaian…', en: 'Show Day: presentation and grading…' } },
     { pct: 100, icon: '★', toastB: { id: 'Sertifikat terbit', en: 'Certificate issued' }, toastS: { id: 'No. EVA-CERT-2027-0001', en: 'No. EVA-CERT-2027-0001' }, status: { id: 'Sertifikat siap diunduh', en: 'Certificate ready to download' } },
   ];

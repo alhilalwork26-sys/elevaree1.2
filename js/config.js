@@ -97,8 +97,8 @@ window.ELEVAREE = {
     // Program lain masih contoh. level bersifat opsional.
     slots: {
       kids: [
-        { id: 'kids-pagi', time: 'pagi', start: '08:00', end: '09:00', teacher: 'Miss Nadia', capacity: 6 },
-        { id: 'kids-malam', time: 'malam', start: '19:30', end: '20:30', teacher: 'Miss Nadia', capacity: 6 },
+        { id: 'kids-pagi', time: 'pagi', start: '08:00', end: '09:00', teacher: 'Miss Nadia', capacity: 8 },
+        { id: 'kids-malam', time: 'malam', start: '19:30', end: '20:30', teacher: 'Miss Nadia', capacity: 8 },
       ],
       teens: [
         { id: 'teens-sore', time: 'sore', start: '16:00', end: '17:00', teacher: 'Mr. Dani', capacity: 8 },
@@ -109,12 +109,12 @@ window.ELEVAREE = {
         { id: 'general-malam', time: 'malam', start: '20:00', end: '21:00', teacher: 'Mr. Dani', capacity: 8 },
       ],
       pte: [
-        { id: 'pte-pagi', time: 'pagi', start: '09:00', end: '10:30', teacher: 'Mr. Arif', capacity: 6 },
-        { id: 'pte-malam', time: 'malam', start: '19:00', end: '20:30', teacher: 'Mr. Arif', capacity: 6 },
+        { id: 'pte-pagi', time: 'pagi', start: '09:00', end: '10:30', teacher: 'Mr. Arif', capacity: 8 },
+        { id: 'pte-malam', time: 'malam', start: '19:00', end: '20:30', teacher: 'Mr. Arif', capacity: 8 },
       ],
       business: [
-        { id: 'business-siang', time: 'siang', start: '12:00', end: '13:00', teacher: 'Miss Laras', capacity: 6 },
-        { id: 'business-malam', time: 'malam', start: '19:00', end: '20:00', teacher: 'Miss Laras', capacity: 6 },
+        { id: 'business-siang', time: 'siang', start: '12:00', end: '13:00', teacher: 'Miss Laras', capacity: 8 },
+        { id: 'business-malam', time: 'malam', start: '19:00', end: '20:00', teacher: 'Miss Laras', capacity: 8 },
       ],
     },
 
