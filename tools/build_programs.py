@@ -446,7 +446,7 @@ UI = {
     "price_val": ("Hubungi kami", "Contact us"),
     "free_trial": ("Kelas percobaan pertama gratis.", "Your first trial class is free."),
     "rel_eyebrow": ("Kelas terkait", "Related classes"),
-    "rel_title": ("Kelas Pilihan<br/>di Program Ini", "Featured Classes<br/>in This Programme"),
+    "rel_title": ("Dokumentasi<br/>Pembelajaran", "Learning<br/>Documentation"),
     "faq_title": ("Pertanyaan Seputar<br/>Program Ini", "Questions About<br/>This Programme"),
     "other_eyebrow": ("Program lain", "Other programmes"),
     "other_title": ("Jelajahi<br/>Program Lainnya", "Explore Other<br/>Programmes"),
