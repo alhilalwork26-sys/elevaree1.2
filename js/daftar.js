@@ -28,6 +28,7 @@
     { key: 'pte', title: 'PTE for WHV', img: 'prog-whv.webp', color: 'peach', tag: { id: 'Calon peserta WHV Australia · Strategi & simulasi tes PTE', en: 'Australia WHV applicants · PTE strategy & mock tests' } },
     { key: 'business', title: 'Business English', img: 'prog-business.webp', color: 'lilac', tag: { id: 'Pekerja · Meeting, email & interview', en: 'Professionals · Meetings, emails & interviews' } },
   ];
+  PROGS.splice(0, PROGS.length, ...PROGS.filter((p) => !(C.hidden || []).includes(p.key)));
   const BT = window.ELV_BATCH;
   const SESSIONS = BT ? BT.sessions : 10;
   const WEEKS = Math.ceil(SESSIONS / 5);

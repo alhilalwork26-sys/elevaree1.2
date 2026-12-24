@@ -25,8 +25,7 @@ def page_karir(head, nav, tail, build, crumbs):
             for v, t in items)
 
     progs = [("kids", ("English for Kids", "English for Kids")), ("teens", ("English for Teens", "English for Teens")),
-             ("general", ("General English", "General English")), ("pte", ("PTE for WHV", "PTE for WHV")),
-             ("business", ("Business English", "Business English"))]
+             ("general", ("General English", "General English"))]   # PTE dan Business disembunyikan dulu
     times = [("pagi", ("Pagi", "Morning")), ("siang", ("Siang", "Midday")), ("sore", ("Sore", "Afternoon")), ("malam", ("Malam", "Evening"))]
 
     perks = [
@@ -66,7 +65,7 @@ def page_karir(head, nav, tail, build, crumbs):
               <span class="line"><span><em class="scribble">{tx("span", ("Dampingi Mereka", "Help Learners"))}{scribble}</em></span></span>
               <span class="line">{tx("span", ("Berani Bicara", "Speak Up"))}</span>
             </h1>
-            {tx("p", ("Elevaree mencari tutor bahasa Inggris untuk anak, remaja, dewasa, calon peserta WHV Australia, dan pekerja. Mengajar online, kelas kecil, dan materi sudah siap.", "Elevaree is looking for English tutors for kids, teens, adults, Australia WHV applicants, and professionals. Teach online, in small classes, with materials ready."), "hero__lead fade-in", ' style="--d:.7s"')}
+            {tx("p", ("Elevaree mencari tutor bahasa Inggris untuk anak, remaja, dan dewasa. Mengajar online, kelas kecil, dan materi sudah siap.", "Elevaree is looking for English tutors for kids, teens, and adults. Teach online, in small classes, with materials ready."), "hero__lead fade-in", ' style="--d:.7s"')}
             <div class="hero__actions fade-in" style="--d:.85s">
               <a href="lamar-tutor.html" class="btn btn--maroon">{tx("span", ("Lamar jadi tutor", "Apply as a tutor"))}{ARROW}</a>
               <a href="tentang.html" class="link-arrow" data-en="About Elevaree">Tentang Elevaree</a>
@@ -118,8 +117,8 @@ def page_karir(head, nav, tail, build, crumbs):
 """
     build("karir.html",
           ("Karir Tutor — Elevaree Academy", "Tutor Careers — Elevaree Academy"),
-          ("Lowongan tutor bahasa Inggris online di Elevaree Academy. Lamar dan bergabung mengajar anak, remaja, dewasa, WHV, dan pekerja.",
-           "Online English tutor openings at Elevaree Academy. Apply to teach kids, teens, adults, WHV applicants, and professionals."),
+          ("Lowongan tutor bahasa Inggris online di Elevaree Academy. Lamar dan bergabung mengajar anak, remaja, dan dewasa.",
+           "Online English tutor openings at Elevaree Academy. Apply to teach kids, teens, and adults."),
           "page-karir", main, head, nav, tail)
 
     page_lamar(head, nav, tail, build, fld, sel, chips, progs, times, edu, exp, src)

@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from seo import HIDDEN as HIDDEN_SLUGS   # halaman yang disembunyikan dulu (lihat tools/seo.py)
 
 # ---------------------------------------------------------------------------
 # ISI PROGRAM — ubah di sini. Angka yang belum pasti ditandai "CONTOH".
@@ -567,7 +568,7 @@ def page(p, head, nav, tail):
         f'<a href="{o["slug"]}.html" class="pd-other bg-{o["color"]}" data-reveal style="--delay:{i * .06:.2f}s">'
         f'{tx("span", o["tag"], "pd-other__tag")}<b>{esc(o["title"])}</b>'
         f'<img src="assets/img/{o["img"]}" alt="" loading="lazy" /><span class="pd-other__go">{DIAG}</span></a>'
-        for i, o in enumerate([o for o in PROGRAMS if o["slug"] != p["slug"]])
+        for i, o in enumerate([o for o in PROGRAMS if o["slug"] != p["slug"] and o["slug"] not in HIDDEN_SLUGS])
     )
 
     main = f'''  <main class="pd">

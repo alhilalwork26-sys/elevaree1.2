@@ -41,7 +41,7 @@
     brief: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   };
-  const CLASSES = [
+  const CLASSES_ALL = [
     { cat: 'preschool', color: 'pink', icon: 'abc', title: 'ABC Playtime', img: 'prog-preschool.webp', tag: { id: 'Kenal Huruf Lewat Lagu & Permainan', en: 'Letters Through Songs & Play' }, mins: 45 },
     { cat: 'preschool', color: 'butter', icon: 'chat', title: 'Song & Story Time', img: 'kids-trio.png', tag: { id: 'Nyanyi, Dengar Cerita, Tebak Kata', en: 'Sing, Listen & Guess the Word' }, mins: 45 },
     { cat: 'kids', color: 'butter', icon: 'abc', title: 'Phonics Fun', img: 'class-phonics.webp', photo: true, tag: { id: 'Kenal Bunyi, Lancar Membaca', en: 'Sound It Out, Read with Ease' }, mins: 60 },
@@ -54,6 +54,8 @@
     { cat: 'work', color: 'mustard', icon: 'brief', title: 'Business Communication', img: 'worker-woman.png', tag: { id: 'Profesional di Meeting & Email', en: 'Polished Meetings & Emails' }, mins: 60 },
     { cat: 'work', color: 'butter', icon: 'user', title: 'Job Interview Prep', img: 'guru-2.png', tag: { id: 'Siap Tembus Perusahaan Impian', en: 'Land Your Dream Job' }, mins: 60 },
   ];
+  const HIDDEN_CAT = { whv: 'pte', work: 'business' };   // kategori katalog -> program yang disembunyikan
+  const CLASSES = CLASSES_ALL.filter((c) => !(CONFIG.hidden || []).includes(HIDDEN_CAT[c.cat]));
   const JOURNEY = [
     { pct: 25, icon: '✓', toastB: { id: 'Terdaftar', en: 'Registered' }, toastS: { id: 'Hasil tes penempatan: Pemula', en: 'Placement result: Beginner' }, status: { id: 'Mengisi pendaftaran dan tes penempatan…', en: 'Filling in registration and placement test…' } },
     { pct: 50, icon: '●', toastB: { id: 'Kelas dimulai', en: 'Class started' }, toastS: { id: 'Kelompok kecil, maks. 6 anak', en: 'Small group, up to 6 kids' }, status: { id: 'Kelas live sedang berlangsung…', en: 'Live class in progress…' } },

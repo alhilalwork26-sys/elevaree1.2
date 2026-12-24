@@ -38,6 +38,13 @@ window.ELEVAREE = {
   // Hapus satu kunci dari daftar ini saat programnya sudah siap dibuka. Kunci: preschool, kids, teens, general, pte, business. (preschool belum punya harga: tampil "Hubungi kami".)
   comingSoon: ['preschool', 'teens', 'general', 'pte', 'business'],
 
+  // ---- DISEMBUNYIKAN ----
+  // Program yang disembunyikan dulu dari website: tidak tampil di form pendaftaran, katalog kelas, dan tes level.
+  // Halamannya (pte-for-whv.html, business-english.html) tidak ditautkan dan tidak diindeks Google (lihat HIDDEN di tools/seo.py).
+  // Untuk menampilkannya lagi: kosongkan daftar ini, kosongkan HIDDEN di tools/seo.py, jalankan `python3 tools/build_programs.py`,
+  // lalu pasang lagi kartu, menu, dan footer-nya di index.html (lihat riwayat git "Hide PTE and Business English").
+  hidden: ['pte', 'business'],
+
   // ---- KARIR TUTOR (karir.html) ----
   // Lamaran tutor masuk ke CRM Supabase (blok crm di atas) sebagai lead bertanda 'tutor', dan ke Sheet "Pelamar Tutor" jika formEndpoint diisi.
   // crmWebhook (opsional): URL webhook lain (Make / Zapier / n8n / dll) yang menerima JSON. Kosong = dilewati.

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://elevareeacademy.com"
 OG_IMAGE = f"{DOMAIN}/assets/img/og-image.jpg"
 SKIP = {"admin.html", "404.html"}          # tidak diindeks / bukan halaman nyata
+HIDDEN = {"pte-for-whv", "business-english"}  # disembunyikan dulu: tanpa tautan, noindex, tidak masuk sitemap
 START, END = "  <!-- seo -->", "  <!-- /seo -->"
 
 
@@ -46,6 +47,12 @@ def apply_all():
             continue
         s = p.read_text(encoding="utf-8")
         s = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", s, flags=re.S)  # buang blok lama
+        if p.stem in HIDDEN:
+            d0 = re.search(r'<meta name="description" content=".*?" />', s, flags=re.S)
+            if d0:
+                s = s.replace(d0.group(0), d0.group(0) + "\n" + START + '\n  <meta name="robots" content="noindex, nofollow" />\n' + END, 1)
+            p.write_text(s, encoding="utf-8")
+            continue
         t = re.search(r"<title>(.*?)</title>", s, flags=re.S)
         d = re.search(r'<meta name="description" content="(.*?)" />', s, flags=re.S)
         if not t or not d:

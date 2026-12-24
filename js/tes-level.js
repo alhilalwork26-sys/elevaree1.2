@@ -86,6 +86,7 @@
     { key: 'pte', title: { id: 'Visa Australia (WHV) / PTE', en: 'Australia visa (WHV) / PTE' }, sub: { id: 'Siapkan tes PTE untuk Working Holiday Visa', en: 'Prepare the PTE test for a Working Holiday Visa' } },
     { key: 'business', title: { id: 'Karier & pekerjaan', en: 'Career & work' }, sub: { id: 'Meeting, email, presentasi, interview', en: 'Meetings, emails, presentations, interviews' } },
   ];
+  GOAL.splice(0, GOAL.length, ...GOAL.filter((g) => !(C.hidden || []).includes(g.key)));
 
   const TX = {
     qOf: { id: 'Soal {n} dari {t}', en: 'Question {n} of {t}' },
