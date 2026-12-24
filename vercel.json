@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.elevareeacademy.com" }], "destination": "https://elevareeacademy.com/$1", "permanent": true },
     { "source": "/ielts-toefl-prep(\\.html)?", "destination": "/pte-for-whv.html", "permanent": true }
   ],
   "headers": [

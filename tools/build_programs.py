@@ -499,6 +499,7 @@ def shared_parts():
     fix = lambda s: re.sub(r'href="#(beranda|program|kelas|alur|testimoni|faq|guru)"', r'href="index.html#\1"', s)
     nav = fix(nav).replace(' class="is-active"', "", 1)
     tail = fix(tail)
+    tail = tail.replace('  <script src="js/promo.js"></script>\n', "")  # popup promo hanya di beranda
     return head, nav, tail
 
 
@@ -738,6 +739,8 @@ def main():
     # halaman pendukung (daftar, tentang, privasi, syarat, 404)
     import build_pages
     build_pages.main()
+    import seo
+    seo.apply_all()   # canonical + Open Graph + sitemap.xml + robots.txt
 
 
 if __name__ == "__main__":
