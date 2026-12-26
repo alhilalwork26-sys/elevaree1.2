@@ -20,7 +20,8 @@ window.ELEVAREE = {
   // ---- KELAS PERCOBAAN ----
   // Setelah waktu 'until' lewat: poster promo, tombol kelas gratis, dan paket Kelas Percobaan di form hilang otomatis.
   // Untuk volume berikutnya, ganti tanggal ini (dan poster di index.html + jadwal hari di js/daftar.js).
-  trial: { until: '2026-12-23T23:59:59+07:00' },
+  // Vol. 2: 4–6 Januari 2027 (Sen–Rab). poster: false = popup dan bagian poster di beranda disembunyikan sampai poster Vol. 2 siap (ubah jadi true).
+  trial: { until: '2027-01-06T23:59:59+07:00', poster: false },
 
   // URL Web App Google Apps Script (tools/google-sheets-form.gs) agar pendaftar & pesanan tercatat di Google Sheets.
   formEndpoint: '',
@@ -162,6 +163,7 @@ window.ELEVAREE = {
   var t = window.ELEVAREE.trial, end = t && t.until ? Date.parse(t.until) : NaN;
   window.ELEVAREE_TRIAL_CLOSED = !isNaN(end) && Date.now() > end;
   if (window.ELEVAREE_TRIAL_CLOSED) document.documentElement.classList.add('trial-closed');
+  if (t && t.poster === false) document.documentElement.classList.add('trial-poster-off');
 })();
 
 // Konten contoh: tampil hanya jika showSamples true

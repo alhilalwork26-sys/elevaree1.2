@@ -1,7 +1,7 @@
 // Poster kelas percobaan di beranda: popup sekali sehari + bagian promo. Hilang otomatis setelah ELEVAREE.trial.until.
 (function () {
   var pop = document.querySelector('.promo-pop');
-  if (!pop || window.ELEVAREE_TRIAL_CLOSED || typeof pop.showModal !== 'function') return;
+  if (!pop || window.ELEVAREE_TRIAL_CLOSED || document.documentElement.classList.contains('trial-poster-off') || typeof pop.showModal !== 'function') return;
   var C = window.ELEVAREE || {}, KEY = 'elv-promo-seen';
 
   document.querySelectorAll('[data-promo-wa]').forEach(function (a) {

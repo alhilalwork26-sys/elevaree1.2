@@ -39,7 +39,7 @@
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
   const TIMES = [['pagi', 'Pagi', 'Morning'], ['siang', 'Siang', 'Afternoon'], ['sore', 'Sore', 'Late afternoon'], ['malam', 'Malam', 'Evening']];
   // Jadwal kelas percobaan: hanya hari dan waktu ini yang bisa dipilih (ubah di sini bila jadwalnya berganti).
-  const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '21', sel: '22', rab: '23' }, times: ['malam'] }, C.trial || {});
+  const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '4', sel: '5', rab: '6' }, times: ['malam'] }, C.trial || {});
   const dayName = ([k, i, e]) => (lang === 'en' ? e : i) + (TRIAL.dates[k] ? ' ' + TRIAL.dates[k] : '');
   const banks = (PAY.banks || []).filter((b) => b.number);
   const METHODS = [
