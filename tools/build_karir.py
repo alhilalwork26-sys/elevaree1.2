@@ -71,10 +71,8 @@ def page_karir(head, nav, tail, build, crumbs):
               <a href="tentang.html" class="link-arrow" data-en="About Elevaree">Tentang Elevaree</a>
             </div>
           </div>
-          <div class="hero__collage">
-            <div class="tile tile--lilac tile--a" data-depth="10"><img src="assets/img/guru-1.png" alt="Tutor Elevaree" /></div>
-            <div class="tile tile--lime tile--b" data-depth="16"><img src="assets/img/kids-duo.png" alt="Murid Elevaree" /></div>
-            <span class="rec-dot" data-depth="22" aria-hidden="true"></span>
+          <div class="hero__collage hero__collage--team">
+            <img class="team-art" src="assets/img/tutor-team.webp" alt="Tim tutor Elevaree berkumpul dan berdiskusi" width="1400" height="640" fetchpriority="high" />
           </div>
         </div>
       </div>

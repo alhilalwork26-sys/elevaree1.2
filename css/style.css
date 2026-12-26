@@ -2381,3 +2381,8 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 .ccard--doc:hover { transform: none; box-shadow: none; }
 .ccard--doc:hover .ccard__head--photo .ccard__img { transform: none; }
 .ccard--doc .ccard__head { aspect-ratio: 4 / 3; height: auto; }
+
+/* Hero Karir: satu ilustrasi tim tutor, tanpa bingkai */
+.hero__collage--team { display: flex; align-items: center; justify-content: center; height: auto; min-height: 0; align-self: center; }
+@media (max-width: 900px) { .hero__collage--team { margin-top: 20px; } }
+.hero__collage--team .team-art { width: 100%; height: auto; max-height: 100%; object-fit: contain; animation: rise 1.2s var(--ease) .3s backwards; }
