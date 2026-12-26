@@ -2380,4 +2380,4 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 .ccard--doc { cursor: default; }
 .ccard--doc:hover { transform: none; box-shadow: none; }
 .ccard--doc:hover .ccard__head--photo .ccard__img { transform: none; }
-.ccard--doc .ccard__body { padding-bottom: 26px; }
+.ccard--doc .ccard__head { aspect-ratio: 4 / 3; height: auto; }

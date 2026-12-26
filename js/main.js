@@ -406,7 +406,7 @@
         <p class="ccard__tagline">${t(c.tag)}</p>
         <span class="ccard__cat">${t(CATS[c.cat])}</span>
       </div>
-      <div class="ccard__body">
+      ${c.photo ? '' : `<div class="ccard__body">
         <b>${c.title}</b>
         <div class="ccard__meta">
           <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/></svg>${nSess} ${t(UI.sessions)}</span>
@@ -416,7 +416,7 @@
           <span class="ccard__price">${priceK}${priceRaw ? `<small>${t(UI.perMonth)}</small>` : ''}</span>
           <span class="ccard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>`}
-      </div>
+      </div>`}
     </${tag}>`;
   }
   function renderCatalog(cat, animate = true) {
