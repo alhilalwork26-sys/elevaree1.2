@@ -39,7 +39,7 @@
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
   const TIMES = [['pagi', 'Pagi', 'Morning'], ['siang', 'Siang', 'Afternoon'], ['sore', 'Sore', 'Late afternoon'], ['malam', 'Malam', 'Evening']];
   // Jadwal kelas percobaan: hanya hari dan waktu ini yang bisa dipilih (ubah di sini bila jadwalnya berganti).
-  const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '4', sel: '5', rab: '6' }, times: ['malam'] }, C.trial || {});
+  const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '4', sel: '5', rab: '6' }, times: ['malam'], clock: '' }, C.trial || {});
   const dayName = ([k, i, e]) => (lang === 'en' ? e : i) + (TRIAL.dates[k] ? ' ' + TRIAL.dates[k] : '');
   const banks = (PAY.banks || []).filter((b) => b.number);
   const METHODS = [
@@ -223,6 +223,11 @@
     if (isTrial()) state.days = TRIAL.days.slice(); // kelas percobaan: wajib 3 hari
     const dn = $('.js-days-note'); if (dn) { dn.hidden = !isTrial(); dn.textContent = t(TX.daysNote); }
     $('.js-days').innerHTML = DAYS.map((r) => `<label><input type="checkbox" value="${r[0]}" ${state.days.includes(r[0]) ? 'checked' : ''} ${TRIAL.days.includes(r[0]) ? '' : 'disabled'} /><span>${dayName(r)}</span></label>`).join('');
+    if (isTrial() && TRIAL.clock) { // jam kelas percobaan tetap: tampil sebagai label, bukan pilihan
+      state.times = TRIAL.times.slice();
+      $('.js-times').innerHTML = `<span class="chip-fixed">${CLOCK}${esc(t({ id: TRIAL.clock + ' WIB · jam tetap', en: TRIAL.clock + ' WIB · fixed time' }))}</span>`;
+      return;
+    }
     $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} ${TRIAL.times.includes(k) ? '' : 'disabled'} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
   }
   const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
@@ -284,7 +289,7 @@
     }
     const d = o.days.map((k) => dayName(DAYS.find((x) => x[0] === k))).join(', ');
     const tm = o.times.map((k) => { const r = TIMES.find((x) => x[0] === k); return lang === 'en' ? r[2] : r[1]; }).join(', ');
-    return [d, tm].filter(Boolean).join(' · ') || t(TX.flexible);
+    return [d, o.pack === 'trial' && TRIAL.clock ? TRIAL.clock + ' WIB' : tm].filter(Boolean).join(' · ') || t(TX.flexible);
   };
   const scheduleRows = (o = state) => {
     if (o.pack === 'batch') {
@@ -606,7 +611,7 @@
       name: o.name, wa: normWa(o.wa), email: o.email, objective: o.note, intakeKey: 'order',
       intake: {
         orderId: o.id, status: extra.status || o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
-        days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), level: levelText(),
+        days: o.days.join(', '), time: o.times.join(', ') + (o.pack === 'trial' && TRIAL.clock ? ' ' + TRIAL.clock + ' WIB' : ''), batch: bText(o), slot: sText(o), level: levelText(),
         source: o.source || '', for: o.who === 'child' ? 'anak' : 'sendiri', child: o.child, age: o.age,
         subtotal: o.subtotal, discount: o.discount, promo: o.promo, total: o.total, method: o.method, lang,
         syarat: o.pack === 'trial' ? 'Menyatakan memenuhi syarat dan sudah follow IG' : '',
@@ -619,7 +624,7 @@
     if (!C.formEndpoint) { await crm; return; }
     const body = new URLSearchParams({
       type: 'order', orderId: o.id, status: o.status, program: progOf(o.program).title, package: t(PACKS[o.pack].name),
-      days: o.days.join(', '), time: o.times.join(', '), batch: bText(o), slot: sText(o), batchKey: o.batch || '', slotId: o.slot || '', level: levelText(), for: o.who === 'child' ? 'anak' : 'sendiri', name: o.name, child: o.child, age: o.age,
+      days: o.days.join(', '), time: o.times.join(', ') + (o.pack === 'trial' && TRIAL.clock ? ' ' + TRIAL.clock + ' WIB' : ''), batch: bText(o), slot: sText(o), batchKey: o.batch || '', slotId: o.slot || '', level: levelText(), for: o.who === 'child' ? 'anak' : 'sendiri', name: o.name, child: o.child, age: o.age,
       wa: normWa(o.wa), email: o.email, source: o.source || '', note: o.note, subtotal: o.subtotal, discount: o.discount, promo: o.promo, unique: o.unique, total: o.total,
       method: o.method, lang, igProof: o.igProof || '', page: location.href, sentAt: new Date().toISOString(), ...extra,
     });
