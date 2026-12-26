@@ -60,6 +60,19 @@
    * Bila gagal (jaringan putus, server sibuk) otomatis dicoba sekali lagi, lalu disimpan untuk dicoba di kunjungan berikutnya.
    */
   window.ELEVAREE_CRM = {
+    // Apakah nomor ini sudah pernah mendaftar kelas percobaan sebelum tanggal `before`? Hanya true bila server menjawab true;
+    // jaringan putus atau fungsi belum dipasang = false (jangan menghalangi pendaftar yang sah).
+    trialJoined: function (wa, before) {
+      if (!C.url || !C.key || !wa) return Promise.resolve(false);
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+      return fetch(C.url.replace(/\/$/, '') + '/rest/v1/rpc/trial_already_joined', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.key },
+        body: JSON.stringify({ p_whatsapp: wa, p_before: before || null }), signal: ctrl ? ctrl.signal : undefined,
+      }).then(function (r) { return r.ok ? r.json() : false; }).then(function (v) { return v === true; })
+        .catch(function () { return false; })
+        .then(function (v) { if (timer) clearTimeout(timer); return v; });
+    },
     send: function (lead) {
       if (!C.url || !C.key || !lead || !lead.name || !lead.wa) return Promise.resolve(false);
       var u = utm(), intake = {};

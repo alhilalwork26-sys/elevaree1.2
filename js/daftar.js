@@ -70,6 +70,7 @@
     errName: { id: 'Mohon isi nama lengkap.', en: 'Please enter your full name.' },
     errChild: { id: 'Mohon isi nama anak.', en: "Please enter your child's name." },
     errAge: { id: 'Usia 4–17 tahun.', en: 'Age 4–17.' },
+    errTrialRepeat: { id: 'Nomor ini sudah terdaftar di Free Trial Class sebelumnya, jadi tidak bisa mendaftar lagi. Untuk kelas berbayar, hubungi admin lewat WhatsApp.', en: 'This number has already joined a previous Free Trial Class, so it cannot register again. For paid classes, please contact our admin on WhatsApp.' },
     errWa: { id: 'Nomor WhatsApp belum valid, contoh: 0812-3456-7890.', en: 'Enter a valid WhatsApp number, e.g. 0812-3456-7890.' },
     errEmail: { id: 'Mohon isi email yang valid untuk bukti pembayaran.', en: 'Please enter a valid email for your receipt.' },
     errSource: { id: 'Mohon isi kamu dapat info kelas dari mana.', en: 'Please tell us how you heard about this class.' },
@@ -511,6 +512,16 @@
     if (s === 1 && state.pack === 'trial' && !state.times.length) { $('.js-times').closest('.reg-field').classList.add('is-invalid'); toast(t(TX.errTime)); return; }
     if (!stepValid(s)) return;
     if (s === 2 && !validateData()) return;
+    if (s === 2 && isTrial() && (C.trial || {}).blockRepeat && window.ELEVAREE_CRM && window.ELEVAREE_CRM.trialJoined) {
+      placing = true; nextBtn.classList.add('is-loading');
+      let joined = false;
+      try { joined = await window.ELEVAREE_CRM.trialJoined(normWa(state.wa), (C.trial || {}).repeatBefore); } finally { placing = false; nextBtn.classList.remove('is-loading'); }
+      if (joined) {
+        const el = form.elements.wa, f = el.closest('.ufield');
+        f.classList.add('is-invalid'); $('.err', f).textContent = t(TX.errTrialRepeat); el.focus(); toast(t(TX.errTrialRepeat));
+        return;
+      }
+    }
     if (s === 3) {
       if (isTrial() && !igFile) { $('.js-ig-err').textContent = t(TX.errIg); $('.js-ig-wrap').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (isTrial() && !$('.js-trial-agree').checked) { $('.js-trial-agree-err').textContent = t(TX.errTrialAgree); $('.js-trial-agree').focus(); return; }
