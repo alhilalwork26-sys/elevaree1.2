@@ -33,7 +33,7 @@
   const SESSIONS = BT ? BT.sessions : 10;
   const WEEKS = Math.ceil(SESSIONS / 5);
   const PACKS = {
-    trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Free · 3 days of live class · includes placement test' }, price: () => 0 },
+    trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Vol. 2 · 4–6 Januari 2027 · Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Vol. 2 · 4–6 January 2027 · Free · 3 days of live class · includes placement test' }, price: () => 0 },
     batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0 },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
