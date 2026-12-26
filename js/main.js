@@ -396,7 +396,10 @@
     const priceRaw = (CONFIG.prices || {})[prog] || 0;
     const priceK = priceRaw ? 'Rp' + Math.round(priceRaw / 1000) + 'K' : t({ id: 'Hubungi kami', en: 'Contact us' });
     const soon = (CONFIG.comingSoon || []).includes(prog) ? '<span class="soon soon--sm soon--ccard"><i></i><span class="soon__t"></span></span>' : '';
-    return `<a href="#kontak" class="ccard${soon ? ' is-soon' : ''}" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}>
+    // kartu foto = dokumentasi saja: bukan tautan, tanpa harga/panah, tidak bisa diklik
+    const tag = c.photo ? 'div' : 'a';
+    const attrs = c.photo ? ` class="ccard ccard--doc" style="--i:${i}"${clone ? ' aria-hidden="true"' : ''}` : ` href="#kontak" class="ccard${soon ? ' is-soon' : ''}" data-trial data-program="${prog}" data-class="${c.title}" style="--i:${i}"${hidden}`;
+    return `<${tag}${attrs}>
       <div class="ccard__head bg-${c.color}${c.photo ? ' ccard__head--photo' : ''}">${soon}
         <img class="ccard__img" src="assets/img/${c.img}" alt="${c.photo ? 'Suasana kelas live Elevaree' : ''}" loading="lazy" draggable="false" />
         <span class="ccard__icon"><svg viewBox="0 0 24 24">${ICONS[c.icon]}</svg></span>
@@ -409,12 +412,12 @@
           <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/></svg>${nSess} ${t(UI.sessions)}</span>
           <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${c.mins} ${t(UI.mins)}</span>
         </div>
-        <div class="ccard__foot">
+        ${c.photo ? '' : `<div class="ccard__foot">
           <span class="ccard__price">${priceK}${priceRaw ? `<small>${t(UI.perMonth)}</small>` : ''}</span>
           <span class="ccard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </div>
+        </div>`}
       </div>
-    </a>`;
+    </${tag}>`;
   }
   function renderCatalog(cat, animate = true) {
     if (!track) return;
