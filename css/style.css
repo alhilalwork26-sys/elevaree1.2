@@ -2403,3 +2403,9 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 @media (max-width: 640px) { .pd-main .pd-fit--two, .pd-main .k-steps--two { grid-template-columns: 1fr; } }
 .privat-page .pd-body { padding-top: 40px; }
 .pd-main .pd-fit--two, .pd-main .k-steps--two { margin-top: 26px; }
+
+/* Harga coret (promo) */
+.buy__full { align-items: center; }
+.buy__full s { font-size: .95rem; }
+.ccard__was { margin-right: 6px; font-size: .8rem; font-weight: 600; color: var(--faint); text-decoration: line-through; }
+.opt__price s { display: block; font-size: .72rem; font-weight: 600; color: var(--faint); }

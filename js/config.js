@@ -78,6 +78,11 @@ window.ELEVAREE = {
     business: 150000,
   },
 
+  // ---- PROMO HARGA (harga coret) ----
+  // Selama promo: harga tampil prices (160.000) dengan harga normal 'was' dicoret. Setelah 'until' lewat, harga otomatis
+  // menjadi 'was' dan tampilan coret hilang. Ubah 'until' untuk memperpanjang, atau hapus blok ini untuk mematikan promo.
+  promo: { was: 185000, until: '2027-02-25T23:59:59+07:00', programs: ['kids', 'teens', 'general'] },
+
   // ---- GELOMBANG KELAS ----
   // Kelas dibuka tiap tanggal 10 dan 25. Jika jatuh di Sabtu/Minggu, gelombang mulai Senin berikutnya.
   // Setiap gelombang = 10 hari efektif (Senin–Jumat), sekitar 2 minggu. Tanggal dihitung otomatis.
@@ -209,4 +214,23 @@ window.elvTrack = function () {}; // diganti di bawah bila Analytics aktif
       window.elvTrack('klik_daftar', { halaman: location.pathname, paket: /paket=(\w+)/.test(href) ? RegExp.$1 : '' });
     }
   }, true);
+})();
+
+/* Promo harga: aktif sampai promo.until; sesudahnya harga otomatis naik ke harga normal dan coretan hilang. */
+(function () {
+  var C = window.ELEVAREE, P = C.promo;
+  C.promoFor = function () { return null; };
+  if (!P || !P.was || !P.programs) return;
+  var end = Date.parse(P.until || '');
+  if (end && Date.now() > end) { // promo selesai
+    P.programs.forEach(function (k) { if (C.prices && C.prices[k]) C.prices[k] = P.was; });
+    C.promo = null;
+    return;
+  }
+  C.promoFor = function (key) {
+    if (!C.promo || C.promo.programs.indexOf(key) < 0 || !C.prices[key] || C.prices[key] >= C.promo.was) return null;
+    var lang = document.documentElement.lang === 'en' ? 'en-GB' : 'id-ID';
+    var until = end ? new Date(end).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }) : '';
+    return { was: C.promo.was, save: C.promo.was - C.prices[key], until: until };
+  };
 })();

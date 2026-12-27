@@ -413,7 +413,7 @@
           <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${c.mins} ${t(UI.mins)}</span>
         </div>
         ${c.photo ? '' : `<div class="ccard__foot">
-          <span class="ccard__price">${priceK}${priceRaw ? `<small>${t(UI.perMonth)}</small>` : ''}</span>
+          <span class="ccard__price">${(CONFIG.promoFor && CONFIG.promoFor(prog) && !c.photo) ? `<s class="ccard__was">Rp${Math.round(CONFIG.promoFor(prog).was / 1000)}K</s>` : ''}${priceK}${priceRaw ? `<small>${t(UI.perMonth)}</small>` : ''}</span>
           <span class="ccard__go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>`}
       </div>`}
@@ -1075,9 +1075,14 @@
       const nextLine = nb
         ? `<p class="buy__next"><i></i><span>${en ? 'Next batch' : 'Gelombang terdekat'} <b>${ELV_BATCH.range(nb, lang)}</b> · ${en ? 'register by' : 'daftar s.d.'} ${ELV_BATCH.day(nb.closeAt, lang)}</span></p>`
         : `<p class="buy__next is-none"><span>${en ? 'The nearest batches are full — ask about the waitlist.' : 'Gelombang terdekat penuh — tanyakan daftar tunggu.'}</span></p>`;
+      const pr = CONFIG.promoFor ? CONFIG.promoFor(key) : null;
+      const promoLine = pr
+        ? `<p class="buy__full"><s>${rp(pr.was)}</s><span class="buy__off">${en ? 'Save ' : 'Hemat '}${rp(pr.save)}</span>${pr.until ? `<span>${en ? 'Promo until ' : 'Promo sampai '}<b>${pr.until}</b></span>` : ''}</p>`
+        : '';
       el.innerHTML = `
         <p class="buy__from">${en ? 'Per batch' : 'Per gelombang'} · ${n} ${en ? 'sessions' : 'sesi'}</p>
         <p class="buy__amount"><b>${rp(m)}</b><span>/${en ? 'batch' : 'gelombang'}</span></p>
+        ${promoLine}
         ${nextLine}`;
     });
   }

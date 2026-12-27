@@ -35,7 +35,7 @@
   const PACKS = {
     trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Vol. 2 · 4–6 Januari 2027 · Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Vol. 2 · 4–6 January 2027 · Free · 3 days of live class · includes placement test' }, price: () => 0 },
     privat: { only: 'kids', name: { id: 'Kelas Privat', en: 'Private Class' }, info: { id: '1 murid, 1 tutor · jadwal fleksibel · biaya disesuaikan', en: '1 learner, 1 tutor · flexible schedule · tailored fee' }, price: () => 0, noPrice: { id: 'Hubungi kami', en: 'Contact us' } },
-    batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0 },
+    batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0, was: (p) => (C.promoFor && C.promoFor(p) ? C.promoFor(p).was : 0) },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
   const TIMES = [['pagi', 'Pagi', 'Morning'], ['siang', 'Siang', 'Afternoon'], ['sore', 'Sore', 'Late afternoon'], ['malam', 'Malam', 'Evening']];
@@ -207,7 +207,7 @@
         ${SOON.includes(p.key) ? '<span class="soon soon--sm"><i></i><span class="soon__t"></span></span>' : ''}
         <span class="opt__thumb bg-${p.color}"><img src="assets/img/${p.img}" alt="" /></span>
         <span class="opt__body"><b>${esc(p.title)}</b><small>${esc(t(p.tag))}</small></span>
-        <span class="opt__price">${PRICES[p.key] ? `<small>${t(TX.from)}</small>${fmt(PRICES[p.key])}<small>${t(TX.perMonth)}</small>` : `<small>${t({ id: 'Hubungi kami', en: 'Contact us' })}</small>`}</span>
+        <span class="opt__price">${PRICES[p.key] ? `<small>${t(TX.from)}</small>${C.promoFor && C.promoFor(p.key) ? `<s>${fmt(C.promoFor(p.key).was)}</s>` : ''}${fmt(PRICES[p.key])}<small>${t(TX.perMonth)}</small>` : `<small>${t({ id: 'Hubungi kami', en: 'Contact us' })}</small>`}</span>
         ${CHECK}
       </button>`).join('');
   }
