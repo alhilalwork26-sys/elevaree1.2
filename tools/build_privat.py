@@ -43,8 +43,8 @@ def page_privat(head, nav, tail, build, crumbs):
 
     faq = [
         (("Berapa biayanya?", "How much does it cost?"),
-         ("Biaya disesuaikan dengan jumlah sesi dan jadwal yang kamu pilih. Admin kami akan mengirim rinciannya lewat WhatsApp setelah kamu mengisi form, tanpa kewajiban apa pun.",
-          "The fee depends on the number of sessions and the schedule you choose. Our admin sends the details on WhatsApp after you fill in the form, with no obligation.")),
+         ("Biaya dihitung per pertemuan, dan kelas privat wajib diikuti 10 pertemuan. Harga yang tampil di kartu pendaftaran sudah termasuk potongan promo yang sedang berlaku. Jadwal pastinya disepakati bersama admin lewat WhatsApp.",
+          "The fee is per session, and a private class requires 10 sessions. The price on the registration card already includes any current promo. The exact schedule is agreed with our admin on WhatsApp.")),
         (("Anak saya usia berapa yang cocok?", "What age is it for?"),
          ("Kelas privat English for Kids untuk anak usia 7–12 tahun. Untuk usia 4–6 tahun, ada program Pre School yang segera hadir.",
           "Private English for Kids is for ages 7–12. For ages 4–6, our Pre School programme is coming soon.")),
@@ -125,11 +125,7 @@ def page_privat(head, nav, tail, build, crumbs):
           <img src="assets/img/prog-kids.webp" alt="" />
           <span class="buy__live"><i></i>{tx("span", ("Kelas privat", "Private class"))}</span>
         </div>
-        <div class="buy__price">
-          {tx("p", ("Harga kelas privat", "Private class price"), "buy__from")}
-          <p class="buy__amount"><b>Rpxxxx</b></p>
-          <p class="buy__next"><i></i>{tx("span", ("Biaya dibahas bersama admin sesuai jadwalmu", "The fee is discussed with our admin based on your schedule"))}</p>
-        </div>
+        <div class="buy__price" data-price="privat"></div>
         <a href="{reg}" class="btn btn--maroon buy__main">{tx("span", ("Daftar sekarang", "Register now"))}{ARROW}</a>
         <div class="buy__row">
           <a href="#kontak" data-wa="privat" class="btn btn--outline btn--sm">{tx("span", ("Tanya admin", "Ask admin"))}</a>

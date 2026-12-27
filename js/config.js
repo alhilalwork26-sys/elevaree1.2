@@ -76,12 +76,15 @@ window.ELEVAREE = {
     general: 160000,
     pte: 150000,
     business: 150000,
+    privat: 70000,   // Kelas Privat: per pertemuan (wajib 10 pertemuan = Rp700.000)
   },
 
   // ---- PROMO HARGA (harga coret) ----
   // Selama promo: harga tampil prices (160.000) dengan harga normal 'was' dicoret. Setelah 'until' lewat, harga otomatis
   // menjadi 'was' dan tampilan coret hilang. Ubah 'until' untuk memperpanjang, atau hapus blok ini untuk mematikan promo.
-  promo: { was: 185000, until: '2027-02-25T23:59:59+07:00', programs: ['kids', 'teens', 'general'] },
+  // was = harga normal per program. 'privat' = harga PER PERTEMUAN, wajib privatSessions pertemuan (total = harga x pertemuan).
+  promo: { until: '2027-02-25T23:59:59+07:00', was: { kids: 185000, teens: 185000, general: 185000, privat: 90000 } },
+  privatSessions: 10,
 
   // ---- GELOMBANG KELAS ----
   // Kelas dibuka tiap tanggal 10 dan 25. Jika jatuh di Sabtu/Minggu, gelombang mulai Senin berikutnya.
@@ -220,17 +223,18 @@ window.elvTrack = function () {}; // diganti di bawah bila Analytics aktif
 (function () {
   var C = window.ELEVAREE, P = C.promo;
   C.promoFor = function () { return null; };
-  if (!P || !P.was || !P.programs) return;
+  if (!P || !P.was) return;
   var end = Date.parse(P.until || '');
   if (end && Date.now() > end) { // promo selesai
-    P.programs.forEach(function (k) { if (C.prices && C.prices[k]) C.prices[k] = P.was; });
+    Object.keys(P.was).forEach(function (k) { if (C.prices && C.prices[k]) C.prices[k] = P.was[k]; });
     C.promo = null;
     return;
   }
   C.promoFor = function (key) {
-    if (!C.promo || C.promo.programs.indexOf(key) < 0 || !C.prices[key] || C.prices[key] >= C.promo.was) return null;
+    var was = C.promo && C.promo.was[key];
+    if (!was || !C.prices[key] || C.prices[key] >= was) return null;
     var lang = document.documentElement.lang === 'en' ? 'en-GB' : 'id-ID';
     var until = end ? new Date(end).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }) : '';
-    return { was: C.promo.was, save: C.promo.was - C.prices[key], until: until };
+    return { was: was, save: was - C.prices[key], until: until };
   };
 })();

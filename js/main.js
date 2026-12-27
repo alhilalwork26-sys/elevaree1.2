@@ -1076,6 +1076,16 @@
         ? `<p class="buy__next"><i></i><span>${en ? 'Next batch' : 'Gelombang terdekat'} <b>${ELV_BATCH.range(nb, lang)}</b> · ${en ? 'register by' : 'daftar s.d.'} ${ELV_BATCH.day(nb.closeAt, lang)}</span></p>`
         : `<p class="buy__next is-none"><span>${en ? 'The nearest batches are full — ask about the waitlist.' : 'Gelombang terdekat penuh — tanyakan daftar tunggu.'}</span></p>`;
       const pr = CONFIG.promoFor ? CONFIG.promoFor(key) : null;
+      if (key === 'privat') { // Kelas Privat: harga per pertemuan, wajib 10 pertemuan
+        const ns = CONFIG.privatSessions || 10;
+        const tot = m * ns;
+        el.innerHTML = `
+        <p class="buy__from">${en ? 'Per session' : 'Per pertemuan'} · ${en ? 'required' : 'wajib'} ${ns} ${en ? 'sessions' : 'pertemuan'}</p>
+        <p class="buy__amount"><b>${rp(m)}</b><span>/${en ? 'session' : 'pertemuan'}</span></p>
+        ${pr ? `<p class="buy__full"><s>${rp(pr.was)}</s><span class="buy__off">${en ? 'Save ' : 'Hemat '}${rp(pr.save)}${en ? '/session' : '/pertemuan'}</span>${pr.until ? `<span>${en ? 'Promo until ' : 'Promo sampai '}<b>${pr.until}</b></span>` : ''}</p>` : ''}
+        <p class="buy__next"><i></i><span>${en ? 'Total for' : 'Total untuk'} ${ns} ${en ? 'sessions' : 'pertemuan'}: <b>${rp(tot)}</b>${pr ? ` <s>${rp(pr.was * ns)}</s>` : ''}</span></p>`;
+        return;
+      }
       const promoLine = pr
         ? `<p class="buy__full"><s>${rp(pr.was)}</s><span class="buy__off">${en ? 'Save ' : 'Hemat '}${rp(pr.save)}</span>${pr.until ? `<span>${en ? 'Promo until ' : 'Promo sampai '}<b>${pr.until}</b></span>` : ''}</p>`
         : '';

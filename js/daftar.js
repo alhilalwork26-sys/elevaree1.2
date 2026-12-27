@@ -19,6 +19,7 @@
 
   /* ---------- Data ---------- */
   const PRICES = C.prices || {};
+  const PRIV_N = C.privatSessions || 10; // Kelas Privat: wajib 10 pertemuan
   const SOON = C.comingSoon || [];
   const PROGS = [
     { key: 'preschool', title: 'Pre School', img: 'prog-preschool.webp', color: 'pink', tag: { id: 'Usia 4–6 · Langkah pertama bahasa Inggris', en: 'Ages 4–6 · First steps in English' } },
@@ -34,7 +35,7 @@
   const WEEKS = Math.ceil(SESSIONS / 5);
   const PACKS = {
     trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Vol. 2 · 4–6 Januari 2027 · Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Vol. 2 · 4–6 January 2027 · Free · 3 days of live class · includes placement test' }, price: () => 0 },
-    privat: { only: 'kids', name: { id: 'Kelas Privat', en: 'Private Class' }, info: { id: '1 murid, 1 tutor · jadwal fleksibel · biaya disesuaikan', en: '1 learner, 1 tutor · flexible schedule · tailored fee' }, price: () => 0, noPrice: { id: 'Hubungi kami', en: 'Contact us' } },
+    privat: { only: 'kids', name: { id: 'Kelas Privat', en: 'Private Class' }, info: { id: `${PRIV_N} pertemuan wajib · 1 murid, 1 tutor · jadwal fleksibel`, en: `${PRIV_N} sessions required · 1 learner, 1 tutor · flexible schedule` }, price: () => (PRICES.privat || 0) * PRIV_N, was: () => (C.promoFor && C.promoFor('privat') ? C.promoFor('privat').was * PRIV_N : 0) },
     batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0, was: (p) => (C.promoFor && C.promoFor(p) ? C.promoFor(p).was : 0) },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
@@ -63,7 +64,7 @@
     trialTitle: { id: 'Konfirmasi pendaftaran', en: 'Confirm registration' }, trialEyebrow: { id: 'Tinjau', en: 'Review' },
     payTitle: { id: 'Sedikit lagi!', en: 'Almost there!' }, payEyebrow: { id: 'Tinjau & bayar', en: 'Review & payment' },
     noteTrial: { id: 'Gratis, tanpa biaya apa pun.', en: 'Free, no charges at all.' },
-    notePrivat: { id: 'Biaya dibahas bersama admin sesuai kebutuhan dan jadwalmu.', en: 'The fee is discussed with our admin based on your needs and schedule.' },
+    notePrivat: { id: 'Harga per pertemuan × 10 pertemuan wajib. Jadwal dan pembayaran dikonfirmasi admin lewat WhatsApp.', en: 'Price per session × 10 required sessions. Schedule and payment are confirmed by our admin on WhatsApp.' },
     privatDays: { id: 'Pilih hari dan waktu yang paling cocok. Jadwal pastinya kami sepakati bersama lewat WhatsApp.', en: 'Pick the days and times that suit you best. We agree on the exact schedule together on WhatsApp.' },
     errPrivat: { id: 'Pilih minimal satu hari dan satu waktu.', en: 'Pick at least one day and one time.' },
     errIg: { id: 'Unggah bukti follow Instagram dulu.', en: 'Please upload your Instagram follow proof first.' },
@@ -153,6 +154,7 @@
   const isInquiry = () => isTrial() || isPrivat(); // tanpa pembayaran di website: admin menghubungi lewat WhatsApp
   const subtotal = () => (state.program && state.pack ? PACKS[state.pack].price(state.program) : 0);
   const discount = (sub) => {
+    if (isInquiry()) return 0;
     const p = state.promo && (C.promos || {})[state.promo];
     if (!p || !sub) return 0;
     return Math.min(sub, p.type === 'percent' ? Math.round(sub * p.value) : p.value);
@@ -361,6 +363,7 @@
     const promo = o ? o.promo : state.promo;
     const rows = scheduleRows(src);
     if (src.pack && !trial) rows.push([t(TX.subtotal), fmt(sub)]);
+    if (src.pack === 'privat') rows.push([t({ id: 'Harga per pertemuan', en: 'Price per session' }), fmt(PRICES.privat || 0)], [t({ id: 'Jumlah pertemuan', en: 'Sessions' }), `${PRIV_N} (${t({ id: 'wajib', en: 'required' })})`], [t(TX.subtotal), fmt(sub)]);
     if (disc) rows.push([`${t(TX.discount)} (${promo})`, '−' + fmt(disc)]);
     if (o && o.unique) rows.push([t(TX.unique), '+' + fmt(o.unique)]);
     $('.js-sum-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
@@ -706,7 +709,7 @@
   }
   function waMessage(o) {
     const L = lang === 'en';
-    if (o.status === 'privat') return [L ? "Hi Elevaree! I'd like to book a private class." : 'Halo Elevaree! Saya mau mendaftar kelas privat.', '', ...orderSummaryLines(o), '', L ? 'Could you share the fee and available schedule?' : 'Mohon info biaya dan jadwal yang tersedia ya.'].join('\n');
+    if (o.status === 'privat') return [L ? "Hi Elevaree! I'd like to book a private class." : 'Halo Elevaree! Saya mau mendaftar kelas privat.', '', ...orderSummaryLines(o), '', L ? 'Could you confirm the schedule and payment details?' : 'Mohon konfirmasi jadwal dan cara pembayarannya ya.'].join('\n');
     if (o.status === 'kelas percobaan') return [L ? "Hi Elevaree! I've registered for a free trial class." : 'Halo Elevaree! Saya sudah mendaftar kelas percobaan gratis.', '', ...orderSummaryLines(o), '', L ? 'The learner meets the requirements, and we have followed @elevaree.academy on Instagram.' : 'Peserta memenuhi syarat, dan kami sudah follow Instagram @elevaree.academy.'].join('\n');
     const head = L ? `Hi Elevaree! I've paid for order ${o.id} via ${o.method === 'qris' ? 'QRIS' : 'bank transfer'}. Here is my proof of payment:` : `Halo Elevaree! Saya sudah membayar pesanan ${o.id} lewat ${o.method === 'qris' ? 'QRIS' : 'transfer bank'}. Berikut bukti pembayarannya:`;
     return [head, '', ...orderSummaryLines(o), '', L ? '(attach payment screenshot)' : '(lampirkan foto bukti transfer)'].join('\n');
@@ -730,7 +733,7 @@
       const sched = esc(scheduleText(o));
       const steps = [
         [L ? 'Send your details on WhatsApp' : 'Kirim data lewat WhatsApp', L ? 'Takes 10 seconds — the message is already prepared.' : 'Cukup 10 detik, pesannya sudah disiapkan.', 'now'],
-        [L ? 'We match you with a tutor' : 'Tim mencarikan tutor yang cocok', L ? 'We reply on WhatsApp with the fee and available times.' : 'Kami membalas lewat WhatsApp dengan biaya dan jam yang tersedia.', ''],
+        [L ? 'We match you with a tutor' : 'Tim mencarikan tutor yang cocok', L ? 'We reply on WhatsApp to confirm the schedule and payment.' : 'Kami membalas lewat WhatsApp untuk konfirmasi jadwal dan pembayaran.', ''],
         [L ? 'Start your private class' : 'Mulai kelas privat', sched, ''],
       ];
       finalEl.innerHTML = `
@@ -746,7 +749,7 @@
             <dl class="ok-ticket__rows">
               <div><dt>Program</dt><dd>${esc(prog.title)} · ${esc(t(PACKS[o.pack].name))}</dd></div>
               <div><dt>${L ? 'Preferred' : 'Pilihan jadwal'}</dt><dd>${sched}</dd></div>
-              <div><dt>${L ? 'Fee' : 'Biaya'}</dt><dd>${L ? 'Discussed with admin' : 'Dibahas bersama admin'}</dd></div>
+              <div><dt>${L ? 'Total' : 'Total'}</dt><dd>${fmt(o.total)} · ${PRIV_N} ${L ? 'sessions' : 'pertemuan'}</dd></div>
             </dl>
           </div>
           <div class="ok-next">
