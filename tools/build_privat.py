@@ -48,9 +48,6 @@ def page_privat(head, nav, tail, build, crumbs):
         (("Anak saya usia berapa yang cocok?", "What age is it for?"),
          ("Kelas privat English for Kids untuk anak usia 7–12 tahun. Untuk usia 4–6 tahun, ada program Pre School yang segera hadir.",
           "Private English for Kids is for ages 7–12. For ages 4–6, our Pre School programme is coming soon.")),
-        (("Apakah bisa dicoba dulu?", "Can we try it first?"),
-         ("Bisa. Saat Free Trial Class sedang dibuka, anak boleh ikut 3 hari gratis dulu, lalu kamu menentukan pilihan. Kalau sedang tidak dibuka, tanyakan ke admin.",
-          "Yes. When the Free Trial Class is open, your child can join 3 days free first, and then you decide. If it isn't open, ask our admin.")),
         (("Belajarnya lewat apa dan di mana?", "How and where do classes run?"),
          ("Semua kelas live online lewat video call, jadi cukup dari rumah dengan laptop atau tablet dan internet yang stabil.",
           "All classes run live online over video call, so a laptop or tablet and a steady internet connection from home is enough.")),
@@ -63,6 +60,14 @@ def page_privat(head, nav, tail, build, crumbs):
         f'<button class="faq__q" aria-expanded="{"true" if i == 0 else "false"}"><span class="faq__n">({i + 1:02d})</span>{tx("span", q)}<i class="faq__icon"></i></button>'
         f'<div class="faq__a"><div>{tx("p", a)}</div></div></div>'
         for i, (q, a) in enumerate(faq))
+
+    inc = [
+        ('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/>', ("Kelas live lewat video call", "Live class over video call")),
+        ('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/>', ("1 murid, 1 tutor", "1 learner, 1 tutor")),
+        ('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', ("Jadwal fleksibel, disepakati bersama", "Flexible schedule, agreed together")),
+        ('<path d="m5 12 4.5 4.5L19 7"/>', ("Materi sesuai level dan minat", "Lessons matched to level and interests")),
+    ]
+    includes = "".join(f'<li style="--i:{i}"><svg viewBox="0 0 24 24">{svg}</svg>{tx("span", t)}</li>' for i, (svg, t) in enumerate(inc))
 
     reg = "daftar.html?paket=privat&amp;program=kids"
     main = f"""  <main class="privat-page">
@@ -92,45 +97,48 @@ def page_privat(head, nav, tail, build, crumbs):
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="head-split">
-          {tx("p", ("Kenapa kelas privat", "Why private"), "eyebrow", " data-reveal")}
-          {tx("h2", ("Belajar yang Dibuat<br/>Khusus untuk Dia", "Learning Made<br/>Just for Them"), "h2", ' data-reveal style="--delay:.06s"', raw=True)}
-        </div>
-        <div class="pd-fit">{why_html}</div>
-      </div>
-    </section>
+    <div class="container pd-body">
+      <div class="pd-main">
+        <section class="pd-sec" id="alasan">
+          {tx("h2", ("Belajar yang Dibuat Khusus untuk Dia", "Learning Made Just for Them"), "pd-h", " data-reveal")}
+          <div class="pd-fit pd-fit--two">{why_html}</div>
+        </section>
 
-    <section class="section section--soft">
-      <div class="container">
-        <div class="head-split">
-          {tx("p", ("Cocok untuk", "A good fit if"), "eyebrow", " data-reveal")}
-          {tx("h2", ("Kenali Si Kecil<br/>di Daftar Ini?", "Does This Sound<br/>Like Your Child?"), "h2", ' data-reveal style="--delay:.06s"', raw=True)}
-        </div>
-        <ul class="pd-checks">{fit_html}</ul>
-      </div>
-    </section>
+        <section class="pd-sec" id="cocok">
+          {tx("h2", ("Kenali Si Kecil di Daftar Ini?", "Does This Sound Like Your Child?"), "pd-h", " data-reveal")}
+          <ul class="pd-checks">{fit_html}</ul>
+        </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="head-split">
-          {tx("p", ("Cara mulai", "How to start"), "eyebrow", " data-reveal")}
-          {tx("h2", ("Empat Langkah<br/>Menuju Kelas Pertama", "Four Steps to<br/>the First Class"), "h2", ' data-reveal style="--delay:.06s"', raw=True)}
-        </div>
-        <ol class="k-steps">{steps_html}</ol>
-      </div>
-    </section>
+        <section class="pd-sec" id="cara">
+          {tx("h2", ("Empat Langkah Menuju Kelas Pertama", "Four Steps to the First Class"), "pd-h", " data-reveal")}
+          <ol class="k-steps k-steps--two">{steps_html}</ol>
+        </section>
 
-    <section class="section section--soft" id="faq">
-      <div class="container">
-        <div class="head-split">
-          {tx("p", ("Pertanyaan umum", "FAQ"), "eyebrow", " data-reveal")}
-          {tx("h2", ("Yang Sering<br/>Ditanyakan", "Frequently<br/>Asked"), "h2", ' data-reveal style="--delay:.06s"', raw=True)}
-        </div>
-        <div class="faq">{faq_html}</div>
+        <section class="pd-sec" id="faq">
+          {tx("h2", ("Yang Sering Ditanyakan", "Frequently Asked"), "pd-h", " data-reveal")}
+          <div class="faq">{faq_html}</div>
+        </section>
       </div>
-    </section>
+
+      <aside class="buy" aria-label="Pendaftaran Kelas Privat English for Kids">
+        <div class="buy__media bg-mustard">
+          <img src="assets/img/prog-kids.webp" alt="" />
+          <span class="buy__live"><i></i>{tx("span", ("Kelas privat", "Private class"))}</span>
+        </div>
+        <div class="buy__price">
+          {tx("p", ("Harga kelas privat", "Private class price"), "buy__from")}
+          <p class="buy__amount"><b>Rpxxxx</b></p>
+          <p class="buy__next"><i></i>{tx("span", ("Biaya dibahas bersama admin sesuai jadwalmu", "The fee is discussed with our admin based on your schedule"))}</p>
+        </div>
+        <a href="{reg}" class="btn btn--maroon buy__main">{tx("span", ("Daftar sekarang", "Register now"))}{ARROW}</a>
+        <div class="buy__row">
+          <a href="#kontak" data-wa="privat" class="btn btn--outline btn--sm">{tx("span", ("Tanya admin", "Ask admin"))}</a>
+          <button type="button" class="btn btn--outline btn--sm js-share"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>{tx("span", ("Bagikan", "Share"))}</button>
+        </div>
+        {tx("p", ("Kelas ini termasuk", "This class includes"), "buy__title")}
+        <ul class="buy__list">{includes}</ul>
+      </aside>
+    </div>
 
     <section class="cta-wrap">
       <div class="container">

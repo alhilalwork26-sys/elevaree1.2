@@ -2399,3 +2399,7 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 .buy__privat { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: var(--blush, #fdeeee); color: var(--maroon); font-size: .82rem; font-weight: 700; transition: background .3s, color .3s; }
 .buy__privat svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .buy__privat:hover { background: var(--maroon); color: #fff; }
+.pd-main .pd-fit--two, .pd-main .k-steps--two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .pd-main .pd-fit--two, .pd-main .k-steps--two { grid-template-columns: 1fr; } }
+.privat-page .pd-body { padding-top: 40px; }
+.pd-main .pd-fit--two, .pd-main .k-steps--two { margin-top: 26px; }
