@@ -571,6 +571,8 @@ def page(p, head, nav, tail):
         for i, o in enumerate([o for o in PROGRAMS if o["slug"] != p["slug"] and o["slug"] not in HIDDEN_SLUGS])
     )
 
+    privat_link = (f'<a href="privat-kids.html" class="buy__privat">{tx("span", ("Atau pilih kelas privat, 1 anak 1 tutor", "Or choose a private class, 1 child 1 tutor"))}{DIAG}</a>'
+                   if p["key"] == "kids" else "")
     main = f'''  <main class="pd">
     <!-- ================= BANNER PROGRAM ================= -->
     <section class="pd-hero">
@@ -684,7 +686,7 @@ def page(p, head, nav, tail):
         <div class="buy__row">
           <a href="daftar.html?paket=trial&amp;program={p["key"]}" data-trial data-free data-program="{p["key"]}" class="btn btn--outline btn--sm">{tx("span", UI["try_free"])}</a>
           <button type="button" class="btn btn--outline btn--sm js-share"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>{tx("span", UI["share"])}</button>
-        </div>
+        </div>{privat_link}
         {tx("p", UI["includes_title"], "buy__title")}
         <ul class="buy__list">{includes}</ul>
       </aside>

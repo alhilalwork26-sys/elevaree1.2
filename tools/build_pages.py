@@ -354,6 +354,8 @@ def main():
     # daftar.html sekarang halaman pendaftaran mandiri (ditulis manual + js/daftar.js), tidak dibuat di sini
     page_tentang(head, nav, tail)
     page_karir_(head, nav, tail)
+    from build_privat import page_privat
+    page_privat(head, nav, tail, build, crumbs)
     legal_page("kebijakan-privasi.html", (("Kebijakan Privasi", "Privacy Policy"),),
                ("Cara Elevaree Academy mengumpulkan dan melindungi data pribadimu.", "How Elevaree Academy collects and protects your personal data."),
                PRIVACY, head, nav, tail, ("syarat-ketentuan.html", ("Baca Syarat & Ketentuan", "Read the Terms & Conditions")))

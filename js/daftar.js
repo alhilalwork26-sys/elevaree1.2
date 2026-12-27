@@ -34,13 +34,14 @@
   const WEEKS = Math.ceil(SESSIONS / 5);
   const PACKS = {
     trial: { only: 'kids', name: { id: 'Kelas Percobaan', en: 'Trial Class' }, info: { id: 'Vol. 2 · 4–6 Januari 2027 · Gratis · 3 hari kelas live · termasuk tes penempatan', en: 'Vol. 2 · 4–6 January 2027 · Free · 3 days of live class · includes placement test' }, price: () => 0 },
+    privat: { only: 'kids', name: { id: 'Kelas Privat', en: 'Private Class' }, info: { id: '1 murid, 1 tutor · jadwal fleksibel · biaya disesuaikan', en: '1 learner, 1 tutor · flexible schedule · tailored fee' }, price: () => 0, noPrice: { id: 'Hubungi kami', en: 'Contact us' } },
     batch: { name: { id: 'Gelombang', en: 'Batch' }, info: { id: `${SESSIONS} sesi · ${WEEKS} minggu · Senin–Jumat`, en: `${SESSIONS} sessions · ${WEEKS} weeks · Mon–Fri` }, price: (p) => PRICES[p] || 0 },
   };
   const DAYS = [['sen', 'Sen', 'Mon'], ['sel', 'Sel', 'Tue'], ['rab', 'Rab', 'Wed'], ['kam', 'Kam', 'Thu'], ['jum', 'Jum', 'Fri'], ['sab', 'Sab', 'Sat'], ['min', 'Min', 'Sun']];
   const TIMES = [['pagi', 'Pagi', 'Morning'], ['siang', 'Siang', 'Afternoon'], ['sore', 'Sore', 'Late afternoon'], ['malam', 'Malam', 'Evening']];
   // Jadwal kelas percobaan: hanya hari dan waktu ini yang bisa dipilih (ubah di sini bila jadwalnya berganti).
   const TRIAL = Object.assign({ days: ['sen', 'sel', 'rab'], dates: { sen: '4', sel: '5', rab: '6' }, times: ['malam'], clock: '' }, C.trial || {});
-  const dayName = ([k, i, e]) => (lang === 'en' ? e : i) + (TRIAL.dates[k] ? ' ' + TRIAL.dates[k] : '');
+  const dayName = ([k, i, e], pack) => (lang === 'en' ? e : i) + (pack === 'trial' && TRIAL.dates[k] ? ' ' + TRIAL.dates[k] : '');
   const banks = (PAY.banks || []).filter((b) => b.number);
   const METHODS = [
     { key: 'transfer', name: { id: 'Transfer bank', en: 'Bank transfer' }, info: (PAY.banks || []).map((b) => b.bank).join(', ') || 'Bank', icon: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l9-5 9 5M7 13v4M12 13v4M17 13v4"/>' },
@@ -62,6 +63,9 @@
     trialTitle: { id: 'Konfirmasi pendaftaran', en: 'Confirm registration' }, trialEyebrow: { id: 'Tinjau', en: 'Review' },
     payTitle: { id: 'Sedikit lagi!', en: 'Almost there!' }, payEyebrow: { id: 'Tinjau & bayar', en: 'Review & payment' },
     noteTrial: { id: 'Gratis, tanpa biaya apa pun.', en: 'Free, no charges at all.' },
+    notePrivat: { id: 'Biaya dibahas bersama admin sesuai kebutuhan dan jadwalmu.', en: 'The fee is discussed with our admin based on your needs and schedule.' },
+    privatDays: { id: 'Pilih hari dan waktu yang paling cocok. Jadwal pastinya kami sepakati bersama lewat WhatsApp.', en: 'Pick the days and times that suit you best. We agree on the exact schedule together on WhatsApp.' },
+    errPrivat: { id: 'Pilih minimal satu hari dan satu waktu.', en: 'Pick at least one day and one time.' },
     errIg: { id: 'Unggah bukti follow Instagram dulu.', en: 'Please upload your Instagram follow proof first.' },
     errIgFile: { id: 'Gunakan gambar JPG, PNG atau WEBP, maksimal 5 MB.', en: 'Use a JPG, PNG or WEBP image up to 5 MB.' },
     errIgUpload: { id: 'Bukti follow gagal diunggah. Coba lagi sebentar lagi.', en: 'Could not upload your follow proof. Please try again in a moment.' },
@@ -145,6 +149,8 @@
 
   /* ---------- Harga ---------- */
   const isTrial = () => state.pack === 'trial';
+  const isPrivat = () => state.pack === 'privat';
+  const isInquiry = () => isTrial() || isPrivat(); // tanpa pembayaran di website: admin menghubungi lewat WhatsApp
   const subtotal = () => (state.program && state.pack ? PACKS[state.pack].price(state.program) : 0);
   const discount = (sub) => {
     const p = state.promo && (C.promos || {})[state.promo];
@@ -214,28 +220,29 @@
       <button type="button" class="opt opt--pack${state.pack === k ? ' is-on' : ''}" role="radio" aria-checked="${state.pack === k}" data-pack="${k}" style="--i:${i}">
         ${pk.badge ? `<span class="opt__badge">${esc(t(pk.badge))}</span>` : ''}
         <span class="opt__body"><b>${esc(t(pk.name))}</b><small>${esc(t(pk.info))}</small></span>
-        <span class="opt__price">${price ? fmt(price) : t(TX.free)}${was ? `<s>${fmt(was)}</s>` : ''}</span>
+        <span class="opt__price">${price ? fmt(price) : t(pk.noPrice || TX.free)}${was ? `<s>${fmt(was)}</s>` : ''}</span>
         ${CHECK}
       </button>`;
     }).join('');
   }
   function renderChips() {
     if (isTrial()) state.days = TRIAL.days.slice(); // kelas percobaan: wajib 3 hari
-    const dn = $('.js-days-note'); if (dn) { dn.hidden = !isTrial(); dn.textContent = t(TX.daysNote); }
-    $('.js-days').innerHTML = DAYS.map((r) => `<label><input type="checkbox" value="${r[0]}" ${state.days.includes(r[0]) ? 'checked' : ''} ${TRIAL.days.includes(r[0]) ? '' : 'disabled'} /><span>${dayName(r)}</span></label>`).join('');
+    const dn = $('.js-days-note'); if (dn) { dn.hidden = !isInquiry(); dn.textContent = t(isPrivat() ? TX.privatDays : TX.daysNote); }
+    $('.js-days').innerHTML = DAYS.map((r) => `<label><input type="checkbox" value="${r[0]}" ${state.days.includes(r[0]) ? 'checked' : ''} ${isTrial() && !TRIAL.days.includes(r[0]) ? 'disabled' : ''} /><span>${dayName(r, state.pack)}</span></label>`).join('');
     if (isTrial() && TRIAL.clock) { // jam kelas percobaan tetap: tampil sebagai label, bukan pilihan
       state.times = TRIAL.times.slice();
       $('.js-times').innerHTML = `<span class="chip-fixed">${CLOCK}${esc(t({ id: TRIAL.clock + ' WIB · jam tetap', en: TRIAL.clock + ' WIB · fixed time' }))}</span>`;
       return;
     }
-    $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} ${TRIAL.times.includes(k) ? '' : 'disabled'} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
+    $('.js-times').innerHTML = TIMES.map(([k, i, e]) => `<label><input type="checkbox" value="${k}" ${state.times.includes(k) ? 'checked' : ''} ${isTrial() && !TRIAL.times.includes(k) ? 'disabled' : ''} /><span>${lang === 'en' ? e : i}</span></label>`).join('');
   }
   const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
   const openBatches = (program) => (BT ? BT.forProgram(program, { limit: 5 }).filter((b) => b.phase === 'open') : []);
   function renderBatchPicker() {
     const isBatch = state.pack === 'batch';
     $('.js-batch-wrap').hidden = !isBatch;
-    $('.js-trial-only').hidden = state.pack !== 'trial';
+    $('.js-trial-only').hidden = !isInquiry();
+    $$('.js-trial-req, .js-trial-note').forEach((el) => { el.hidden = !isTrial(); });
     if (!isBatch) return;
     const list = openBatches(state.program);
     if (!list.some((b) => b.key === state.batch)) { const first = list.find((b) => b.joinable); state.batch = first ? first.key : ''; state.slot = ''; save(); }
@@ -287,7 +294,7 @@
       const d = batchData(o);
       return d ? `${BT.range(d, lang)} · ${slotText(d)}` : t(TX.flexible);
     }
-    const d = o.days.map((k) => dayName(DAYS.find((x) => x[0] === k))).join(', ');
+    const d = o.days.map((k) => dayName(DAYS.find((x) => x[0] === k), o.pack)).join(', ');
     const tm = o.times.map((k) => { const r = TIMES.find((x) => x[0] === k); return lang === 'en' ? r[2] : r[1]; }).join(', ');
     return [d, o.pack === 'trial' && TRIAL.clock ? TRIAL.clock + ' WIB' : tm].filter(Boolean).join(' · ') || t(TX.flexible);
   };
@@ -310,28 +317,29 @@
     ];
     $('.js-review').innerHTML = rows.map(([k, v, s]) => `
       <div class="review__row"><span>${esc(k)}</span><b>${esc(v || '—')}</b><button type="button" class="review__edit" data-goto="${s}">${t(TX.edit)}</button></div>`).join('');
-    const trial = isTrial();
+    const trial = isInquiry();
     $('.js-promo-wrap').hidden = trial || !Object.keys(C.promos || {}).length;
     $('.js-pay-wrap').hidden = trial;
-    $('.js-trial-agree-wrap').hidden = !trial;
+    $('.js-trial-agree-wrap').hidden = !isTrial();
     $('.js-step3-title').textContent = trial ? t(TX.trialTitle) : t(TX.payTitle);
     $('.js-step3-eyebrow').textContent = trial ? t(TX.trialEyebrow) : t(TX.payEyebrow);
     $('#r-promo').value = state.promo;
   }
 
   /* ---------- Ringkasan (samping & bawah) ---------- */
+  const zeroLabel = () => (isPrivat() ? t({ id: 'Hubungi kami', en: 'Contact us' }) : t(TX.free));
   let shownTotal = 0;
   let tweenRaf = 0;
   function tweenTotal(to) {
     const els = [$('.js-sum-total'), $('.js-nav-total')];
-    if (reduceMotion) { els.forEach((e) => { e.textContent = to ? fmt(to) : t(TX.free); }); shownTotal = to; return; }
+    if (reduceMotion) { els.forEach((e) => { e.textContent = to ? fmt(to) : zeroLabel(); }); shownTotal = to; return; }
     cancelAnimationFrame(tweenRaf);
     const from = shownTotal; const start = performance.now();
     const step = (now) => {
       const k = Math.max(0, Math.min((now - start) / 500, 1));
       const v = from + (to - from) * (1 - Math.pow(1 - k, 3));
       shownTotal = v;
-      els.forEach((e) => { e.textContent = to === 0 && k === 1 ? (state.pack ? t(TX.free) : 'Rp0') : fmt(v); });
+      els.forEach((e) => { e.textContent = to === 0 && k === 1 ? (state.pack ? zeroLabel() : 'Rp0') : fmt(v); });
       if (k < 1) tweenRaf = requestAnimationFrame(step);
     };
     tweenRaf = requestAnimationFrame(step);
@@ -347,7 +355,7 @@
     thumb.innerHTML = p ? `<img src="assets/img/${p.img}" alt="" />` : '';
     $('.js-sum-title').textContent = p ? p.title : (lang === 'en' ? 'No programme yet' : 'Belum pilih program');
     $('.js-sum-pack').textContent = src.pack ? `${t(PACKS[src.pack].name)} · ${t(PACKS[src.pack].info)}` : '—';
-    const trial = src.pack === 'trial';
+    const trial = src.pack === 'trial' || src.pack === 'privat';
     const sub = o ? o.subtotal : subtotal();
     const disc = o ? o.discount : discount(sub);
     const promo = o ? o.promo : state.promo;
@@ -356,14 +364,14 @@
     if (disc) rows.push([`${t(TX.discount)} (${promo})`, '−' + fmt(disc)]);
     if (o && o.unique) rows.push([t(TX.unique), '+' + fmt(o.unique)]);
     $('.js-sum-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    $('.js-sum-note').textContent = src.pack ? (trial ? t(TX.noteTrial) : t(TX.notePrice)) : '';
+    $('.js-sum-note').textContent = src.pack ? (src.pack === 'privat' ? t(TX.notePrivat) : trial ? t(TX.noteTrial) : t(TX.notePrice)) : '';
     tweenTotal(o ? o.total : sub - disc);
   }
 
   function renderAll() {
     renderPrograms(); renderPacks(); renderBatchPicker(); renderChips(); renderPay(); renderReview(); renderSummary(); updateNav();
     $('.js-name-label').textContent = state.who === 'child' ? t(TX.nameLabelChild) : t(TX.nameLabel);
-    $('.js-email-opt').hidden = !!state.pack && !isTrial();
+    $('.js-email-opt').hidden = !!state.pack && !isInquiry();
     if (state.step === 4 && order) renderFinal();
   }
 
@@ -399,7 +407,7 @@
     }
     const wa = normWa(state.wa); if (wa.length < 10 || wa.length > 15) bad('wa', TX.errWa);
     const email = state.email.trim(); const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    if (!isTrial() && !okEmail) bad('email', email ? TX.errEmailFmt : TX.errEmail);
+    if (!isInquiry() && !okEmail) bad('email', email ? TX.errEmailFmt : TX.errEmail);
     else if (email && !okEmail) bad('email', TX.errEmailFmt);
     if (state.source.trim().length < 2) bad('source', TX.errSource);
     if (first) first.focus();
@@ -411,7 +419,7 @@
     const prog = e.target.closest('[data-program]');
     if (prog) { if (state.program !== prog.dataset.program) { state.batch = ''; state.slot = ''; } state.program = prog.dataset.program; if (state.pack && PACKS[state.pack].only && PACKS[state.pack].only !== state.program) state.pack = ''; save(); renderPrograms(); renderPacks(); renderSummary(); updateNav(); return; }
     const pk = e.target.closest('[data-pack]');
-    if (pk) { state.pack = pk.dataset.pack; if (isTrial()) state.promo = ''; save(); renderPacks(); renderBatchPicker(); renderSummary(); renderAllLabels(); updateNav(); return; }
+    if (pk) { const prevPack = state.pack; state.pack = pk.dataset.pack; if ((prevPack === 'trial') !== (state.pack === 'trial') && (prevPack === 'privat' || state.pack === 'privat')) { state.days = []; state.times = []; } if (isTrial()) state.promo = ''; save(); renderPacks(); renderBatchPicker(); renderSummary(); renderAllLabels(); updateNav(); return; }
     const bt = e.target.closest('[data-batch]');
     if (bt) { if (bt.classList.contains('is-disabled')) return; state.batch = bt.dataset.batch; state.slot = ''; save(); renderBatchPicker(); renderSummary(); updateNav(); return; }
     const sl = e.target.closest('[data-slot]');
@@ -430,7 +438,7 @@
     const cp = e.target.closest('[data-copy]');
     if (cp) { copy(cp.dataset.copy); }
   });
-  function renderAllLabels() { $('.js-email-opt').hidden = !!state.pack && !isTrial(); }
+  function renderAllLabels() { $('.js-email-opt').hidden = !!state.pack && !isInquiry(); }
   [['.js-days', 'days'], ['.js-times', 'times']].forEach(([sel, key]) => {
     $(sel).addEventListener('change', () => {
       state[key] = $$(`${sel} input:checked`).map((c) => c.value);
@@ -470,7 +478,7 @@
     $('.reg-nav').hidden = s === 4;
     backBtn.hidden = s === 0;
     nextBtn.disabled = s === 0 ? !state.program : s === 1 ? (!state.pack || (state.pack === 'batch' && !(state.batch && state.slot))) : false;
-    $('.js-next-label').textContent = s === 3 ? (isTrial() ? t(TX.sendTrial) : t(TX.order)) : t(TX.next);
+    $('.js-next-label').textContent = s === 3 ? (isInquiry() ? t(TX.sendTrial) : t(TX.order)) : t(TX.next);
     $('.js-step-no').textContent = Math.min(s + 1, 4);
     $('.reg-head__step').hidden = s === 4;
     document.body.style.setProperty('--progress', s === 4 ? 1 : (s + 0.5) / 4);
@@ -514,6 +522,7 @@
     const s = state.step;
     if (s === 1 && state.pack === 'batch' && !(state.batch && state.slot)) { toast(t(TX.errSlot)); return; }
     if (s === 1 && state.pack === 'trial' && state.days.length < TRIAL.days.length) { toast(t(TX.errDays)); return; }
+    if (s === 1 && state.pack === 'privat' && (!state.days.length || !state.times.length)) { toast(t(TX.errPrivat)); return; }
     if (s === 1 && state.pack === 'trial' && !state.times.length) { $('.js-times').closest('.reg-field').classList.add('is-invalid'); toast(t(TX.errTime)); return; }
     if (!stepValid(s)) return;
     if (s === 2 && !validateData()) return;
@@ -633,6 +642,7 @@
   }
   async function placeOrder() {
     const trial = isTrial();
+    const inquiry = isInquiry();
     const trialEnd = Date.parse((C.trial || {}).until || '');
     if (trial && Date.now() > trialEnd) { toast(t(TX.trialClosed)); state.pack = ''; save(); renderAll(); goTo(1); return; }
     let bd = null;
@@ -651,7 +661,7 @@
       try { igProof = await uploadIg(igFile); } catch (e) { toast(t(TX.errIgUpload)); return; }
     }
     const sub = subtotal(); const disc = discount(sub);
-    const unique = !trial && PAY_READY && PAY.uniqueCode !== false ? 100 + Math.floor(Math.random() * 900) : 0;
+    const unique = !inquiry && PAY_READY && PAY.uniqueCode !== false ? 100 + Math.floor(Math.random() * 900) : 0;
     order = {
       id: makeId(), createdAt: Date.now(), deadline: Date.now() + (PAY.deadlineHours || 24) * 3600e3,
       program: state.program, pack: state.pack, days: state.days.slice(), times: state.times.slice(), who: state.who,
@@ -659,12 +669,12 @@
       slot: bd ? bd.slot.id : '', slotTime: bd ? bd.slot.time : '', slotStart: bd ? bd.slot.start : '', slotEnd: bd ? bd.slot.end : '', teacher: bd ? bd.slot.teacher : '',
       name: state.name.trim(), child: state.child.trim(), age: state.age, wa: state.wa.trim(), email: state.email.trim(), source: state.source.trim(), note: state.note.trim(),
       subtotal: sub, discount: disc, promo: disc ? state.promo : '', unique, total: sub - disc + unique,
-      method: trial ? 'trial' : state.method, status: trial ? 'kelas percobaan' : 'menunggu pembayaran',
+      method: trial ? 'trial' : isPrivat() ? 'privat' : state.method, status: trial ? 'kelas percobaan' : isPrivat() ? 'privat' : 'menunggu pembayaran',
       igProof,
     };
     store.set('elv-order', order);
     await Promise.all([toSheet(order), new Promise((r) => setTimeout(r, 700))]);
-    if (!trial && order.method === 'gateway' && PAY.gatewayEndpoint) {
+    if (!inquiry && order.method === 'gateway' && PAY.gatewayEndpoint) {
       try {
         const res = await fetch(PAY.gatewayEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
         const json = await res.json();
@@ -695,6 +705,7 @@
   }
   function waMessage(o) {
     const L = lang === 'en';
+    if (o.status === 'privat') return [L ? "Hi Elevaree! I'd like to book a private class." : 'Halo Elevaree! Saya mau mendaftar kelas privat.', '', ...orderSummaryLines(o), '', L ? 'Could you share the fee and available schedule?' : 'Mohon info biaya dan jadwal yang tersedia ya.'].join('\n');
     if (o.status === 'kelas percobaan') return [L ? "Hi Elevaree! I've registered for a free trial class." : 'Halo Elevaree! Saya sudah mendaftar kelas percobaan gratis.', '', ...orderSummaryLines(o), '', L ? 'The learner meets the requirements, and we have followed @elevaree.academy on Instagram.' : 'Peserta memenuhi syarat, dan kami sudah follow Instagram @elevaree.academy.'].join('\n');
     const head = L ? `Hi Elevaree! I've paid for order ${o.id} via ${o.method === 'qris' ? 'QRIS' : 'bank transfer'}. Here is my proof of payment:` : `Halo Elevaree! Saya sudah membayar pesanan ${o.id} lewat ${o.method === 'qris' ? 'QRIS' : 'transfer bank'}. Berikut bukti pembayarannya:`;
     return [head, '', ...orderSummaryLines(o), '', L ? '(attach payment screenshot)' : '(lampirkan foto bukti transfer)'].join('\n');
@@ -712,6 +723,39 @@
       </dl>`;
     const check = '<svg class="done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
     const home = `<a href="index.html" class="link-arrow">${L ? 'Back to home' : 'Kembali ke beranda'}</a>`;
+
+    if (o.status === 'privat') {
+      const who = esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0]);
+      const sched = esc(scheduleText(o));
+      const steps = [
+        [L ? 'Send your details on WhatsApp' : 'Kirim data lewat WhatsApp', L ? 'Takes 10 seconds — the message is already prepared.' : 'Cukup 10 detik, pesannya sudah disiapkan.', 'now'],
+        [L ? 'We match you with a tutor' : 'Tim mencarikan tutor yang cocok', L ? 'We reply on WhatsApp with the fee and available times.' : 'Kami membalas lewat WhatsApp dengan biaya dan jam yang tersedia.', ''],
+        [L ? 'Start your private class' : 'Mulai kelas privat', sched, ''],
+      ];
+      finalEl.innerHTML = `
+        <div class="final final--center final--ok">
+          <div class="ok-hero"><span class="ok-ring" aria-hidden="true"></span>${check}</div>
+          <p class="ok-pill"><i></i>${L ? 'Request received' : 'Permintaan diterima'}</p>
+          <h1 class="reg-title">${L ? 'Thank you, ' : 'Terima kasih, '}${who}!</h1>
+          <p class="reg-sub">${L ? 'One last step: send your details on WhatsApp so our team can arrange your private class.' : 'Satu langkah lagi: kirim data ini lewat WhatsApp agar tim kami bisa mengatur kelas privatmu.'}</p>
+          <a href="${waUrl(waMessage(o))}" target="_blank" rel="noopener" class="btn btn--wa ok-wa">${WA_ICO}<span>${L ? 'Send on WhatsApp' : 'Kirim lewat WhatsApp'}</span><svg class="ok-wa__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="ok-ticket" role="group" aria-label="${L ? 'Request details' : 'Detail permintaan'}">
+            <div class="ok-ticket__top"><div><small>${L ? 'Order no.' : 'No. pesanan'}</small><b>${o.id}</b></div></div>
+            <div class="ok-ticket__cut" aria-hidden="true"></div>
+            <dl class="ok-ticket__rows">
+              <div><dt>Program</dt><dd>${esc(prog.title)} · ${esc(t(PACKS[o.pack].name))}</dd></div>
+              <div><dt>${L ? 'Preferred' : 'Pilihan jadwal'}</dt><dd>${sched}</dd></div>
+              <div><dt>${L ? 'Fee' : 'Biaya'}</dt><dd>${L ? 'Discussed with admin' : 'Dibahas bersama admin'}</dd></div>
+            </dl>
+          </div>
+          <div class="ok-next">
+            <h2>${L ? 'What happens next' : 'Apa selanjutnya?'}</h2>
+            <ol>${steps.map((st, i) => `<li class="${st[2]}" style="--i:${i}"><span class="ok-next__n">${i + 1}</span><div><b>${st[0]}</b><small>${st[1]}</small></div></li>`).join('')}</ol>
+          </div>
+          <div class="final__actions">${home}</div>
+        </div>`;
+      return;
+    }
 
     if (o.status === 'kelas percobaan') {
       const who = esc((o.who === 'child' && o.child ? o.child : o.name).split(' ')[0]);
@@ -923,7 +967,7 @@
 
   /* ---------- Unggah bukti bayar ke EIMS (Supabase: bucket bukti-bayar + fungsi submit_payment_proof) ---------- */
   const proofOn = () => !!(C.crm && C.crm.url && C.crm.key);
-  const proofHTML = (o, L) => (!proofOn() || o.status === 'kelas percobaan') ? '' : `
+  const proofHTML = (o, L) => (!proofOn() || o.status === 'kelas percobaan' || o.status === 'privat') ? '' : `
         <div class="proof">
           <p class="legend">${L ? 'Payment proof' : 'Bukti pembayaran'} <em>${L ? '(optional)' : '(opsional)'}</em></p>
           <input id="proof-file" class="k-up__input js-proof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />

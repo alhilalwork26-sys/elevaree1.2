@@ -669,6 +669,7 @@
   const WA_MSG = {
     preschool: { id: 'Halo Elevaree! Saya ingin tanya kelas Pre School untuk anak saya.', en: "Hi Elevaree! I'd like to ask about the Pre School class for my child." },
     kids: { id: 'Halo Elevaree! Saya ingin tanya kelas bahasa Inggris untuk anak saya.', en: "Hi Elevaree! I'd like to ask about English classes for my child." },
+    privat: { id: 'Halo Elevaree! Saya ingin tanya kelas privat English for Kids untuk anak saya.', en: "Hi Elevaree! I'd like to ask about private English for Kids classes for my child." },
     teens: { id: 'Halo Elevaree! Saya ingin tanya kelas bahasa Inggris untuk remaja.', en: "Hi Elevaree! I'd like to ask about English classes for teens." },
     pte: { id: 'Halo Elevaree! Saya berencana mengajukan WHV Australia dan ingin tanya kelas PTE.', en: "Hi Elevaree! I'm planning an Australia WHV application and would like to ask about PTE classes." },
     business: { id: 'Halo Elevaree! Saya ingin tanya kelas Business English.', en: "Hi Elevaree! I'd like to ask about Business English classes." },
