@@ -2388,7 +2388,7 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 .hero__collage--team .team-art { width: 100%; height: auto; max-height: 100%; object-fit: contain; animation: rise 1.2s var(--ease) .3s backwards; }
 
 /* Halaman Kelas Privat */
-.hero__collage--team .team-art--kid { width: auto; max-width: 100%; max-height: 460px; }
+.hero__collage--team .team-art--kid { width: 100%; height: auto; max-height: none; }
 
 /* Dua tombol di kartu English for Kids: Mulai belajar + Kelas privat */
 .course__ctas { position: absolute; z-index: 2; left: 34px; bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px; }
