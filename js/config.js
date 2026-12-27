@@ -178,3 +178,35 @@ window.ELEVAREE = {
     Object.keys(o).forEach(function (k) { strip(o[k]); });
   })(C.batches);
 })();
+
+/* =========================================================
+   GOOGLE ANALYTICS 4 — statistik pengunjung (ID bukan rahasia)
+   Tidak aktif di localhost, di halaman admin, atau bila browser mengirim Do Not Track.
+   Kosongkan analytics.id untuk mematikannya.
+   ========================================================= */
+window.ELEVAREE.analytics = { id: 'G-BEXWJQSFT5' };
+window.elvTrack = function () {}; // diganti di bawah bila Analytics aktif
+(function () {
+  var id = (window.ELEVAREE.analytics || {}).id;
+  var host = location.hostname;
+  if (!id || host === 'localhost' || host === '127.0.0.1' || /(^|\/)admin\.html$/.test(location.pathname) || navigator.doNotTrack === '1') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', id, { anonymize_ip: true });
+  var sc = document.createElement('script');
+  sc.async = true;
+  sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(sc);
+  window.elvTrack = function (name, params) { try { window.gtag('event', name, params || {}); } catch (e) {} };
+  // klik penting: daftar / kelas percobaan, dan WhatsApp
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a, button') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (a.matches('[data-wa], .wa-fab, .wa-pop *') || /wa\.me|api\.whatsapp/.test(href)) { window.elvTrack('klik_whatsapp', { halaman: location.pathname }); return; }
+    if (/daftar\.html/.test(href) || a.hasAttribute('data-trial')) {
+      window.elvTrack('klik_daftar', { halaman: location.pathname, paket: /paket=(\w+)/.test(href) ? RegExp.$1 : '' });
+    }
+  }, true);
+})();

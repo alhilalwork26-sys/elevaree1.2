@@ -682,6 +682,7 @@
       } catch (e) { order.method = 'transfer'; store.set('elv-order', order); }
     }
     store.del('elv-reg');
+    if (window.elvTrack) window.elvTrack('pendaftaran_selesai', { program: order.program, paket: order.pack });
     goTo(4);
   }
 

@@ -211,6 +211,7 @@ PRIVACY = [
     {"h": ("Layanan pihak ketiga", "Third-party services"), "ul": [
         ("Google (Google Sheets dan Apps Script) untuk menyimpan data form pendaftaran.", "Google (Google Sheets and Apps Script) to store registration form data."),
         ("WhatsApp (Meta) saat kamu menghubungi atau dihubungi oleh kami.", "WhatsApp (Meta) when you contact us or we contact you."),
+        ("Google Analytics untuk statistik pengunjung yang bersifat umum (halaman yang dibuka, perangkat, dan asal kunjungan) agar website bisa kami perbaiki. Alamat IP dianonimkan, dan data ini tidak dipakai untuk mengenali kamu secara pribadi.", "Google Analytics for general visitor statistics (pages viewed, device, and traffic source) so we can improve the website. IP addresses are anonymised, and this data is not used to identify you personally."),
         ("Google Fonts dan Unsplash untuk huruf dan sebagian gambar di website.", "Google Fonts and Unsplash for fonts and some images on the website."),
         ("Penyedia hosting yang menjalankan website ini.", "The hosting provider that runs this website."),
     ], "p": [("Setiap layanan tersebut memiliki kebijakan privasinya sendiri.", "Each of these services has its own privacy policy.")]},
