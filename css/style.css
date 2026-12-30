@@ -2409,3 +2409,13 @@ html.trial-poster-off .promo-trial, html.trial-poster-off .promo-pop { display: 
 .buy__full s { font-size: .95rem; }
 .ccard__was { margin-right: 6px; font-size: .8rem; font-weight: 600; color: var(--faint); text-decoration: line-through; }
 .opt__price s { display: block; font-size: .72rem; font-weight: 600; color: var(--faint); }
+
+/* Video penjelasan Free Trial (js/video.js) */
+.link-arrow--btn { background: none; border: 0; padding: 0 0 2px; color: inherit; font-family: inherit; cursor: pointer; }
+.reg-req__video { display: inline-flex; align-items: center; margin-top: 10px; padding: .5rem .9rem; border: 1.5px solid var(--accent-text, #7a2a3d); border-radius: 999px; background: transparent; color: var(--accent-text, #7a2a3d); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease); }
+.reg-req__video:hover { background: var(--accent-text, #7a2a3d); color: #fff; }
+.video-pop { box-sizing: border-box; width: min(380px, calc(100vw - 32px), calc((100dvh - 48px) * .5625 + 24px)); padding: 12px; border: 0; border-radius: 26px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: visible; }
+.video-pop::backdrop { background: rgba(31, 14, 20, .72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.video-pop[open] { animation: modalIn .5s var(--spring); }
+.video-pop video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: calc(100dvh - 48px); border-radius: 16px; background: #1f0e14; object-fit: contain; }
+html.trial-closed [data-video] { display: none !important; }
